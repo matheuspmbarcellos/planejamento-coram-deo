@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -428,7 +428,7 @@ svg.ov2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ove
       <select id="unitSel" aria-label="Unidade"><option value="todas">Todas as unidades</option><option value="icarai">Icaraí</option><option value="sf">São Francisco</option></select>
     </div>
     <button class="help" data-act="howto"><i data-lucide="circle-help"></i><span>Como funciona</span></button>
-    <button class="help" data-act="theme" id="themeBtn" aria-label="Aparência"><i data-lucide="sun-moon"></i><span>Automático</span></button>
+    <button class="help" data-act="theme" id="themeBtn" aria-label="Aparência"><i data-lucide="sun"></i><span>Claro</span></button>
     <div class="who" id="who"></div>
   </div>
 </header>
@@ -919,10 +919,10 @@ async function backup(){if(!downloads){toast('Não é possível baixar a cópia 
   const data={geradoEm:new Date().toISOString(),members:S.members,plans:S.plans,tasks:S.tasks,entries:S.entries,settings:S.settings,shops:S.shops,marks:S.marks};
   const d=new Date(),n=`planejamento-coram-deo-copia-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   try{await downloads.save({filename:n,data:JSON.stringify(data,null,1)});toast('Cópia de segurança salva.')}catch(e){if(e?.code!=='declined')toast('Não foi possível salvar a cópia.')}}
-const THEMES=[['','Automático','sun-moon'],['light','Claro','sun'],['dark','Escuro','moon']];
-let viewerTheme=null;
-function applyTheme(){const v=LS.get('genebra-theme')||'',r=document.documentElement;if(viewerTheme===null)viewerTheme=r.getAttribute('data-theme')||'';if(v)r.setAttribute('data-theme',v);else if(viewerTheme)r.setAttribute('data-theme',viewerTheme);else r.removeAttribute('data-theme');
-  const th=THEMES.find(x=>x[0]===v)||THEMES[0],b=$('#themeBtn');if(b){b.innerHTML=`${I(th[2])}<span>${th[1]}</span>`;b.title='Aparência: '+th[1];icons()}}
+const THEMES=[['light','Claro','sun'],['dark','Escuro','moon'],['auto','Automático','sun-moon']];
+const curTheme=()=>{const v=LS.get('genebra-theme');return THEMES.some(x=>x[0]===v)?v:'light'};
+function applyTheme(){const v=curTheme(),r=document.documentElement;if(v==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',v);
+  const th=THEMES.find(x=>x[0]===v),b=$('#themeBtn');if(b){b.innerHTML=`${I(th[2])}<span>${th[1]}</span>`;b.title='Aparência: '+th[1];icons()}}
 function openOv(html,mid=true){const o=$('#ov');o.className='ov'+(mid?' mid':'');o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><button class="x" data-act="close" aria-label="Fechar">${I('x')}</button>${html}</div>`;o.hidden=false;icons();if(mid)o.querySelector('input:not(.sr):not([type=radio]):not([type=checkbox]),textarea')?.focus()}
 function closeOv(){flushMarks();V.ann=false;const o=$('#ov');o.hidden=true;o.innerHTML='';S.open=null}
 function memberOpts(sel){const ms=sorted(S.members.filter(m=>m.active!==false),'name');const o=m=>`<option value="${esc(m.id)}" ${m.id===sel?'selected':''}>${esc(m.name)}</option>`;return`<optgroup label="Professores">${ms.filter(m=>m.role==='professor').map(o).join('')}</optgroup><optgroup label="Coordenação">${ms.filter(m=>m.role!=='professor').map(o).join('')}</optgroup>`}
@@ -1018,7 +1018,7 @@ document.addEventListener('click',async e=>{
   else if(a==='aundo'){const s=V.hist.pop();if(s!=null){V.items=JSON.parse(s);paintMarks();drawPins();drawAnnBar();queueSave()}}
   else if(a==='aclear'){if(!V.items.length)return;V.hist.push(JSON.stringify(V.items));V.items=[];paintMarks();drawPins();drawAnnBar();queueSave();toast('Marcações apagadas. Use Desfazer para trazer de volta.')}
   else if(a==='pdel'){V.hist.push(JSON.stringify(V.items));const nn=Number(b.dataset.n);V.items=V.items.filter(x=>!(x.k==='pin'&&x.n===nn));let k=0;for(const x of V.items.filter(x=>x.k==='pin').sort((p,q)=>p.n-q.n))x.n=++k;paintMarks();drawPins();drawAnnBar();queueSave()}
-  else if(a==='theme'){const v=LS.get('genebra-theme')||'',i=THEMES.findIndex(x=>x[0]===v);LS.set('genebra-theme',THEMES[(i+1)%THEMES.length][0]||null);applyTheme()}
+  else if(a==='theme'){const i=THEMES.findIndex(x=>x[0]===curTheme());LS.set('genebra-theme',THEMES[(i+1)%THEMES.length][0]);applyTheme()}
   else if(a==='copy'){try{await navigator.clipboard.writeText(b.dataset.v||'');toast('Copiado!')}catch(e){toast('Não foi possível copiar. Selecione o texto e copie.')}}
   else if(a==='dl'){const t=tasks().find(t=>t.id===id);if(t){b.disabled=true;await dlFiles(t);b.disabled=false}}
   else if(a==='backup')backup();
