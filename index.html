@@ -434,6 +434,60 @@ svg.ov2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ove
 .respsum{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
 .respsum .resp{font-size:14px;padding:6px 12px}
 @media(max-width:560px){.groups.flow .group{padding-left:18px}.gstep{position:static;margin-bottom:8px}}
+.segtabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:0 0 14px}
+.segtabs button{display:inline-flex;gap:6px;align-items:center;border:0;background:none;padding:10px 14px;font:inherit;font-weight:600;color:var(--mut);border-bottom:3px solid transparent;cursor:pointer;margin-bottom:-1px}
+.segtabs button[aria-selected=true]{color:var(--navy);border-bottom-color:var(--red)}
+:root[data-theme=dark] .segtabs button[aria-selected=true]{color:var(--ink)}
+.pvbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 16px}.pvbar .seg2{margin:0}.pvbar input[type=search]{max-width:280px}
+.fl{font-size:13px;font-weight:600;color:var(--mut);padding:0 8px;align-self:center}
+.seg2 .fl{border-right:1px solid var(--line);padding:0 12px}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.ptile{display:flex;flex-direction:column;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;font:inherit;color:var(--ink);cursor:pointer;transition:box-shadow .15s,border-color .15s}
+.ptile:hover,.ptile:focus-visible{border-color:var(--blue);box-shadow:var(--shadow)}
+.tthumbs{display:flex;gap:6px;height:118px;padding:10px 10px 0;background:light-dark(#eef1f6,#141c2e);overflow:hidden;align-items:flex-end}
+.tthumbs img{flex:1;min-width:0;height:108px;object-fit:cover;object-position:top;border-radius:4px 4px 0 0;box-shadow:0 1px 4px #0002;background:#fff}
+.tthumbs .tic{flex:1;display:grid;place-items:center;height:100%;color:var(--blue)}.tthumbs .tic svg{width:40px;height:40px}
+.ptile.empty0 .tic{color:var(--mut)}
+.tt{padding:12px 14px}.tt b{display:block;font-size:16px}.tt small{color:var(--mut);font-size:13px}
+.pvhead h3{display:flex;gap:8px;align-items:center;font-size:22px;margin:0 0 4px}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.fchips button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink);min-height:36px}
+.fchips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.pcard{display:flex;flex-direction:column;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden;padding:0;font:inherit;color:var(--ink);cursor:pointer;transition:transform .12s,box-shadow .15s,border-color .15s}
+.pcard:hover,.pcard:focus-visible{border-color:var(--blue);box-shadow:var(--shadow);transform:translateY(-2px)}
+.th{display:block;aspect-ratio:4/5;background:light-dark(#eef1f6,#141c2e);overflow:hidden;border-bottom:1px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top;background:#fff;display:block}
+.th.ph{display:grid;place-content:center;justify-items:center;gap:6px;color:var(--mut)}.th.ph svg{width:34px;height:34px}.th.ph small{font-size:12px}
+.pc{display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px}
+.pc b{font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pm{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;color:var(--mut)}.pm span{display:inline-flex;gap:4px;align-items:center}.pm svg{width:13px;height:13px}
+.pc .st{align-self:flex-start;font-size:12px}
+.ov.dv .sheet{width:min(1280px,100%)}
+.dvgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;flex:1;min-height:0}
+.dvmain{display:flex;flex-direction:column;min-height:0}
+.dvside{overflow:auto}
+.dvinfo{margin:0;display:grid;gap:10px}.dvinfo div{border-bottom:1px solid var(--line);padding-bottom:8px}
+.dvinfo dt{font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center;text-transform:uppercase;letter-spacing:.04em}.dvinfo dt svg{width:14px;height:14px}
+.dvinfo dd{margin:2px 0 0;font-weight:600}
+.dvdesc h4{margin:14px 0 4px;font-size:14px}.dvdesc p{margin:0;white-space:pre-wrap;font-size:14px}
+.dvact{display:grid;gap:8px;margin-top:16px}.dvact .btn{justify-content:center}
+.vhead .hint{white-space:nowrap}
+@media(max-width:860px){.dvgrid{grid-template-columns:1fr}.dvside{order:-1}.dvinfo{grid-template-columns:repeat(2,1fr)}}
+.f.simple{gap:14px}
+.sstep{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:10px}
+.sstep h3{margin:0;display:flex;gap:10px;align-items:center;font-size:17px}
+.sstep .num{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.ochips{display:flex;flex-wrap:wrap;gap:8px}
+.ochip{position:relative;cursor:pointer}
+.ochip input{position:absolute;opacity:0;width:1px;height:1px}
+.ochip span{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 12px;font-size:14px;min-height:40px}
+.ochip span svg{width:16px;height:16px}
+.ochip small{color:var(--mut);font-size:12px;margin-left:4px}
+.ochip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}.ochip input:checked+span small{color:#d7def0}
+.ochip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.ochips.big .ochip span{padding:12px 16px;font-weight:600}
+.ochips.people .ochip span{flex-direction:row}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top">
@@ -505,7 +559,7 @@ const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const SURL={};/* signed links of private files: path -> {u,exp} */
 const safeUrl=u=>{if(typeof u!=='string')return'';if(u.startsWith('sb:')){const c=SURL[u.slice(3)];return c&&c.exp>Date.now()?c.u:''}return u.startsWith('https://')?u:''};
 async function signAll(){if(!sb)return;const now=Date.now(),need=new Set();
-  const walk=fs=>{for(const f of fs||[])if(typeof f?.url==='string'&&f.url.startsWith('sb:')){const k=f.url.slice(3),c=SURL[k];if(!c||c.exp<now+3600e3)need.add(k)}};
+  const walk=fs=>{for(const f of fs||[])for(const u of [f?.url,f?.thumb])if(typeof u==='string'&&u.startsWith('sb:')){const k=u.slice(3),c=SURL[k];if(!c||c.exp<now+3600e3)need.add(k)}};
   for(const x of S.plans)walk(x.files);for(const x of S.entries)walk(x.files);
   const ps=[...need];let changed=false;
   for(let i=0;i<ps.length;i+=100){const {data,error}=await sb.storage.from('arquivos').createSignedUrls(ps.slice(i,i+100),43200);if(error||!data)continue;
@@ -576,7 +630,8 @@ async function collectFiles(form){
     const path=`u/${new Date().getFullYear()}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}-${f.name.normalize('NFD').replace(/[^\w.-]+/g,'_').slice(-80)}`;
     const {error}=await sb.storage.from('arquivos').upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false});
     if(error)throw new Error((error.message||'Falha no envio')+' ('+f.name+')');
-    out.push({kind:'asset',name:f.name,path,url:'sb:'+path,type:f.type||'',size:f.size||0});
+    const th=await upThumb(await thumbFromFile(f));
+    out.push({kind:'asset',name:f.name,path,url:'sb:'+path,type:f.type||'',size:f.size||0,...(th?{thumb:th}:{})});
   }
   for(const raw of (form.querySelector('[name=links]')?.value||'').split(/\s+/)){
     const u=raw.trim();if(!u)continue;
@@ -701,12 +756,95 @@ function vFolder(){const {seg,k}=S.folder;if(!FOLD[k]||!SEGFOLD[seg])return S.fo
   <div class="bar"><h2>${I(F.ic)} ${esc(fLabel(k,seg))}</h2>${yearSel()}${add}</div><p class="sub">${esc(F.d)} · ${esc(SEG[seg])} · ${S.year}</p>
   ${gl.filter(Boolean).length>1?`<div class="gchips" role="group" aria-label="Filtrar por turma"><button data-act="fgr" data-grade="" aria-pressed="${!gsel}">Todas as turmas</button>${gl.filter(Boolean).map(g=>`<button data-act="fgr" data-grade="${esc(g)}" aria-pressed="${gsel===g}">${esc(g)}</button>`).join('')}</div>`:''}
   ${groups.length?groups.map(g=>`<section class="fgroup"><h3>${esc(g.title)}<span class="count">${g.ps.length+g.ts.length}</span></h3><div class="items">${g.ps.map(planRow).join('')}${g.ts.map(t=>itemHtml(t)).join('')}</div></section>`).join(''):`<p class="empty">${I('folder-open','big')}<br>Esta pasta ainda está vazia${gsel?' para '+esc(gsel):''}.${add?'<br>Use o botão acima para adicionar.':''}</p>`}`}
-function vPlanejamento(){if(S.folder)return vFolder();
-  const mode=S.pmode==='turma'?'turma':'pastas';
-  const sw=`<div class="seg2" role="group" aria-label="Como ver o planejamento"><button data-act="pmode" data-m="pastas" aria-pressed="${mode==='pastas'}">${I('folder')}Por pastas</button><button data-act="pmode" data-m="turma" aria-pressed="${mode==='turma'}">${I('table')}Por turma e bimestre</button></div>`;
-  if(mode==='turma')return vVisao(sw);
-  return`<div class="bar"><h2>Planejamento ${S.year}</h2>${yearSel()}${isPlan()?`<button class="btn" data-act="newPlan">${I('plus')}Novo planejamento</button>`:''}</div>${sw}<p class="legend"><span>${I('mouse-pointer-click')}As mesmas pastas do Drive. Toque numa pasta para abrir.</span></p>
-  ${segsShown().map(seg=>`<section class="segsec"><h3>${I('school')}${esc(SEG[seg])}</h3>${folderGrid(seg)}</section>`).join('')}`}
+/* ---------- Planejamento visual: galeria com miniaturas, filtros e visualização ---------- */
+const PVM={pastas:['Pastas','folder'],turmas:['Turmas','users'],bimestres:['Bimestres','calendar-range']};
+const PV=()=>{if(!S.pv)S.pv={mode:LS.get('genebra-pvmode')||'pastas',seg:'',f:'',g:'',b:-1};if(!PVM[S.pv.mode])S.pv.mode='pastas';return S.pv};
+const firstFile=fs=>(fs||[]).find(f=>f&&f.kind!=='ref'&&(safeUrl(f.url)||String(f.url||'').startsWith('sb:')))||null;
+function pvItems(seg){const out=[];
+  for(const p of plans().filter(p=>p.year===S.year&&p.segment===seg))out.push({t:'plan',id:p.id,title:p.title,grade:p.grade||'',bim:p.bimester||(p.month?MBIM[p.month]:0)||0,month:p.month||0,folder:planFolder(p),file:firstFile(p.files),nf:(p.files||[]).length,o:p});
+  for(const t of scoped().filter(t=>t.year===S.year&&t.segment===seg)){const le=lastEnvio(t.id);out.push({t:'task',id:t.id,title:t.title,grade:t.grade||'',bim:t.bimester||0,month:0,folder:taskFolder(t),file:firstFile(le?.files),nf:(le?.files||[]).length,status:t.status,o:t})}
+  return out}
+const pvSort=seg=>(a,b)=>gIdx(seg,a.grade)-gIdx(seg,b.grade)||(a.bim||9)-(b.bim||9)||(a.month||0)-(b.month||0)||String(a.title).localeCompare(String(b.title),'pt',{numeric:true});
+/* thumbnails */
+const TH={};/* file url -> object URL made in this visit */
+const thumbOf=f=>f?(safeUrl(f.thumb)||TH[f.url]||''):'';
+function thumbHtml(it){const f=it.file,u=thumbOf(f),ic=FOLD[it.folder]?.ic||'file-text';
+  if(u)return`<span class="th"><img src="${esc(u)}" alt="" loading="lazy"></span>`;
+  const can=f&&(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name||'')||/image/.test(f.type||''));
+  return`<span class="th ph" ${can?`data-gen="${esc(it.t)}:${esc(it.id)}"`:''}>${I(f?(f.kind==='link'?'link':ic):'file-x')}<small>${f?(f.kind==='link'?'Link':can?'Gerando prévia…':'Arquivo'):'Sem arquivo'}</small></span>`}
+function pvCard(it,seg){const F=FOLD[it.folder];
+  return`<button class="pcard" data-act="pvopen" data-k="${it.t}" data-id="${esc(it.id)}">${thumbHtml(it)}<span class="pc"><b>${esc(it.title)}</b><span class="pm"><span>${I(F?.ic||'folder')}${esc(fLabel(it.folder,seg))}</span><span>${I('school')}${esc(it.grade||'Todas as turmas')}</span>${it.month?`<span>${I('calendar')}${esc(MONTH[it.month])}</span>`:it.bim?`<span>${I('calendar')}${it.bim}º bim</span>`:''}</span>${it.t==='task'?stPill(it.status):''}</span></button>`}
+function tile(act,val,label,ic,items,sub){const th=items.filter(x=>thumbOf(x.file)).slice(0,3);
+  return`<button class="ptile ${items.length?'':'empty0'}" data-act="pvset" data-d="${act}" data-v="${esc(val)}"><span class="tthumbs">${th.length?th.map(x=>`<img src="${esc(thumbOf(x.file))}" alt="">`).join(''):`<span class="tic">${I(ic)}</span>`}</span><span class="tt"><b>${esc(label)}</b><small>${items.length?items.length+' '+(items.length>1?'arquivos':'arquivo'):'Vazio'}${sub?' · '+sub:''}</small></span></button>`}
+function chipRow(d,cur,opts,label){return`<div class="fchips" role="group" aria-label="${esc(label)}"><span class="fl">${esc(label)}</span><button data-act="pvset" data-d="${d}" data-v="${d==='b'?-1:''}" aria-pressed="${d==='b'?cur<0:!cur}">Todos</button>${opts.map(([v,l])=>`<button data-act="pvset" data-d="${d}" data-v="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`).join('')}</div>`}
+function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg))pv.seg=segs.find(s=>pvItems(s).length)||segs[0];const seg=pv.seg;
+  const all=pvItems(seg),gs=grades(seg),fk=[...SEGFOLD[seg],...(all.some(x=>x.folder==='outros')?['outros']:[])];
+  const flt=x=>(!pv.f||x.folder===pv.f)&&(!pv.g||x.grade===pv.g||(!x.grade&&pv.g!=='__'))&&(pv.b<0||x.bim===pv.b);
+  const items=all.filter(flt).sort(pvSort(seg));
+  const head=`<div class="bar"><h2>Planejamento ${S.year}</h2>${yearSel()}${isPlan()?`<button class="btn" data-act="newPlan" data-seg="${seg}" data-grade="${esc(pv.g)}" data-level="${esc(FOLD[pv.f]?.plan||'')}">${I('plus')}Adicionar planejamento</button><button class="btn ghost" data-act="newTask" data-seg="${seg}" data-grade="${esc(pv.g)}" data-kind="${esc(FOLD[pv.f]?.kind||'')}">${I('user-plus')}Pedir atividade a um professor</button>`:''}</div>
+  ${segs.length>1?`<div class="segtabs" role="tablist">${segs.map(s=>`<button role="tab" data-act="pvset" data-d="seg" data-v="${s}" aria-selected="${s===seg}">${I('school')}${esc(SEG[s])}</button>`).join('')}</div>`:''}
+  <div class="pvbar"><div class="seg2" role="group" aria-label="Ver por"><span class="fl">Ver por</span>${Object.entries(PVM).map(([k,[l,ic]])=>`<button data-act="pvmode" data-m="${k}" aria-pressed="${pv.mode===k}">${I(ic)}${l}</button>`).join('')}</div><input type="search" id="pvq" placeholder="Buscar pelo nome" value="${esc(S.pvq||'')}"></div>`;
+  const q=(S.pvq||'').trim().toLowerCase();
+  if(q){const hit=all.filter(x=>x.title.toLowerCase().includes(q)).sort(pvSort(seg));S.pvList=hit.map(x=>x.t+':'+x.id);
+    return head+`<p class="sub">${hit.length} resultado${hit.length===1?'':'s'} para “${esc(S.pvq)}”</p><div class="pgrid">${hit.map(x=>pvCard(x,seg)).join('')||'<p class="empty">Nada encontrado.</p>'}</div>`}
+  // landing tiles for the main dimension
+  const main=pv.mode==='pastas'?'f':pv.mode==='turmas'?'g':'b';
+  const mainSet=main==='b'?pv.b>=0:!!pv[main];
+  if(!mainSet){S.pvList=[];let tiles='';
+    if(main==='f')tiles=fk.map(k=>tile('f',k,fLabel(k,seg),FOLD[k].ic,all.filter(x=>x.folder===k),'')).join('');
+    if(main==='g')tiles=[...gs.map(g=>tile('g',g,g,'users',all.filter(x=>x.grade===g),'')),...(all.some(x=>!x.grade)?[tile('g','__','Documentos de todas as turmas','layers',all.filter(x=>!x.grade),'')]:[])].join('');
+    if(main==='b')tiles=[1,2,3,4].map(b=>tile('b',b,b+'º bimestre','calendar',all.filter(x=>x.bim===b),[...new Set(all.filter(x=>x.bim===b&&x.month).map(x=>MONTH[x.month].slice(0,3)))].join(' · '))).join('')+tile('b',0,'Ano todo','map',all.filter(x=>!x.bim),'progressões e guias');
+    return head+`<p class="legend"><span>${I('mouse-pointer-click')}Escolha ${main==='f'?'uma pasta':main==='g'?'uma turma':'um bimestre'} para ver os arquivos com a prévia da primeira página.</span></p><div class="ptiles">${tiles}</div>`}
+  // crumbs + secondary chips + grouped gallery
+  const fLab=pv.f?fLabel(pv.f,seg):'',gLab=pv.g==='__'?'Todas as turmas':pv.g,bLab=pv.b<0?'':pv.b?pv.b+'º bimestre':'Ano todo';
+  const crumb=`<nav class="crumbs"><button class="back" data-act="pvset" data-d="${main}" data-v="${main==='b'?-1:''}">${I('arrow-left')}${pv.mode==='pastas'?'Todas as pastas':pv.mode==='turmas'?'Todas as turmas':'Todos os bimestres'}</button>${I('chevron-right')}<b>${esc(main==='f'?fLab:main==='g'?gLab:bLab)}</b></nav>`;
+  const base=all.filter(x=>main==='f'?x.folder===pv.f:main==='g'?(x.grade===pv.g||(pv.g==='__'&&!x.grade)):x.bim===pv.b);
+  const has=k=>new Set(base.map(x=>x[k]));
+  const chips=[main!=='f'?chipRow('f',pv.f,fk.filter(k=>has('folder').has(k)).map(k=>[k,fLabel(k,seg)]),'Pasta'):'',main!=='g'?chipRow('g',pv.g,gs.filter(g=>has('grade').has(g)).map(g=>[g,g]),'Turma'):'',main!=='b'?chipRow('b',pv.b,[1,2,3,4,0].filter(b=>has('bim').has(b)).map(b=>[b,b?b+'º bim':'Ano todo']),'Bimestre'):''].join('');
+  const groups=[];const by=(key,lab,order)=>{for(const v of order){const l=items.filter(x=>x[key]===v);if(l.length)groups.push([lab(v),l])}};
+  if(main==='f'&&pv.f==='semanal')by('month',m=>m?MONTH[m]:'Sem mês',[...new Set(items.map(x=>x.month))].sort((a,b)=>(a||99)-(b||99)));
+  else if(main==='f')by('grade',g=>g||'Todas as turmas',[...new Set(items.map(x=>x.grade))].sort((a,b)=>gIdx(seg,a)-gIdx(seg,b)));
+  else by('folder',k=>fLabel(k,seg),fk);
+  S.pvList=groups.flatMap(([,l])=>l.map(x=>x.t+':'+x.id));
+  return head+crumb+`<div class="pvhead"><h3>${I(main==='f'?FOLD[pv.f]?.ic||'folder':main==='g'?'users':'calendar')}${esc(main==='f'?fLab:main==='g'?gLab:bLab)}<span class="count">${items.length}</span></h3>${main==='f'&&FOLD[pv.f]?.d?`<p class="sub">${esc(FOLD[pv.f].d)}</p>`:''}</div>${chips}
+  ${groups.length?groups.map(([t,l])=>`<section class="fgroup"><h3>${esc(t)}<span class="count">${l.length}</span></h3><div class="pgrid">${l.map(x=>pvCard(x,seg)).join('')}</div></section>`).join(''):`<p class="empty">${I('folder-open','big')}<br>Nada aqui ainda com esses filtros.</p>`}`}
+/* thumbnail generation: rendered once from page 1; saved for everyone when a planner is viewing */
+let thQ=[],thBusy=0,thIO=null;const thTried=new Set();
+function thumbScan(){const els=[...document.querySelectorAll('[data-gen]')];if(!els.length)return;
+  if(!thIO&&'IntersectionObserver'in window)thIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){thIO.unobserve(e.target);thPush(e.target.dataset.gen)}},{rootMargin:'300px'});
+  for(const el of els){if(thIO)thIO.observe(el);else thPush(el.dataset.gen)}}
+function thPush(key){if(thTried.has(key))return;thTried.add(key);thQ.push(key);thRun()}
+async function thRun(){while(thBusy<2&&thQ.length){thBusy++;const key=thQ.shift();thMake(key).catch(()=>{}).finally(()=>{thBusy--;thRun()})}}
+async function renderThumb(src){const lib=await loadPdfLib();const doc=await lib.getDocument({data:src}).promise;const pg=await doc.getPage(1),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:360/v0.width});
+  const c=document.createElement('canvas');c.width=vp.width;c.height=Math.min(vp.height,vp.width*1.6);const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);await pg.render({canvasContext:ctx,viewport:vp}).promise;
+  return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.72))}
+async function imgThumb(blob){const u=URL.createObjectURL(blob);try{const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});const w=360,h=Math.min(Math.round(im.naturalHeight*w/im.naturalWidth),576);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(im,0,0,w,Math.round(im.naturalHeight*w/im.naturalWidth));return await new Promise(ok=>c.toBlob(ok,'image/jpeg',.72))}finally{URL.revokeObjectURL(u)}}
+async function thumbFromFile(file){try{return /pdf/.test(file.type)||/\.pdf$/i.test(file.name)?await renderThumb(new Uint8Array(await file.arrayBuffer())):/image/.test(file.type)?await imgThumb(file):null}catch(e){return null}}
+async function upThumb(blob){if(!blob||!sb)return null;const path=`thumbs/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,9)}.jpg`;const {error}=await sb.storage.from('arquivos').upload(path,blob,{contentType:'image/jpeg'});return error?null:'sb:'+path}
+async function thMake(key){const [t,id]=key.split(':');let coll,doc,files;
+  if(t==='plan'){coll='plans';doc=S.plans.find(p=>p.id===id);files=doc?.files}else{doc=lastEnvio(id);coll='entries';files=doc?.files}
+  if(!doc||!files)return;const i=files.findIndex(f=>f&&f.kind!=='ref'&&(safeUrl(f.url)||String(f.url||'').startsWith('sb:')));if(i<0)return;const f=files[i];if(f.thumb)return;
+  const u=safeUrl(f.url);if(!u)return;const r=await fetch(u);if(!r.ok)return;const blob=await r.blob();
+  const th=/image/.test(f.type||'')?await imgThumb(blob):await renderThumb(new Uint8Array(await blob.arrayBuffer()));if(!th)return;
+  TH[f.url]=URL.createObjectURL(th);
+  for(const el of document.querySelectorAll(`[data-gen="${CSS.escape(key)}"]`)){el.outerHTML=`<span class="th"><img src="${TH[f.url]}" alt=""></span>`}
+  if(isPlan()){const p=await upThumb(th);if(p){const nf=files.map((x,j)=>j===i?{...x,thumb:p}:x);try{await db.doc(coll+'/'+doc.id).update({files:nf})}catch(e){}}}}
+/* detail view */
+function pvOpen(k,id){let it,seg;const p=k==='plan'?planOf(id):null,t=k==='task'?tasks().find(x=>x.id===id):null;if(!p&&!t)return;
+  seg=(p||t).segment;it=pvItems(seg).find(x=>x.t===k&&x.id===id);if(!it)return;
+  const files=(k==='plan'?p.files:lastEnvio(id)?.files||[]).map((f,i)=>({...f,_fi:i})).filter(f=>f.kind!=='ref');
+  flushMarks();V.files=files;V.i=0;V.task=null;V.back=null;V.entry=null;V.canAnn=false;V.ann=false;V.items=[];V.hist=[];S.pvCur=k+':'+id;
+  const list=S.pvList||[],pos=list.indexOf(S.pvCur),prev=pos>0?list[pos-1]:'',next=pos>=0&&pos<list.length-1?list[pos+1]:'';
+  const o=$('#ov');o.className='ov view dv';
+  const info=[[FOLD[it.folder]?.ic||'folder','Pasta',fLabel(it.folder,seg)],['school','Turma',it.grade||'Todas as turmas'],it.month?['calendar','Mês',MONTH[it.month]]:null,it.bim?['calendar-range','Bimestre',it.bim+'º bimestre']:['map','Período','Ano todo'],['layers','Segmento',SEG[seg]],t?['user','Professor(a)',mName(t.assigneeId)]:null].filter(Boolean);
+  const desc=p?p.description:t.instructions;
+  o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(it.title)}"><div class="vhead">${prev?`<button class="btn ghost sm" data-act="pvnav" data-to="${esc(prev)}" aria-label="Anterior">${I('chevron-left')}</button>`:''}<h2>${esc(it.title)}</h2>${next?`<button class="btn ghost sm" data-act="pvnav" data-to="${esc(next)}" aria-label="Próximo">${I('chevron-right')}</button>`:''}${pos>=0?`<span class="hint">${pos+1} de ${list.length}</span>`:''}<button class="x" data-act="close" aria-label="Fechar">${I('x')}</button></div>
+  <div class="dvgrid"><div class="dvmain"><div id="vbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
+  <aside class="dvside">${t?`<div style="margin-bottom:10px">${stPill(t.status)}</div>`:''}<dl class="dvinfo">${info.map(([ic,l,v])=>`<div><dt>${I(ic)}${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  ${desc?`<div class="dvdesc"><h4>${t?'Orientações':'Observações'}</h4><p>${esc(desc)}</p></div>`:''}
+  <div class="dvact">${files.length?`<button class="btn" data-act="pvdl">${I('download')}Baixar arquivo</button>`:''}${p&&isPlan()?`<button class="btn ghost" data-act="newTask" data-plan="${esc(p.id)}">${I('user-plus')}Pedir atividade com base neste</button><button class="btn ghost" data-act="editPlan" data-id="${esc(p.id)}">${I('pen')}Editar</button>`:''}${t?`<button class="btn ghost" data-act="open" data-id="${esc(t.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div></aside></div></div>`;
+  o.hidden=false;drawView();icons()}
 function planItem(p){return`<div class="pitem"><div class="t"><span><span class="hint">${I(LEVEL[p.level][1])} ${esc(LEVEL[p.level][0])}${p.month?' · '+esc(MONTH[p.month]):''}</span><br><b>${esc(p.title)}</b></span>${isPlan()?`<span class="btns"><button class="btn ghost sm" data-act="newTask" data-plan="${esc(p.id)}">${I('plus')}Tarefa</button><button class="btn ghost sm" data-act="editPlan" data-id="${esc(p.id)}">${I('pen')}Editar</button></span>`:''}</div>${p.description?`<p>${esc(p.description)}</p>`:''}${filesHtml(p.files)}</div>`}
 function vTurma(){
   const seg=S.tseg,g=S.tgrade;if(!seg)return vVisao();
@@ -777,8 +915,8 @@ function draw(){
   else if(!m)h=vGate();
   else h=(S.stale?'<p class="note">Os dados podem estar desatualizados; tentando reconectar.</p>':'')+({inicio:vInicio,planejamento:vPlanejamento,turma:vTurma,quadro:vQuadro,acervo:vAcervo,graficas:vGraficas,equipe:vEquipe}[S.view])();
   $('#main').innerHTML=h;
-  if(fid==='q'){const el=document.getElementById('q');if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
-  refreshTask();icons();
+  if(fid==='q'||fid==='pvq'){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
+  refreshTask();icons();if(S.view==='planejamento')setTimeout(thumbScan,50);
 }
 
 /* ---------- overlays ---------- */
@@ -947,23 +1085,42 @@ function applyTheme(){const v=curTheme(),r=document.documentElement;if(v==='auto
 function openOv(html,mid=true){const o=$('#ov');o.className='ov'+(mid?' mid':'');o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><button class="x" data-act="close" aria-label="Fechar">${I('x')}</button>${html}</div>`;o.hidden=false;icons();if(mid)o.querySelector('input:not(.sr):not([type=radio]):not([type=checkbox]),textarea')?.focus()}
 function closeOv(){flushMarks();V.ann=false;const o=$('#ov');o.hidden=true;o.innerHTML='';S.open=null}
 function memberOpts(sel){const ms=sorted(S.members.filter(m=>m.active!==false),'name');const o=m=>`<option value="${esc(m.id)}" ${m.id===sel?'selected':''}>${esc(m.name)}</option>`;return`<optgroup label="Professores">${ms.filter(m=>m.role==='professor').map(o).join('')}</optgroup><optgroup label="Coordenação">${ms.filter(m=>m.role!=='professor').map(o).join('')}</optgroup>`}
-function planForm(p,pre){p=p||{};pre=pre||{};const seg=p.segment||pre.seg||(S.seg!=='todos'?S.seg:'fund1');const lv=p.level||pre.level||'mensal';return`<h2>${p.id?'Editar planejamento':'Novo planejamento'}</h2><p class="hint">${roleChip('coord')} Preenchido pela coordenação. Os professores das turmas vão ver este documento.</p><form class="f" id="fPlan" data-id="${esc(p.id||'')}">
-  <fieldset><legend>Que tipo de documento é?</legend><div class="rcards">${Object.entries(LEVEL).map(([k,[l,ic]])=>`<label><input type="radio" name="level" value="${k}" ${lv===k?'checked':''}>${I(ic)}${l}</label>`).join('')}</div></fieldset>
-  <label>Nome do documento<input type="text" name="title" required value="${esc(p.title)}" placeholder="Ex.: Plano Semanal – 3º ano (Outubro)"></label>
-  <div class="row2"><label>Segmento<select name="segment">${segOpts(seg)}</select></label><label>Turma<select name="grade">${gradeOpts(seg,p.grade??pre.grade??'',true)}</select></label><label>Ano letivo<input type="number" name="year" value="${esc(p.year||S.year)}" min="2020" max="2100"></label></div>
-  <div class="row2"><label>Mês<select name="month"><option value="">—</option>${MONTH.slice(1).map((n,i)=>`<option value="${i+1}" ${Number(p.month)===i+1?'selected':''}>${n}</option>`).join('')}</select></label><label>Bimestre<select name="bimester">${bimOpts(p.bimester||pre.bim)}</select><span class="hint">Escolhendo o mês, o bimestre se ajusta sozinho.</span></label></div>
-  <label>Observações para os professores<textarea name="description" rows="3" placeholder="Ex.: Unit 7, Formativa 4 no dia 07/10.">${esc(p.description)}</textarea></label>
-  ${p.files?.length?`<fieldset><legend>Arquivos já anexados (desmarque para remover)</legend>${p.files.map((f,i)=>`<label class="chip"><input type="checkbox" name="keep" value="${i}" checked>${I('paperclip')}${esc(f.name)}</label>`).join('')}</fieldset>`:''}
-  ${dropZone('upPlan',p.files?.length?'Anexar mais arquivos':'Anexe o arquivo do planejamento')}
-  <div class="btns"><button class="btn">${I('check')}Salvar planejamento</button>${p.id?`<button class="btn ghost" type="button" data-act="delPlan" data-id="${esc(p.id)}">${I('trash-2')}Excluir</button>`:''}</div></form>`}
-function taskForm(t,pre){t=t||{};pre=pre||{};const pl=planOf(t.planId||pre.plan);const seg=t.segment||pl?.segment||pre.seg||(S.seg!=='todos'?S.seg:'fund1');return`<h2>${t.id?'Editar tarefa':'Nova tarefa para um professor'}</h2><p class="hint">${roleChip('coord')} Preenchido pela coordenação. O professor escolhido recebe a tarefa na tela inicial dele.</p><form class="f" id="fTask" data-id="${esc(t.id||'')}">
-  <label>O que deve ser feito?<input type="text" name="title" required value="${esc(t.title)}" placeholder="Ex.: Atividade Long E Sound – 1º ano"></label>
-  <div class="row2"><label>Tipo de material<select name="kind">${Object.entries(KIND).map(([k,l])=>`<option value="${k}" ${(t.kind||pre.kind||'atividade')===k?'selected':''}>${l}</option>`).join('')}</select></label><label>Prazo para o professor<input type="date" name="dueDate" value="${esc(t.dueDate)}"></label></div>
-  <label>Professor(a) responsável<select name="assigneeId" required><option value="">Escolha quem vai fazer</option>${memberOpts(t.assigneeId)}</select></label>
-  <label>Baseado em qual planejamento?<select name="planId"><option value="">Nenhum</option>${sorted(plans().filter(p=>p.year===S.year||p.id===pl?.id),'title').map(p=>`<option value="${esc(p.id)}" ${pl&&pl.id===p.id?'selected':''}>${esc(p.title)}</option>`).join('')}</select><span class="hint">Ao escolher, turma e bimestre são preenchidos sozinhos.</span></label>
-  <div class="row2"><label>Segmento<select name="segment">${segOpts(seg)}</select></label><label>Turma<select name="grade">${gradeOpts(seg,t.grade||pl?.grade||pre.grade||'',true)}</select></label><label>Bimestre<select name="bimester">${bimOpts(t.bimester||pl?.bimester||pre.bim)}</select></label><label>Unidade<select name="unit">${unitOpts(t.unit||'')}</select></label></div>
-  <label>Orientações para o professor<textarea name="instructions" rows="4" placeholder="Ex.: Use as páginas 86 e 87 do livro. Fonte grande para o 1º ano.">${esc(t.instructions)}</textarea></label>
-  <div><button class="btn">${I('check')}${t.id?'Salvar alterações':'Criar tarefa'}</button></div></form>`}
+/* ---------- cadastro simples ---------- */
+const PLAN_FOLDS=['semanal','bim','anual','projetos','guia','outros'];
+const radioChips=(name,opts,cur,req)=>opts.map(([v,l,ic])=>`<label class="ochip"><input type="radio" name="${name}" value="${esc(v)}" ${String(cur)===String(v)?'checked':''} ${req?'required':''}><span>${ic?I(ic):''}${esc(l)}</span></label>`).join('');
+const gradeChips=(seg,cur)=>radioChips('grade',[['','Todas as turmas','layers'],...grades(seg).map(g=>[g,g])],cur||'');
+const segChips=cur=>Object.keys(SEG).length>1?`<div class="ochips">${radioChips('segment',Object.entries(SEG).map(([k,l])=>[k,l,'school']),cur)}</div>`:`<input type="hidden" name="segment" value="${esc(cur)}">`;
+const monthChips=cur=>radioChips('month',[...MONTH.slice(1).map((n,i)=>[i+1,n.slice(0,3)])],cur||'');
+const bimChips=cur=>radioChips('bimester',[1,2,3,4].map(b=>[b,b+'º bimestre']),cur||'');
+function planForm(p,pre){p=p||{};pre=pre||{};const seg=p.segment||pre.seg||(S.seg!=='todos'?S.seg:'fund1');
+  const fk=p.id?planFolder(P(p)):FOLD[p.folder]?p.folder:(LV2F[pre.level]||'semanal');
+  const fo=k=>[k,fLabel(k,seg),FOLD[k].ic];
+  return`<h2>${p.id?'Editar planejamento':'Adicionar planejamento'}</h2><form class="f simple" id="fPlan" data-id="${esc(p.id||'')}" data-fk="${fk}">
+  <section class="sstep"><h3><span class="num">1</span>Arquivo</h3>
+    ${p.files?.length?`<div class="ochips">${p.files.map((f,i)=>`<label class="chip"><input type="checkbox" name="keep" value="${i}" checked>${I('paperclip')}${esc(f.name)}</label>`).join('')}</div><p class="hint">Desmarque para remover um arquivo.</p>`:''}
+    ${dropZone('upPlan',p.files?.length?'Anexar mais arquivos':'Escolha o PDF do planejamento')}
+    <label>Nome<input type="text" name="title" required value="${esc(p.title)}" placeholder="Preenchido com o nome do arquivo"></label></section>
+  <section class="sstep"><h3><span class="num">2</span>Em qual pasta?</h3>${segChips(seg)}<div class="ochips big" id="foldChips">${radioChips('folder',PLAN_FOLDS.filter(k=>(SEGFOLD[seg]||[]).includes(k)||k==='outros').map(fo),fk,true)}</div></section>
+  <section class="sstep"><h3><span class="num">3</span>Para qual turma e quando?</h3><div class="ochips" id="gradeChips">${gradeChips(seg,p.grade??pre.grade)}</div>
+    <div class="whenm" ${fk==='semanal'?'':'hidden'}><p class="hint">Mês</p><div class="ochips">${monthChips(p.month)}</div></div>
+    <div class="whenb" ${fk==='bim'?'':'hidden'}><p class="hint">Bimestre</p><div class="ochips">${bimChips(p.bimester||pre.bim)}</div></div>
+    <p class="hint whena" ${['semanal','bim'].includes(fk)?'hidden':''}>Vale para o ano todo.</p></section>
+  <details class="alt"><summary>${I('sliders-horizontal')}Mais opções (observações, ano letivo)</summary><label>Observações para os professores<textarea name="description" rows="3" placeholder="Ex.: Unit 7, Formativa 4 no dia 07/10.">${esc(p.description)}</textarea></label><label>Ano letivo<input type="number" name="year" value="${esc(p.year||S.year)}" min="2020" max="2100"></label></details>
+  <div class="btns"><button class="btn big">${I('check')}Salvar</button>${p.id?`<button class="btn ghost" type="button" data-act="delPlan" data-id="${esc(p.id)}">${I('trash-2')}Excluir</button>`:''}</div></form>`}
+const TASK_KINDS=['atividade','homework','jogo','flashcards','formativa','somativa','teste','revisao','fonico','projeto','outro'];
+const KIC={atividade:'pencil-ruler',homework:'house',jogo:'dices',flashcards:'layers',formativa:'clipboard-check',somativa:'file-check-2',teste:'clipboard-list',revisao:'rotate-ccw',fonico:'audio-lines',projeto:'lightbulb',outro:'file'};
+function taskForm(t,pre){t=t||{};pre=pre||{};const pl=planOf(t.planId||pre.plan);const seg=t.segment||pl?.segment||pre.seg||(S.seg!=='todos'?S.seg:'fund1');
+  const profs=sorted(S.members.filter(m=>live(m)&&m.role==='professor'),'name');
+  return`<h2>${t.id?'Editar tarefa':'Pedir uma atividade a um professor'}</h2><form class="f simple" id="fTask" data-id="${esc(t.id||'')}">
+  ${pl?`<p class="note">${I(LEVEL[pl.level][1])} Com base em: <b>${esc(pl.title)}</b></p><input type="hidden" name="planId" value="${esc(pl.id)}">`:''}
+  <section class="sstep"><h3><span class="num">1</span>O que deve ser feito?</h3><label>Título<input type="text" name="title" required value="${esc(t.title)}" placeholder="Ex.: Atividade Long E Sound – 1º ano"></label>
+    <div class="ochips">${radioChips('kind',TASK_KINDS.map(k=>[k,KIND[k],KIC[k]]),t.kind||pre.kind||'atividade')}</div></section>
+  <section class="sstep"><h3><span class="num">2</span>Para quem?</h3>${segChips(seg)}<div class="ochips" id="gradeChips">${gradeChips(seg,t.grade||pl?.grade||pre.grade)}</div>
+    <div class="ochips people">${profs.map(m=>`<label class="ochip"><input type="radio" name="assigneeId" value="${esc(m.id)}" ${t.assigneeId===m.id?'checked':''} required><span>${I('user')}${esc(m.name)}${(m.grades||[]).length?`<small>${esc(m.grades.join(', '))}</small>`:''}</span></label>`).join('')||'<p class="empty">Cadastre professores na aba Equipe.</p>'}</div></section>
+  <section class="sstep"><h3><span class="num">3</span>Quando?</h3><div class="ochips">${bimChips(t.bimester||pl?.bimester||pre.bim)}</div><label style="max-width:260px">Prazo para o professor<input type="date" name="dueDate" value="${esc(t.dueDate)}"></label></section>
+  <details class="alt" ${t.instructions?'open':''}><summary>${I('sliders-horizontal')}Mais opções (orientações, unidade, planejamento)</summary><label>Orientações para o professor<textarea name="instructions" rows="4" placeholder="Ex.: Use as páginas 86 e 87 do livro.">${esc(t.instructions)}</textarea></label>
+    <label>Unidade<select name="unit">${unitOpts(t.unit||'')}</select></label>${pl?'':`<label>Baseado em qual planejamento?<select name="planId"><option value="">Nenhum</option>${sorted(plans().filter(p=>p.year===S.year),'title').map(p=>`<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}</select></label>`}</details>
+  <div class="btns"><button class="btn big">${I('check')}${t.id?'Salvar alterações':'Criar tarefa'}</button></div></form>`}
 function memberForm(m){m=m||{};const sg=m.segments||[],gs=m.grades||[],us=m.units||[];return`<h2>${m.id?'Editar pessoa':'Adicionar pessoa'}</h2><form class="f" id="fMember" data-id="${esc(m.id||'')}"><label>Nome<input type="text" name="name" required value="${esc(m.name)}"></label><label>E-mail (usado para entrar)<input type="email" name="email" required value="${esc(m.email)}" placeholder="nome@exemplo.com"></label>
   <fieldset><legend>Função</legend><div class="rcards">${Object.entries(ROLE).map(([k,l])=>`<label><input type="radio" name="role" value="${k}" ${(m.role||'professor')===k?'checked':''}>${I(k==='professor'?'user':k==='admin'?'shield':'clipboard-check')}${l}</label>`).join('')}</div><span class="hint">Professor(a) envia atividades. Planejador(a) cria planejamentos e tarefas, revisa, aprova e manda para a gráfica. Coordenação faz tudo e gerencia a equipe e os acessos.</span></fieldset>
   <fieldset><legend>Segmentos</legend><div class="btns">${Object.entries(SEG).map(([k,l])=>`<label class="chip"><input type="checkbox" name="segments" value="${k}" ${sg.includes(k)?'checked':''}>${l}</label>`).join('')}</div></fieldset>
@@ -1057,6 +1214,11 @@ document.addEventListener('click',async e=>{
   else if(a==='mst'){S.mst=b.dataset.s;render()}
   else if(a==='turma'){S.tseg=pre.seg;S.tgrade=pre.grade||'';if(location.hash!=='#turma')location.hash='turma';else render();if(pre.bim)setTimeout(()=>document.getElementById('bim-'+pre.bim)?.scrollIntoView({block:'start'}),150)}
   else if(a==='visao'){S.pmode='turma';LS.set('genebra-pmode','turma');location.hash='planejamento'}
+  else if(a==='pvset'){const pv=PV(),d=b.dataset.d,v=b.dataset.v;if(d==='seg'){pv.seg=v;pv.f='';pv.g='';pv.b=-1}else if(d==='b')pv.b=Number(v);else pv[d]=v;render();if(['f','g'].includes(d)||d==='b')window.scrollTo(0,0)}
+  else if(a==='pvmode'){const pv=PV();pv.mode=b.dataset.m;pv.f='';pv.g='';pv.b=-1;LS.set('genebra-pvmode',pv.mode);render()}
+  else if(a==='pvopen')pvOpen(b.dataset.k,id);
+  else if(a==='pvnav'){const [k,i]=b.dataset.to.split(':');pvOpen(k,i)}
+  else if(a==='pvdl'){const f=V.files[V.i],u=f&&safeUrl(f.url);if(!u){toast('Este arquivo não pode ser baixado daqui.');return}try{const r=await fetch(u);await downloads.save({filename:f.name||'arquivo',data:await r.blob()})}catch(e){toast('Não foi possível baixar.')}}
   else if(a==='folder'){S.folder={seg:b.dataset.seg,k:b.dataset.f};S.fgr='';render();window.scrollTo(0,0)}
   else if(a==='folders'){S.folder=null;render();window.scrollTo(0,0)}
   else if(a==='fgr'){S.fgr=b.dataset.grade||'';render()}
@@ -1084,7 +1246,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('toggle',e=>{if(e.target.id==='howDet'&&!e.target.open)LS.set('genebra-howto','1')},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeOv()});
-document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render()}if(e.target.id==='pvq'){S.pvq=e.target.value;render()}});
 document.addEventListener('dragover',e=>{const d=e.target.closest?.('[data-drop]');if(d){e.preventDefault();d.classList.add('over')}});
 document.addEventListener('dragleave',e=>{const d=e.target.closest?.('[data-drop]');if(d)d.classList.remove('over')});
 document.addEventListener('drop',e=>{const d=e.target.closest?.('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('over');const inp=d.querySelector('input[type=file]');try{inp.files=e.dataTransfer.files}catch(err){}showPicked(d)});
@@ -1098,9 +1260,10 @@ document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='year'){S.year=Number(el.value);LS.set('genebra-year',S.year);render()}
   if(el.id==='as'){LS.set('genebra-as',el.value||null);closeOv();if(location.hash!=='#inicio')location.hash='inicio';else render()}
   const f=el.form;if(!f)return;const E=f.elements;
-  if(el.name==='segment'&&(f.id==='fTask'||f.id==='fPlan'))E.grade.innerHTML=gradeOpts(el.value,'',true);
-  if(el.name==='month'&&f.id==='fPlan'&&el.value)E.bimester.value=String(MBIM[el.value]);
-  if(el.name==='planId'&&f.id==='fTask'){const p=planOf(el.value);if(p){E.segment.value=p.segment;E.grade.innerHTML=gradeOpts(p.segment,p.grade,true);E.bimester.value=p.bimester?String(p.bimester):''}}});
+  if(el.name==='segment'&&(f.id==='fTask'||f.id==='fPlan')){const gc=f.querySelector('#gradeChips');if(gc)gc.innerHTML=gradeChips(el.value,'');const fc=f.querySelector('#foldChips');if(fc){const cur=E.folder.value;fc.innerHTML=radioChips('folder',PLAN_FOLDS.filter(k=>(SEGFOLD[el.value]||[]).includes(k)||k==='outros').map(k=>[k,fLabel(k,el.value),FOLD[k].ic]),cur,true)}icons()}
+  if(el.name==='folder'&&f.id==='fPlan'){const k=el.value;f.querySelector('.whenm').hidden=k!=='semanal';f.querySelector('.whenb').hidden=k!=='bim';f.querySelector('.whena').hidden=['semanal','bim'].includes(k)}
+  if(el.type==='file'&&f.id==='fPlan'&&!E.title.value.trim()&&el.files[0])E.title.value=el.files[0].name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ');
+  if(el.name==='planId'&&f.id==='fTask'){const p=planOf(el.value);if(p){const sg=f.querySelector(`input[name=segment][value="${p.segment}"]`);if(sg)sg.checked=true;const gc=f.querySelector('#gradeChips');if(gc)gc.innerHTML=gradeChips(p.segment,p.grade);if(p.bimester){const b=f.querySelector(`input[name=bimester][value="${p.bimester}"]`);if(b)b.checked=true}icons()}}});
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,fd=new FormData(f),m=me(),now=Date.now(),btn=f.querySelector('button:not([type=button])');
   const run=async fn=>{const old=btn?.innerHTML;if(btn){btn.disabled=true;btn.textContent='Salvando…'}try{await fn()}catch(err){toast(err.message||String(err))}if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=old;icons()}};
@@ -1144,9 +1307,9 @@ document.addEventListener('submit',async e=>{
     const d={name:fd.get('name').trim(),email:em,role:fd.get('role'),segments:fd.getAll('segments'),units:fd.getAll('units'),grades:fd.getAll('grades'),active:true,updatedAt:now};if(id?await save('members/'+id,d,'update'):await save('members/'+nid('m'),{...d,userId:null,createdAt:now})){closeOv();toast('Equipe atualizada')}});
   if(f.id==='fGrades')await run(async()=>{const g={};for(const k of Object.keys(SEG))g[k]=String(fd.get(k)||'').split(',').map(x=>x.trim()).filter(Boolean);if(await save('settings/school',{grades:g,updatedAt:now}))toast('Turmas salvas')});
   if(f.id==='fPlan')await run(async()=>{const id=f.dataset.id,old=id?S.plans.find(p=>p.id===id):null,keep=fd.getAll('keep').map(Number);const files=[...(old?.files||[]).filter((x,i)=>keep.includes(i)),...await collectFiles(f)];
-    const d={level:fd.get('level')||'outro',title:fd.get('title').trim(),segment:fd.get('segment'),grade:fd.get('grade')||'',year:Number(fd.get('year'))||S.year,month:Number(fd.get('month'))||null,bimester:Number(fd.get('bimester'))||null,description:fd.get('description').trim(),files,updatedAt:now};
+    const fk=fd.get('folder')||'outros',mo=fk==='semanal'?Number(fd.get('month'))||null:null,d={folder:fk,level:FOLD[fk]?.plan||'outro',title:fd.get('title').trim(),segment:fd.get('segment'),grade:fd.get('grade')||'',year:Number(fd.get('year'))||S.year,month:mo,bimester:fk==='bim'?Number(fd.get('bimester'))||null:mo?MBIM[mo]:null,description:(fd.get('description')||'').trim(),files,updatedAt:now};if(fk==='semanal'&&!mo){toast('Escolha o mês do plano semanal.');return}if(fk==='bim'&&!d.bimester){toast('Escolha o bimestre.');return}
     if(id?await save('plans/'+id,d,'update'):await save('plans/'+nid('p'),{...d,createdBy:m.id,createdAt:now})){closeOv();toast('Planejamento salvo')}});
-  if(f.id==='fTask')await run(async()=>{const id=f.dataset.id,pl=planOf(fd.get('planId'));const d={title:fd.get('title').trim(),kind:fd.get('kind'),planId:fd.get('planId')||null,segment:fd.get('segment'),grade:fd.get('grade')||'',bimester:Number(fd.get('bimester'))||null,unit:fd.get('unit')||'',year:pl?.year||S.year,assigneeId:fd.get('assigneeId'),dueDate:fd.get('dueDate')||'',instructions:fd.get('instructions').trim(),updatedAt:now};
+  if(f.id==='fTask')await run(async()=>{const id=f.dataset.id,pl=planOf(fd.get('planId'));const d={folder:K2F[fd.get('kind')]||'atividades',title:fd.get('title').trim(),kind:fd.get('kind'),planId:fd.get('planId')||null,segment:fd.get('segment'),grade:fd.get('grade')||'',bimester:Number(fd.get('bimester'))||null,unit:fd.get('unit')||'',year:pl?.year||S.year,assigneeId:fd.get('assigneeId'),dueDate:fd.get('dueDate')||'',instructions:(fd.get('instructions')||'').trim(),updatedAt:now};if(!d.assigneeId){toast('Escolha o professor.');return}
     if(id){if(await save('tasks/'+id,d,'update')){closeOv();openTask(id);toast('Tarefa atualizada')}}
     else{const tid=nid('t');if(await save('tasks/'+tid,{...d,status:'a_fazer',createdBy:m.id,createdAt:now,approvedAt:null,approvedBy:null,print:{shopId:null,quantity:null,unitCost:null,totalCost:null,currency:'BRL',emailDraft:'',sentAt:null,sentBy:null}})){closeOv();toast('Tarefa criada para '+first(mName(d.assigneeId)))}}});
   if(f.id==='fEnvio')await run(async()=>{const t=tasks().find(t=>t.id===S.open);if(!t)return;const files=await collectFiles(f),note=fd.get('note').trim();if(!files.length){toast('Anexe o arquivo na área tracejada ou cole um link.');return}
