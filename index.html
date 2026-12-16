@@ -510,6 +510,15 @@ body.auth main#main{max-width:none;margin:0;padding:0!important}
 .authcard .gatef .btn.big{width:100%;justify-content:center}
 .authcard .gatef .linkbtn{justify-content:center;width:100%}
 @media(max-width:820px){.authwrap{grid-template-columns:1fr}.authbrand{padding:22px 22px 26px}.abmid ul,.abfoot,.abmid p{display:none}.abmid h1{font-size:28px;margin:16px 0 0}.authbrand::after{display:none}.authmain{place-items:start center}}
+.xlsv{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.xwrap{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);background:#fff;border-radius:6px}
+table.xl{border-collapse:collapse;font-size:14px;color:#1d2433;min-width:100%}
+table.xl td{border:1px solid #d5dae3;padding:6px 8px;vertical-align:top;max-width:340px;line-height:1.35}
+table.xl tr:first-child td{font-weight:700}
+.xtabs{margin-bottom:8px}
+.storbig{font-size:20px;margin:4px 0 8px}.storbig b{font-size:26px;color:var(--ink)}
+.meter{height:14px;border-radius:7px;background:light-dark(#e6e9ef,#2a3346);overflow:hidden}.meter span{display:block;height:100%;background:#1c55a6;border-radius:7px}.meter.warn span{background:#e09a00}.meter.bad span{background:#c8102e}
+.storl{list-style:none;padding:0;margin:10px 0}.storl li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top">
@@ -788,7 +797,7 @@ const PVM={pastas:['Pastas','folder'],turmas:['Turmas','users'],bimestres:['Bime
 const PV=()=>{if(!S.pv)S.pv={mode:LS.get('genebra-pvmode')||'pastas',seg:'',f:'',g:'',b:-1};if(!PVM[S.pv.mode])S.pv.mode='pastas';return S.pv};
 const firstFile=fs=>(fs||[]).find(f=>f&&f.kind!=='ref'&&(safeUrl(f.url)||String(f.url||'').startsWith('sb:')))||null;
 function pvItems(seg){const out=[];
-  for(const p of plans().filter(p=>p.year===S.year&&p.segment===seg))out.push({t:'plan',id:p.id,title:p.title,grade:p.grade||'',bim:p.bimester||(p.month?MBIM[p.month]:0)||0,month:p.month||0,folder:planFolder(p),file:firstFile(p.files),nf:(p.files||[]).length,o:p});
+  for(const p of plans().filter(p=>p.year===S.year&&p.segment===seg))out.push({t:'plan',id:p.id,title:p.title,sub:p.sub||'',grade:p.grade||'',bim:p.bimester||(p.month?MBIM[p.month]:0)||0,month:p.month||0,folder:planFolder(p),file:firstFile(p.files),nf:(p.files||[]).length,o:p});
   for(const t of scoped().filter(t=>t.year===S.year&&t.segment===seg)){const le=lastEnvio(t.id);out.push({t:'task',id:t.id,title:t.title,grade:t.grade||'',bim:t.bimester||0,month:0,folder:taskFolder(t),file:firstFile(le?.files),nf:(le?.files||[]).length,status:t.status,o:t})}
   return out}
 const pvSort=seg=>(a,b)=>gIdx(seg,a.grade)-gIdx(seg,b.grade)||(a.bim||9)-(b.bim||9)||(a.month||0)-(b.month||0)||String(a.title).localeCompare(String(b.title),'pt',{numeric:true});
@@ -829,7 +838,8 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
   const has=k=>new Set(base.map(x=>x[k]));
   const chips=[main!=='f'?chipRow('f',pv.f,fk.filter(k=>has('folder').has(k)).map(k=>[k,fLabel(k,seg)]),'Pasta'):'',main!=='g'?chipRow('g',pv.g,gs.filter(g=>has('grade').has(g)).map(g=>[g,g]),'Turma'):'',main!=='b'?chipRow('b',pv.b,[1,2,3,4,0].filter(b=>has('bim').has(b)).map(b=>[b,b?b+'º bim':'Ano todo']),'Bimestre'):''].join('');
   const groups=[];const by=(key,lab,order)=>{for(const v of order){const l=items.filter(x=>x[key]===v);if(l.length)groups.push([lab(v),l])}};
-  if(main==='f'&&pv.f==='semanal')by('month',m=>m?MONTH[m]:'Sem mês',[...new Set(items.map(x=>x.month))].sort((a,b)=>(a||99)-(b||99)));
+  if(main==='f'&&(pv.f==='semanal'||pv.f==='projetos'))by('month',m=>m?MONTH[m]:'Sem mês',[...new Set(items.map(x=>x.month))].sort((a,b)=>(a||99)-(b||99)));
+  else if(main==='f'&&items.some(x=>x.sub))by('sub',v=>v||'Outros',[...new Set(items.map(x=>x.sub))].sort((a,b)=>(a?0:1)-(b?0:1)||String(a).localeCompare(String(b),'pt')));
   else if(main==='f')by('grade',g=>g||'Todas as turmas',[...new Set(items.map(x=>x.grade))].sort((a,b)=>gIdx(seg,a)-gIdx(seg,b)));
   else by('folder',k=>fLabel(k,seg),fk);
   S.pvList=groups.flatMap(([,l])=>l.map(x=>x.t+':'+x.id));
@@ -902,6 +912,61 @@ function vAcervo(){
   return`<div class="bar"><h2>Acervo aprovado</h2><input type="search" id="q" placeholder="Buscar no acervo" value="${esc(S.q)}">${gradeFilter()}${kindFilter()}</div><p class="sub">Todos os materiais aprovados, prontos para consultar e reaproveitar.</p>
   ${ts.length?`<div class="acv">${ts.map(t=>`<article><div>${stPill(t.status)}</div><h3>${esc(t.title)}</h3><div class="meta" style="margin:0"><span class="tag">${I('tag')}${esc(KIND[t.kind]||'')}</span>${placeTag(t)}${unitTag(t)}<span class="tag">${I('user')}${esc(first(mName(t.assigneeId)))}</span></div>${filesHtml(lastEnvio(t.id)?.files)||'<p class="empty">Sem arquivo anexado.</p>'}<div class="btns">${viewBtn(t,'sm')}<button class="btn ghost sm" data-act="open" data-id="${esc(t.id)}">${I('chevron-right')}Ver detalhes</button></div></article>`).join('')}</div>`:'<p class="empty">Quando um material for aprovado, ele aparece aqui.</p>'}`;
 }
+/* storage use: lists every file in the bucket (sizes come from Supabase) and splits it by segment */
+const STOR_LIMIT=1024*1024*1024;
+const fmtMB=b=>b>=1024*1024*1024?(b/1024/1024/1024).toFixed(2).replace('.',',')+' GB':Math.round(b/1024/1024)+' MB';
+async function storageUsage(){const size={};let n=0;
+  async function walk(prefix){for(let off=0;;off+=1000){const {data,error}=await sb.storage.from('arquivos').list(prefix,{limit:1000,offset:off,sortBy:{column:'name',order:'asc'}});if(error)throw new Error(error.message);
+      for(const o of data||[]){const p=prefix?prefix+'/'+o.name:o.name;if(!o.id&&!o.metadata)await walk(p);else{size[p]=Number(o.metadata?.size)||0;n++}}
+      if(!data||data.length<1000)break}}
+  await walk('');
+  const seg={},owner={};const tag=(f,sg)=>{for(const u of [f?.url,f?.thumb])if(typeof u==='string'&&u.startsWith('sb:'))owner[u.slice(3)]=sg};
+  for(const p of S.plans)for(const f of p.files||[])tag(f,p.segment);
+  for(const e of S.entries){const t=S.tasks.find(x=>x.id===e.taskId);for(const f of e.files||[])tag(f,t?.segment||'')}
+  let total=0;for(const [p,b] of Object.entries(size)){total+=b;const k=owner[p]!=null?(SEG[owner[p]]?owner[p]:'outros'):'soltos';seg[k]=(seg[k]||0)+b}
+  return{total,n,seg,at:Date.now()}}
+function storBox(){const u=S.stor;const pct=u?Math.min(100,u.total/STOR_LIMIT*100):0,cls=pct>=90?'bad':pct>=75?'warn':'';
+  const rows=u?[...Object.keys(SEG),'outros','soltos'].filter(k=>u.seg[k]).map(k=>`<li><span>${esc(SEG[k]||(k==='outros'?'Outros documentos':'Arquivos sem cadastro (sobras de envios apagados)'))}</span><b>${fmtMB(u.seg[k])}</b></li>`).join(''):'';
+  return`<section class="box stor" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 8px">${I('hard-drive')} Armazenamento</h3>
+  ${u?`<p class="storbig"><b>${fmtMB(u.total)}</b> usados de 1 GB <span class="hint">(plano grátis do Supabase)</span></p><div class="meter ${cls}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><span style="width:${pct.toFixed(1)}%"></span></div>
+  <p class="hint">${Math.round(pct)}% usado · livre: <b>${fmtMB(Math.max(0,STOR_LIMIT-u.total))}</b> · ${u.n} arquivos${pct>=75?` · ${I('triangle-alert')} Perto do limite: considere o plano Pro do Supabase (US$ 25/mês, 100 GB) ou guardar os arquivos maiores como link do Drive.`:''}</p>
+  <ul class="storl">${rows}</ul><p class="hint">Calculado em ${esc(fmtT(u.at))}. O banco de dados (textos e registros) tem um limite separado de 500 MB e usa muito pouco.</p>`:`<p class="hint" id="storSt">${S.storErr?esc(S.storErr):'Calculando…'}</p>`}
+  <div><button class="btn ghost sm" data-act="stor">${I('refresh-cw')}Atualizar</button></div></section>`}
+async function loadStor(force){if(S.storBusy||(S.stor&&!force))return;S.storBusy=true;S.storErr='';try{S.stor=await storageUsage()}catch(e){S.storErr='Não foi possível calcular agora: '+(e.message||e)}S.storBusy=false;if(S.view==='equipe')render()}
+function impBox(){const done=S.settings.filter(x=>String(x.id).startsWith('pacote_')).sort((a,b)=>(b.at||0)-(a.at||0));
+  return`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 8px">${I('package-open')} Importar pacote de arquivos</h3><p class="hint" style="margin-top:0">Use os pacotes .zip preparados para o portal (por exemplo, as pastas do Infantil). Tudo entra nas pastas, turmas e meses certos. Pode importar o mesmo pacote de novo: o que já entrou não é duplicado.</p>
+  ${done.map(d=>`<p class="hint">${I('circle-check')} ${esc(d.label||d.id)}: ${d.docs} itens e ${d.files} arquivos, em ${esc(fmtT(d.at))}${d.skipped?` (${d.skipped} não entraram)`:''}.</p>`).join('')}
+  <form class="f" id="fImp"><label>Pacote (.zip)<input type="file" name="pkg" accept=".zip,application/zip" required></label><p class="hint" id="impStatus" role="status"></p><div><button class="btn">${I('upload')}Importar</button></div></form></section>`}
+let jszipLib=null;
+function loadZipLib(){if(jszipLib)return jszipLib;jszipLib=new Promise((ok,no)=>{if(window.JSZip)return ok(window.JSZip);const s=document.createElement('script');s.src='vendor/jszip.min.js';s.onload=()=>ok(window.JSZip);s.onerror=()=>{jszipLib=null;no(new Error('Não foi possível carregar o leitor de .zip.'))};document.head.appendChild(s)});return jszipLib}
+const gradeForAge=(seg,a)=>{if(!a)return'';const gs=grades(seg);return gs.find(g=>new RegExp('(^|\\D)'+a+'(\\D|$)').test(g))||(DEF_GRADES[seg]||[]).find(g=>g.endsWith(' '+a))||''};
+async function importPackage(file,say){
+  const JSZip=await loadZipLib();const zip=await JSZip.loadAsync(file);const mf=zip.file('manifest.json');if(!mf)throw new Error('Este .zip não é um pacote do portal (falta o manifest.json).');
+  let man;try{man=JSON.parse(await mf.async('string'))}catch(e){throw new Error('O manifest.json do pacote está danificado.')}
+  if(man?.version!==1||!Array.isArray(man.items))throw new Error('Versão de pacote desconhecida.');
+  const pkg=String(man.name||'pacote').replace(/[^\w-]/g,'').slice(0,40)||'pacote',okPath=p=>typeof p==='string'&&/^(files|thumbs)\/[\w.-]{1,80}$/.test(p)&&zip.file(p);
+  const KEEP=['title','folder','level','month','bimester','year','sub','description','imported'],m=realMe(),now=Date.now();
+  const items=man.items.filter(it=>it&&it.coll==='plans'&&/^[\w-]{1,80}$/.test(it.id||'')&&it.data&&SEG[it.data.segment]);
+  const up={};let nUp=0,skipped=0;const todo=[];try{if(!S.stor)S.stor=await storageUsage();if(S.stor.total+file.size>STOR_LIMIT)throw new Error(`Não cabe: o pacote tem ${fmtMB(file.size)} e restam ${fmtMB(Math.max(0,STOR_LIMIT-S.stor.total))} no Supabase.`)}catch(e){if(/Não cabe/.test(e.message))throw e}
+  for(const it of items){const old=S.plans.find(p=>p.id===it.id);if(old&&(old.files||[]).length>=(it.files||[]).length&&(old.files||[]).every(f=>f.url))continue;
+    for(const f of it.files||[]){if(okPath(f.p)&&!todo.includes(f.p))todo.push(f.p);if(okPath(f.thumb)&&!todo.includes(f.thumb))todo.push(f.thumb)}}
+  let i=0;const total=todo.length;
+  async function worker(){while(i<todo.length){const p=todo[i++];const ent=zip.file(p);const blob=await ent.async('blob');
+    if(blob.size>50*1024*1024){skipped++;continue}
+    const path=(p.startsWith('thumbs/')?'thumbs/':'imp/')+pkg+'/'+p.split('/')[1];const ext=p.split('.').pop().toLowerCase();
+    const ct=ext==='pdf'?'application/pdf':ext==='jpg'||ext==='jpeg'?'image/jpeg':ext==='png'?'image/png':ext==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'application/octet-stream';
+    const {error}=await sb.storage.from('arquivos').upload(path,blob,{upsert:true,contentType:ct});
+    if(error&&!/exists/i.test(error.message||'')){skipped++;continue}up[p]=path;nUp++;say(`Enviando arquivos: ${nUp} de ${total}…`)}}
+  await Promise.all([1,2,3,4].map(worker));
+  const rows=[];
+  for(const it of items){const old=S.plans.find(p=>p.id===it.id);const fs=(it.files||[]).filter(f=>up[f.p]).map(f=>({kind:'asset',name:String(f.name||'arquivo').slice(0,160),path:up[f.p],url:'sb:'+up[f.p],type:String(f.type||''),size:Number(f.size)||0,...(up[f.thumb]?{thumb:'sb:'+up[f.thumb]}:{}),...(Number.isInteger(f.sheet)?{sheet:f.sheet}:{})}));
+    if(!fs.length)continue;const d={};for(const k of KEEP)if(it.data[k]!=null)d[k]=it.data[k];
+    rows.push({coll:'plans',id:it.id,data:{...(old||{}),...d,segment:it.data.segment,grade:old?.grade??gradeForAge(it.data.segment,Number(it.gradeAge)||0),files:fs,createdBy:old?.createdBy||m?.id||null,createdAt:old?.createdAt||now,updatedAt:now}});
+    delete rows[rows.length-1].data.id}
+  for(let k=0;k<rows.length;k+=100){const {error}=await sb.from('docs').upsert(rows.slice(k,k+100));if(error)throw new Error(error.message);say(`Gravando: ${Math.min(k+100,rows.length)} de ${rows.length}…`)}
+  const label=String(file.name||pkg).replace(/\.zip$/i,'').slice(0,80);
+  await db.doc('settings/pacote_'+String(label).normalize('NFD').replace(/[^\w-]+/g,'_').slice(0,60)).set({label,at:Date.now(),docs:rows.length,files:nUp,skipped,by:m?.id||null});
+  S.stor=null;return{docs:rows.length,files:nUp,skipped,already:items.length-rows.length}}
 function migBox(){const done=S.settings.find(x=>x.id==='migracao');
   return`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 8px">${I('database')} Trazer os dados do portal antigo</h3>${done?`<p class="hint">Já importado em ${esc(fmtT(done.at))}: ${done.docs} registros e ${done.files} arquivos${done.missing?` (${done.missing} arquivos não encontrados)`:''}. Pode importar de novo se precisar; nada é duplicado.</p>`:''}
   <form class="f" id="fMig"><label>1. Cópia de segurança do portal antigo (arquivo .json)<input type="file" name="json" accept=".json,application/json" required></label>
@@ -917,6 +982,8 @@ function vEquipe(){
   <table class="stack"><thead><tr><th>Nome</th><th>Função</th><th>Turmas</th><th>Unidades</th><th>Acesso</th>${p?'<th></th>':''}</tr></thead><tbody>${ms.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.demo?' <span class="tag">teste</span>':''}</td><td><span class="role ${m.role==='professor'?'r-prof':'r-coord'}">${I(m.role==='professor'?'user':m.role==='admin'?'shield':'clipboard-check')}${esc(ROLE[m.role]||'')}</span></td><td>${esc((m.grades||[]).join(', ')||(m.segments||[]).map(s=>SEG[s]||s).join(', ')||'—')}</td><td>${esc((m.units||[]).map(u=>UNIT[u]).join(', ')||'—')}</td><td>${acc(m)}${m.email&&p?`<br><span class="hint">${esc(m.email)}</span>`:''}</td>${p?`<td><div class="btns"><button class="btn ghost sm" data-act="editMember" data-id="${esc(m.id)}">${I('pen')}Editar</button><button class="btn ghost sm" data-act="gencode" data-id="${esc(m.id)}">${I('key-round')}${m.codeAt||m.authId?'Novo código':'Gerar código'}</button>${m.id!==realMe()?.id?`<button class="btn ghost sm" data-act="mactive" data-id="${esc(m.id)}">${I(m.active===false?'unlock':'ban')}${m.active===false?'Reativar':'Desativar'}</button>`:''}</div></td>`:''}</tr>`).join('')}</tbody></table>
   ${p?`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 12px">Turmas de cada segmento</h3><form class="f" id="fGrades">${Object.entries(SEG).map(([k,l])=>`<label>${l}<input type="text" name="${k}" value="${esc(grades(k).join(', '))}"><span class="hint">Separe por vírgulas, na ordem em que devem aparecer.</span></label>`).join('')}<div><button class="btn ghost">${I('check')}Salvar turmas</button></div></form></section>`:''}
   ${adm&&demo?`<p class="note" style="margin-top:24px">Há ${demo} registros de exemplo (marcados como teste). <button class="btn red sm" data-act="delDemo">${I('trash-2')}Apagar dados de exemplo</button></p>`:''}
+  ${adm?storBox():''}
+  ${adm?impBox():''}
   ${adm?migBox():''}
   ${adm?`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 8px">${I('shield-check')} Cópia de segurança</h3><p style="margin:0 0 12px" class="hint">Os dados já ficam guardados no servidor. Para ter uma cópia sua, baixe de vez em quando o arquivo com tudo: equipe, planejamentos, tarefas, comentários, gráficas e marcações. Os PDFs continuam no portal e no Drive.</p><button class="btn ghost" data-act="backup">${I('download')}Baixar cópia de segurança</button></section>`:''}`;
 }
@@ -944,7 +1011,7 @@ function draw(){
   document.body.classList.toggle('auth',(!m&&!!S.got.members&&!S.err)||!!(S.recover&&S.uid));
   $('#main').innerHTML=h;
   if(fid==='q'||fid==='pvq'){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
-  refreshTask();icons();if(S.view==='planejamento')setTimeout(thumbScan,50);
+  refreshTask();icons();if(S.view==='planejamento')setTimeout(thumbScan,50);if(S.view==='equipe'&&isCoord()&&!S.stor&&!S.storErr)loadStor();
 }
 
 /* ---------- overlays ---------- */
@@ -953,7 +1020,7 @@ function draw(){
 const V={files:[],i:0,back:null,task:null,items:[],hist:[],entry:null};let downloads=null;
 function viewBtn(t,sz){const le=lastEnvio(t.id);return le&&(le.files||[]).some(f=>f.kind!=='ref')?`<button class="btn ghost ${sz||''}" data-act="view" data-id="${esc(t.id)}">${I('eye')}Visualizar</button>`:''}
 function embedUrl(f){const u=safeUrl(f.url);if(!u)return null;
-  if(f.kind!=='link'){if(/image/.test(f.type||'')||/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(f.name||''))return{img:u};if(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name||''))return{pdf:u};return{frame:u}}
+  if(f.kind!=='link'){if(/spreadsheetml|ms-excel/.test(f.type||'')||/\.xlsx$/i.test(f.name||''))return{xlsx:u};if(/image/.test(f.type||'')||/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(f.name||''))return{img:u};if(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name||''))return{pdf:u};return{frame:u}}
   let m=u.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/);if(m)return{frame:`https://drive.google.com/file/d/${m[1]}/preview`};
   m=u.match(/^https:\/\/drive\.google\.com\/open\?id=([\w-]+)/);if(m)return{frame:`https://drive.google.com/file/d/${m[1]}/preview`};
   m=u.match(/^https:\/\/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]+)/);if(m)return{frame:`https://docs.google.com/${m[1]}/d/${m[2]}/preview`};
@@ -970,15 +1037,34 @@ function openView(taskId,files,annot){
   o.hidden=false;drawView();
 }
 function drawView(){const f=V.files[V.i],el=$('#vbody');if(!el)return;
-  const tabs=V.files.length>1?`<div class="vtabs">${V.files.map((x,i)=>`<button data-act="vsel" data-i="${i}" aria-pressed="${i===V.i}">${I(x.kind==='link'?'link':'file-text')}${esc(x.name||'arquivo '+(i+1))}</button>`).join('')}</div>`:'';
+  const tabs=V.files.length>1?`<div class="vtabs">${V.files.map((x,i)=>`<button data-act="vsel" data-i="${i}" aria-pressed="${i===V.i}">${I(x.kind==='link'?'link':/\.xlsx$/i.test(x.name||'')?'sheet':'file-text')}${esc(x.name||'arquivo '+(i+1))}</button>`).join('')}</div>`:'';
   let inner;const e=f?embedUrl(f):null;
   if(!f)inner=`<p class="empty">${I('file-x','big')}<br>Ainda não há arquivo enviado nesta tarefa.</p>`;
-  else inner=e&&e.pdf?`<div class="pdfv" id="pdfv"><p class="empty">${I('loader')}<br>Abrindo o PDF…</p></div>`:!e?`<p class="empty">${I('external-link','big')}<br>Este link não pode ser mostrado aqui dentro.<br>Use o botão <b>Abrir em nova aba</b>.</p>`:e.img?`<div class="pdfv" id="pdfv"><div class="pg" data-p="1"><img src="${esc(e.img)}" alt="${esc(f.name||'')}"><svg class="ov2" preserveAspectRatio="none"></svg></div></div>`:`<iframe src="${esc(e.frame)}" title="${esc(f.name||'Arquivo')}" loading="lazy" allow="fullscreen"></iframe>`;
+  else inner=e&&e.xlsx?`<div class="xlsv" id="xlsv"><p class="empty">${I('loader')}<br>Abrindo a planilha…</p></div>`:e&&e.pdf?`<div class="pdfv" id="pdfv"><p class="empty">${I('loader')}<br>Abrindo o PDF…</p></div>`:!e?`<p class="empty">${I('external-link','big')}<br>Este link não pode ser mostrado aqui dentro.<br>Use o botão <b>Abrir em nova aba</b>.</p>`:e.img?`<div class="pdfv" id="pdfv"><div class="pg" data-p="1"><img src="${esc(e.img)}" alt="${esc(f.name||'')}"><svg class="ov2" preserveAspectRatio="none"></svg></div></div>`:`<iframe src="${esc(e.frame)}" title="${esc(f.name||'Arquivo')}" loading="lazy" allow="fullscreen"></iframe>`;
   const u=f&&safeUrl(f.url);
   el.innerHTML=`${tabs}<div id="annbar"></div><div class="vbox ${V.ann?'annon':''} ${V.tool==='erase'?'erasing':''}">${inner}</div><div id="pins"></div><div class="vfoot"><span class="hint">${f?I('info')+' Se o arquivo não aparecer, abra em nova aba.':''}</span>${u?`<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${I('external-link')}Abrir em nova aba</a>`:''}${V.task&&!V.back?`<button class="btn sm" data-act="open" data-id="${esc(V.task.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div>`;
   drawAnnBar();drawPins();icons();
   const im=$('#pdfv img');if(im){const fin=()=>{const s=im.nextElementSibling;s.setAttribute('viewBox','0 0 1 '+((im.naturalHeight/im.naturalWidth)||1));paintMarks()};im.complete&&im.naturalWidth?fin():im.addEventListener('load',fin)}
-  if(e&&e.pdf)renderPdf(e.pdf)}
+  if(e&&e.pdf)renderPdf(e.pdf);if(e&&e.xlsx)renderXlsx(e.xlsx,Number(f.sheet)||0)}
+/* spreadsheet (.xlsx) shown as a table, one tab per sheet; read with JSZip, no macros or formulas run */
+const XL={};
+async function readXlsx(url){if(XL[url])return XL[url];const JSZip=await loadZipLib();const r=await fetch(url);if(!r.ok)throw new Error('A planilha não foi encontrada ('+r.status+').');
+  const z=await JSZip.loadAsync(await r.arrayBuffer()),P=new DOMParser(),xml=async n=>{const f=z.file(n);return f?P.parseFromString(await f.async('string'),'application/xml'):null};
+  const tags=(d,n)=>d?[...d.getElementsByTagNameNS('*',n)]:[];
+  const ss=tags(await xml('xl/sharedStrings.xml'),'si').map(si=>tags(si,'t').map(t=>t.textContent).join(''));
+  const wb=await xml('xl/workbook.xml'),rels=await xml('xl/_rels/workbook.xml.rels'),rmap={};for(const x of tags(rels,'Relationship'))rmap[x.getAttribute('Id')]=x.getAttribute('Target');
+  const col=ref=>{let n=0;for(const ch of ref.replace(/\d+/g,''))n=n*26+ch.charCodeAt(0)-64;return n-1};
+  const sheets=[];for(const sh of tags(wb,'sheet')){const rid=sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id')||sh.getAttribute('r:id');let t=rmap[rid]||'';t=t.startsWith('/')?t.slice(1):'xl/'+t.replace(/^\.\//,'');
+    const d=await xml(t),rows=[];let w=0;for(const row of tags(d,'row')){const ri=(Number(row.getAttribute('r'))||rows.length+1)-1,cells=[];for(const c of tags(row,'c')){const ty=c.getAttribute('t'),v=tags(c,'v')[0]?.textContent??'';const val=ty==='s'?ss[Number(v)]??'':ty==='inlineStr'?tags(c,'t').map(x=>x.textContent).join(''):v;cells[col(c.getAttribute('r')||'A')]=val}w=Math.max(w,cells.length);rows[ri]=cells}
+    const merges=tags(d,'mergeCell').map(m=>m.getAttribute('ref'));sheets.push({name:sh.getAttribute('name')||'Planilha',rows,w,merges})}
+  return XL[url]=sheets}
+async function renderXlsx(url,si){const box=$('#xlsv');if(!box)return;const tok=V.tok=(V.tok||0)+1;
+  try{const sheets=await readXlsx(url);if(V.tok!==tok||!document.body.contains(box))return;si=Math.min(Math.max(0,si),sheets.length-1);
+    const draw=i=>{const sh=sheets[i];const skip=new Set(),span={};for(const ref of sh.merges){const [a,b]=ref.split(':');if(!b)continue;const rc=x=>[Number(x.replace(/\D/g,''))-1,(()=>{let n=0;for(const ch of x.replace(/\d/g,''))n=n*26+ch.charCodeAt(0)-64;return n-1})()];const [r1,c1]=rc(a),[r2,c2]=rc(b);span[r1+':'+c1]=[r2-r1+1,c2-c1+1];for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++)if(r!==r1||c!==c1)skip.add(r+':'+c)}
+      const body=sh.rows.map((row,r)=>row&&row.some(v=>String(v??'').trim())?`<tr>${Array.from({length:sh.w},(_,c)=>{if(skip.has(r+':'+c))return'';const sp=span[r+':'+c];return`<td${sp?` rowspan="${sp[0]}" colspan="${sp[1]}"`:''}>${esc(String(row[c]??'')).replace(/\n/g,'<br>')}</td>`}).join('')}</tr>`:'').join('');
+      box.innerHTML=`${sheets.length>1?`<div class="vtabs xtabs">${sheets.map((x,j)=>`<button type="button" data-xs="${j}" aria-pressed="${j===i}">${I('sheet')}${esc(x.name)}</button>`).join('')}</div>`:''}<div class="xwrap"><table class="xl">${body||'<tr><td>Aba vazia.</td></tr>'}</table></div>`;
+      for(const b of box.querySelectorAll('[data-xs]'))b.onclick=()=>draw(Number(b.dataset.xs));icons()};
+    draw(si)}catch(err){if(V.tok===tok&&$('#xlsv'))$('#xlsv').innerHTML=`<p class="empty">${I('file-x','big')}<br>${esc(err?.message||'Não foi possível mostrar a planilha.')}<br>Use o botão <b>Abrir em nova aba</b> para baixar.</p>`;icons()}}
 let pdfLib=null;
 function loadPdfLib(){if(pdfLib)return pdfLib;pdfLib=new Promise((ok,no)=>{if(window.pdfjsLib)return ok(window.pdfjsLib);const s=document.createElement('script');s.src='vendor/pdf.min.js';s.onload=()=>{try{pdfjsLib.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.js',location.href).href;ok(pdfjsLib)}catch(e){no(e)}};s.onerror=()=>{pdfLib=null;no(new Error('Não foi possível carregar o leitor de PDF.'))};document.head.appendChild(s)});return pdfLib}
 async function renderPdf(url){const box=$('#pdfv');if(!box)return;const tok=V.tok=(V.tok||0)+1;
@@ -1114,7 +1200,8 @@ function openOv(html,mid=true){const o=$('#ov');o.className='ov'+(mid?' mid':'')
 function closeOv(){flushMarks();V.ann=false;const o=$('#ov');o.hidden=true;o.innerHTML='';S.open=null}
 function memberOpts(sel){const ms=sorted(S.members.filter(m=>m.active!==false),'name');const o=m=>`<option value="${esc(m.id)}" ${m.id===sel?'selected':''}>${esc(m.name)}</option>`;return`<optgroup label="Professores">${ms.filter(m=>m.role==='professor').map(o).join('')}</optgroup><optgroup label="Coordenação">${ms.filter(m=>m.role!=='professor').map(o).join('')}</optgroup>`}
 /* ---------- cadastro simples ---------- */
-const PLAN_FOLDS=['semanal','bim','anual','projetos','guia','outros'];
+const PLAN_FOLDS=['semanal','bim','anual','projetos','guia','atividades','fonico','outros'];
+const MONTH_FOLDS=['semanal','projetos','atividades','fonico','outros'];
 const radioChips=(name,opts,cur,req)=>opts.map(([v,l,ic])=>`<label class="ochip"><input type="radio" name="${name}" value="${esc(v)}" ${String(cur)===String(v)?'checked':''} ${req?'required':''}><span>${ic?I(ic):''}${esc(l)}</span></label>`).join('');
 const gradeChips=(seg,cur)=>radioChips('grade',[['','Todas as turmas','layers'],...grades(seg).map(g=>[g,g])],cur||'');
 const segChips=cur=>Object.keys(SEG).length>1?`<div class="ochips">${radioChips('segment',Object.entries(SEG).map(([k,l])=>[k,l,'school']),cur)}</div>`:`<input type="hidden" name="segment" value="${esc(cur)}">`;
@@ -1128,11 +1215,11 @@ function planForm(p,pre){p=p||{};pre=pre||{};const seg=p.segment||pre.seg||(S.se
     ${p.files?.length?`<div class="ochips">${p.files.map((f,i)=>`<label class="chip"><input type="checkbox" name="keep" value="${i}" checked>${I('paperclip')}${esc(f.name)}</label>`).join('')}</div><p class="hint">Desmarque para remover um arquivo.</p>`:''}
     ${dropZone('upPlan',p.files?.length?'Anexar mais arquivos':'Escolha o PDF do planejamento')}
     <label>Nome<input type="text" name="title" required value="${esc(p.title)}" placeholder="Preenchido com o nome do arquivo"></label></section>
-  <section class="sstep"><h3><span class="num">2</span>Em qual pasta?</h3>${segChips(seg)}<div class="ochips big" id="foldChips">${radioChips('folder',PLAN_FOLDS.filter(k=>(SEGFOLD[seg]||[]).includes(k)||k==='outros').map(fo),fk,true)}</div></section>
+  <section class="sstep"><h3><span class="num">2</span>Em qual pasta?</h3>${segChips(seg)}<div class="ochips big" id="foldChips">${radioChips('folder',PLAN_FOLDS.filter(k=>(SEGFOLD[seg]||[]).includes(k)||k==='outros'||k===fk).map(fo),fk,true)}</div></section>
   <section class="sstep"><h3><span class="num">3</span>Para qual turma e quando?</h3><div class="ochips" id="gradeChips">${gradeChips(seg,p.grade??pre.grade)}</div>
-    <div class="whenm" ${fk==='semanal'?'':'hidden'}><p class="hint">Mês</p><div class="ochips">${monthChips(p.month)}</div></div>
+    <div class="whenm" ${MONTH_FOLDS.includes(fk)?'':'hidden'}><p class="hint">Mês<span class="mopt" ${fk==='semanal'?'hidden':''}> (opcional)</span></p><div class="ochips">${monthChips(p.month)}<label class="ochip mopt" ${fk==='semanal'?'hidden':''}><input type="radio" name="month" value="" ${p.month?'':'checked'}><span>Sem mês</span></label></div></div>
     <div class="whenb" ${fk==='bim'?'':'hidden'}><p class="hint">Bimestre</p><div class="ochips">${bimChips(p.bimester||pre.bim)}</div></div>
-    <p class="hint whena" ${['semanal','bim'].includes(fk)?'hidden':''}>Vale para o ano todo.</p></section>
+    <p class="hint whena" ${MONTH_FOLDS.includes(fk)||fk==='bim'?'hidden':''}>Vale para o ano todo.</p>${p.sub?`<input type="hidden" name="sub" value="${esc(p.sub)}">`:''}</section>
   <details class="alt"><summary>${I('sliders-horizontal')}Mais opções (observações, ano letivo)</summary><label>Observações para os professores<textarea name="description" rows="3" placeholder="Ex.: Unit 7, Formativa 4 no dia 07/10.">${esc(p.description)}</textarea></label><label>Ano letivo<input type="number" name="year" value="${esc(p.year||S.year)}" min="2020" max="2100"></label></details>
   <div class="btns"><button class="btn big">${I('check')}Salvar</button>${p.id?`<button class="btn ghost" type="button" data-act="delPlan" data-id="${esc(p.id)}">${I('trash-2')}Excluir</button>`:''}</div></form>`}
 const TASK_KINDS=['atividade','homework','jogo','flashcards','formativa','somativa','teste','revisao','fonico','projeto','outro'];
@@ -1252,6 +1339,7 @@ document.addEventListener('click',async e=>{
   else if(a==='fgr'){S.fgr=b.dataset.grade||'';render()}
   else if(a==='pmode'){S.pmode=b.dataset.m;LS.set('genebra-pmode',S.pmode);render()}
   else if(a==='unas'){LS.set('genebra-as',null);render()}
+  else if(a==='stor'){S.stor=null;S.storErr='';render();loadStor(true)}
   else if(a==='gate'){S.gate=b.dataset.m;render()}
   else if(a==='logout'){await sb.auth.signOut();S.gate=b.dataset.m||'login';LS.set('genebra-as',null);render()}
   else if(a==='newPlan')openOv(planForm(null,pre));
@@ -1289,12 +1377,14 @@ document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='as'){LS.set('genebra-as',el.value||null);closeOv();if(location.hash!=='#inicio')location.hash='inicio';else render()}
   const f=el.form;if(!f)return;const E=f.elements;
   if(el.name==='segment'&&(f.id==='fTask'||f.id==='fPlan')){const gc=f.querySelector('#gradeChips');if(gc)gc.innerHTML=gradeChips(el.value,'');const fc=f.querySelector('#foldChips');if(fc){const cur=E.folder.value;fc.innerHTML=radioChips('folder',PLAN_FOLDS.filter(k=>(SEGFOLD[el.value]||[]).includes(k)||k==='outros').map(k=>[k,fLabel(k,el.value),FOLD[k].ic]),cur,true)}icons()}
-  if(el.name==='folder'&&f.id==='fPlan'){const k=el.value;f.querySelector('.whenm').hidden=k!=='semanal';f.querySelector('.whenb').hidden=k!=='bim';f.querySelector('.whena').hidden=['semanal','bim'].includes(k)}
+  if(el.name==='folder'&&f.id==='fPlan'){const k=el.value;f.querySelector('.whenm').hidden=!MONTH_FOLDS.includes(k);for(const x of f.querySelectorAll('.mopt'))x.hidden=k==='semanal';f.querySelector('.whenb').hidden=k!=='bim';f.querySelector('.whena').hidden=MONTH_FOLDS.includes(k)||k==='bim'}
   if(el.type==='file'&&f.id==='fPlan'&&!E.title.value.trim()&&el.files[0])E.title.value=el.files[0].name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ');
   if(el.name==='planId'&&f.id==='fTask'){const p=planOf(el.value);if(p){const sg=f.querySelector(`input[name=segment][value="${p.segment}"]`);if(sg)sg.checked=true;const gc=f.querySelector('#gradeChips');if(gc)gc.innerHTML=gradeChips(p.segment,p.grade);if(p.bimester){const b=f.querySelector(`input[name=bimester][value="${p.bimester}"]`);if(b)b.checked=true}icons()}}});
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,fd=new FormData(f),m=me(),now=Date.now(),btn=f.querySelector('button:not([type=button])');
   const run=async fn=>{const old=btn?.innerHTML;if(btn){btn.disabled=true;btn.textContent='Salvando…'}try{await fn()}catch(err){toast(err.message||String(err))}if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=old;icons()}};
+  if(f.id==='fImp'){if(!isCoord())return;const file=f.elements.pkg.files[0];if(!file){toast('Escolha o pacote .zip.');return}const st=$('#impStatus'),say=t=>{if(st)st.textContent=t};
+    await run(async()=>{say('Abrindo o pacote…');const r=await importPackage(file,say);const msg=`Pronto: ${r.docs} itens e ${r.files} arquivos importados${r.skipped?`; ${r.skipped} arquivos não entraram`:''}${r.already&&!r.docs?' (tudo já estava no portal)':''}.`;say(msg);await reloadAll();setTimeout(()=>toast(msg),400)});return}
   if(f.id==='fMig'){if(!isCoord())return;const d=S.mig;if(!d){toast('Selecione a cópia de segurança.');return}const st=$('#migStatus'),say=t=>{if(st)st.textContent=t};
     await run(async()=>{const pdfs={};for(const x of f.elements.pdfs.files)pdfs[x.name.replace(/\.[^.]+$/,'')]=x;
       const meNow=realMe(),who=fd.get('who');const up={};let nUp=0,missing=0;
@@ -1335,7 +1425,7 @@ document.addEventListener('submit',async e=>{
     const d={name:fd.get('name').trim(),email:em,role:fd.get('role'),segments:fd.getAll('segments'),units:fd.getAll('units'),grades:fd.getAll('grades'),active:true,updatedAt:now};if(id?await save('members/'+id,d,'update'):await save('members/'+nid('m'),{...d,userId:null,createdAt:now})){closeOv();toast('Equipe atualizada')}});
   if(f.id==='fGrades')await run(async()=>{const g={};for(const k of Object.keys(SEG))g[k]=String(fd.get(k)||'').split(',').map(x=>x.trim()).filter(Boolean);if(await save('settings/school',{grades:g,updatedAt:now}))toast('Turmas salvas')});
   if(f.id==='fPlan')await run(async()=>{const id=f.dataset.id,old=id?S.plans.find(p=>p.id===id):null,keep=fd.getAll('keep').map(Number);const files=[...(old?.files||[]).filter((x,i)=>keep.includes(i)),...await collectFiles(f)];
-    const fk=fd.get('folder')||'outros',mo=fk==='semanal'?Number(fd.get('month'))||null:null,d={folder:fk,level:FOLD[fk]?.plan||'outro',title:fd.get('title').trim(),segment:fd.get('segment'),grade:fd.get('grade')||'',year:Number(fd.get('year'))||S.year,month:mo,bimester:fk==='bim'?Number(fd.get('bimester'))||null:mo?MBIM[mo]:null,description:(fd.get('description')||'').trim(),files,updatedAt:now};if(fk==='semanal'&&!mo){toast('Escolha o mês do plano semanal.');return}if(fk==='bim'&&!d.bimester){toast('Escolha o bimestre.');return}
+    const fk=fd.get('folder')||'outros',mo=MONTH_FOLDS.includes(fk)?Number(fd.get('month'))||null:null,d={folder:fk,level:FOLD[fk]?.plan||'outro',sub:fk===old?.folder?String(fd.get('sub')||old?.sub||''):'',title:fd.get('title').trim(),segment:fd.get('segment'),grade:fd.get('grade')||'',year:Number(fd.get('year'))||S.year,month:mo,bimester:fk==='bim'?Number(fd.get('bimester'))||null:mo?MBIM[mo]:null,description:(fd.get('description')||'').trim(),files,updatedAt:now};if(fk==='semanal'&&!mo){toast('Escolha o mês do plano semanal.');return}if(fk==='bim'&&!d.bimester){toast('Escolha o bimestre.');return}
     if(id?await save('plans/'+id,d,'update'):await save('plans/'+nid('p'),{...d,createdBy:m.id,createdAt:now})){closeOv();toast('Planejamento salvo')}});
   if(f.id==='fTask')await run(async()=>{const id=f.dataset.id,pl=planOf(fd.get('planId'));const d={folder:K2F[fd.get('kind')]||'atividades',title:fd.get('title').trim(),kind:fd.get('kind'),planId:fd.get('planId')||null,segment:fd.get('segment'),grade:fd.get('grade')||'',bimester:Number(fd.get('bimester'))||null,unit:fd.get('unit')||'',year:pl?.year||S.year,assigneeId:fd.get('assigneeId'),dueDate:fd.get('dueDate')||'',instructions:(fd.get('instructions')||'').trim(),updatedAt:now};if(!d.assigneeId){toast('Escolha o professor.');return}
     if(id){if(await save('tasks/'+id,d,'update')){closeOv();openTask(id);toast('Tarefa atualizada')}}
