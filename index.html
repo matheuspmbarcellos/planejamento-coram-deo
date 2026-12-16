@@ -519,6 +519,7 @@ table.xl tr:first-child td{font-weight:700}
 .storbig{font-size:20px;margin:4px 0 8px}.storbig b{font-size:26px;color:var(--ink)}
 .meter{height:14px;border-radius:7px;background:light-dark(#e6e9ef,#2a3346);overflow:hidden}.meter span{display:block;height:100%;background:#1c55a6;border-radius:7px}.meter.warn span{background:#e09a00}.meter.bad span{background:#c8102e}
 .storl{list-style:none;padding:0;margin:10px 0}.storl li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.audv{display:flex;flex-direction:column;align-items:center;gap:14px;padding:48px 16px;text-align:center}.audv audio{width:min(520px,100%)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top">
@@ -648,11 +649,12 @@ const stPill=s=>`<span class="st s-${esc(s)}">${I(ST[s]?.ic||'circle')}${esc(ST[
 const unitTag=t=>t.unit?`<span class="tag">${I('building-2')}${esc(UNIT[t.unit]||t.unit)}</span>`:'';
 const placeTag=t=>`<span class="tag">${I('school')}${esc(t.grade||SEG[t.segment]||'')}${t.bimester?' · '+t.bimester+'º bim':''}</span>`;
 const dueTag=t=>t.dueDate?`<span class="tag ${isLate(t)?'late':''}">${I(isLate(t)?'clock':'calendar')}${isLate(t)?'atrasado · ':'até '}${esc(fmtD(t.dueDate))}</span>`:'';
-function fileCard(f){const u=safeUrl(f.url),k=f.kind==='link'?'link':f.kind==='ref'?'folder':/image/.test(f.type||'')?'image':'file-text';
+const isAudio=f=>/^audio\//.test(f?.type||'')||/\.(mp3|m4a|wav|ogg)$/i.test(f?.name||'');
+function fileCard(f){const u=safeUrl(f.url),k=f.kind==='link'?'link':f.kind==='ref'?'folder':isAudio(f)?'music':/image/.test(f.type||'')?'image':'file-text';
   const sub=f.kind==='link'?'Link externo':f.kind==='ref'?'Guardado no Drive (não anexado aqui)':(f.size?Math.max(1,Math.round(f.size/1024))+' KB · ':'')+'Arquivo anexado';
   return`<div class="file"><span class="fi">${I(k)}</span><div><b>${esc(f.name||'arquivo')}</b><span>${esc(sub)}</span></div>${u?`<span class="btns"><button type="button" class="btn sm" data-act="vfile" data-u="${esc(u)}" data-t="${esc(f.type||'')}" data-n="${esc(f.name||'arquivo')}" data-k="${esc(f.kind||'')}">${I('eye')}Visualizar</button><a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${I('external-link')}Abrir</a></span>`:''}</div>`}
 const filesHtml=fs=>Array.isArray(fs)&&fs.length?`<div class="files">${fs.map(fileCard).join('')}</div>`:'';
-function dropZone(id,title){return`<div class="drop" data-drop><input class="sr" type="file" id="${id}" name="files" multiple accept=".pdf,image/*"><label for="${id}">${I('file-up','big')}<b>${title}</b><span>Toque para escolher ou arraste o arquivo aqui · PDF ou imagem</span></label><ul class="picked"></ul></div>
+function dropZone(id,title){return`<div class="drop" data-drop><input class="sr" type="file" id="${id}" name="files" multiple accept=".pdf,image/*,.mp3,audio/*"><label for="${id}">${I('file-up','big')}<b>${title}</b><span>Toque para escolher ou arraste o arquivo aqui · PDF, imagem ou áudio MP3</span></label><ul class="picked"></ul></div>
   <details class="alt"><summary>${I('link')}Prefere enviar um link do Google Drive ou Canva?</summary><label style="margin-top:8px">Cole o link (um por linha)<textarea name="links" rows="2" placeholder="https://drive.google.com/..."></textarea><span class="hint">Arquivos do Word e PowerPoint: envie pelo link do Drive ou salve em PDF.</span></label></details>`}
 async function collectFiles(form){
   const out=[],inp=form.querySelector('input[type=file]');
@@ -807,6 +809,7 @@ const thumbOf=f=>f?(safeUrl(f.thumb)||TH[f.url]||''):'';
 function thumbHtml(it){const f=it.file,u=thumbOf(f),ic=FOLD[it.folder]?.ic||'file-text';
   if(u)return`<span class="th"><img src="${esc(u)}" alt="" loading="lazy"></span>`;
   const can=f&&(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name||'')||/image/.test(f.type||''));
+  if(f&&isAudio(f))return`<span class="th ph">${I('music')}<small>Áudio${it.nf>1?' · '+it.nf+' faixas':''}</small></span>`;
   return`<span class="th ph" ${can?`data-gen="${esc(it.t)}:${esc(it.id)}"`:''}>${I(f?(f.kind==='link'?'link':ic):'file-x')}<small>${f?(f.kind==='link'?'Link':can?'Gerando prévia…':'Arquivo'):'Sem arquivo'}</small></span>`}
 function pvCard(it,seg){const F=FOLD[it.folder];
   return`<button class="pcard" data-act="pvopen" data-k="${it.t}" data-id="${esc(it.id)}">${thumbHtml(it)}<span class="pc"><b>${esc(it.title)}</b><span class="pm"><span>${I(F?.ic||'folder')}${esc(fLabel(it.folder,seg))}</span><span>${I('school')}${esc(it.grade||'Todas as turmas')}</span>${it.month?`<span>${I('calendar')}${esc(MONTH[it.month])}</span>`:it.bim?`<span>${I('calendar')}${it.bim}º bim</span>`:''}</span>${it.t==='task'?stPill(it.status):''}</span></button>`}
@@ -954,7 +957,7 @@ async function importPackage(file,say){
   async function worker(){while(i<todo.length){const p=todo[i++];const ent=zip.file(p);const blob=await ent.async('blob');
     if(blob.size>50*1024*1024){skipped++;continue}
     const path=(p.startsWith('thumbs/')?'thumbs/':'imp/')+pkg+'/'+p.split('/')[1];const ext=p.split('.').pop().toLowerCase();
-    const ct=ext==='pdf'?'application/pdf':ext==='jpg'||ext==='jpeg'?'image/jpeg':ext==='png'?'image/png':ext==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'application/octet-stream';
+    const ct=ext==='mp3'?'audio/mpeg':ext==='pdf'?'application/pdf':ext==='jpg'||ext==='jpeg'?'image/jpeg':ext==='png'?'image/png':ext==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'application/octet-stream';
     const {error}=await sb.storage.from('arquivos').upload(path,blob,{upsert:true,contentType:ct});
     if(error&&!/exists/i.test(error.message||'')){skipped++;continue}up[p]=path;nUp++;say(`Enviando arquivos: ${nUp} de ${total}…`)}}
   await Promise.all([1,2,3,4].map(worker));
@@ -1020,7 +1023,7 @@ function draw(){
 const V={files:[],i:0,back:null,task:null,items:[],hist:[],entry:null};let downloads=null;
 function viewBtn(t,sz){const le=lastEnvio(t.id);return le&&(le.files||[]).some(f=>f.kind!=='ref')?`<button class="btn ghost ${sz||''}" data-act="view" data-id="${esc(t.id)}">${I('eye')}Visualizar</button>`:''}
 function embedUrl(f){const u=safeUrl(f.url);if(!u)return null;
-  if(f.kind!=='link'){if(/spreadsheetml|ms-excel/.test(f.type||'')||/\.xlsx$/i.test(f.name||''))return{xlsx:u};if(/image/.test(f.type||'')||/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(f.name||''))return{img:u};if(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name||''))return{pdf:u};return{frame:u}}
+  if(f.kind!=='link'){if(isAudio(f))return{audio:u};if(/spreadsheetml|ms-excel/.test(f.type||'')||/\.xlsx$/i.test(f.name||''))return{xlsx:u};if(/image/.test(f.type||'')||/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(f.name||''))return{img:u};if(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name||''))return{pdf:u};return{frame:u}}
   let m=u.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/);if(m)return{frame:`https://drive.google.com/file/d/${m[1]}/preview`};
   m=u.match(/^https:\/\/drive\.google\.com\/open\?id=([\w-]+)/);if(m)return{frame:`https://drive.google.com/file/d/${m[1]}/preview`};
   m=u.match(/^https:\/\/docs\.google\.com\/(document|presentation|spreadsheets)\/d\/([\w-]+)/);if(m)return{frame:`https://docs.google.com/${m[1]}/d/${m[2]}/preview`};
@@ -1037,10 +1040,10 @@ function openView(taskId,files,annot){
   o.hidden=false;drawView();
 }
 function drawView(){const f=V.files[V.i],el=$('#vbody');if(!el)return;
-  const tabs=V.files.length>1?`<div class="vtabs">${V.files.map((x,i)=>`<button data-act="vsel" data-i="${i}" aria-pressed="${i===V.i}">${I(x.kind==='link'?'link':/\.xlsx$/i.test(x.name||'')?'sheet':'file-text')}${esc(x.name||'arquivo '+(i+1))}</button>`).join('')}</div>`:'';
+  const tabs=V.files.length>1?`<div class="vtabs">${V.files.map((x,i)=>`<button data-act="vsel" data-i="${i}" aria-pressed="${i===V.i}">${I(x.kind==='link'?'link':isAudio(x)?'music':/\.xlsx$/i.test(x.name||'')?'sheet':'file-text')}${esc(x.name||'arquivo '+(i+1))}</button>`).join('')}</div>`:'';
   let inner;const e=f?embedUrl(f):null;
   if(!f)inner=`<p class="empty">${I('file-x','big')}<br>Ainda não há arquivo enviado nesta tarefa.</p>`;
-  else inner=e&&e.xlsx?`<div class="xlsv" id="xlsv"><p class="empty">${I('loader')}<br>Abrindo a planilha…</p></div>`:e&&e.pdf?`<div class="pdfv" id="pdfv"><p class="empty">${I('loader')}<br>Abrindo o PDF…</p></div>`:!e?`<p class="empty">${I('external-link','big')}<br>Este link não pode ser mostrado aqui dentro.<br>Use o botão <b>Abrir em nova aba</b>.</p>`:e.img?`<div class="pdfv" id="pdfv"><div class="pg" data-p="1"><img src="${esc(e.img)}" alt="${esc(f.name||'')}"><svg class="ov2" preserveAspectRatio="none"></svg></div></div>`:`<iframe src="${esc(e.frame)}" title="${esc(f.name||'Arquivo')}" loading="lazy" allow="fullscreen"></iframe>`;
+  else inner=e&&e.audio?`<div class="audv">${I('music','big')}<b>${esc(f.name||'Áudio')}</b><audio controls preload="metadata" src="${esc(e.audio)}"></audio></div>`:e&&e.xlsx?`<div class="xlsv" id="xlsv"><p class="empty">${I('loader')}<br>Abrindo a planilha…</p></div>`:e&&e.pdf?`<div class="pdfv" id="pdfv"><p class="empty">${I('loader')}<br>Abrindo o PDF…</p></div>`:!e?`<p class="empty">${I('external-link','big')}<br>Este link não pode ser mostrado aqui dentro.<br>Use o botão <b>Abrir em nova aba</b>.</p>`:e.img?`<div class="pdfv" id="pdfv"><div class="pg" data-p="1"><img src="${esc(e.img)}" alt="${esc(f.name||'')}"><svg class="ov2" preserveAspectRatio="none"></svg></div></div>`:`<iframe src="${esc(e.frame)}" title="${esc(f.name||'Arquivo')}" loading="lazy" allow="fullscreen"></iframe>`;
   const u=f&&safeUrl(f.url);
   el.innerHTML=`${tabs}<div id="annbar"></div><div class="vbox ${V.ann?'annon':''} ${V.tool==='erase'?'erasing':''}">${inner}</div><div id="pins"></div><div class="vfoot"><span class="hint">${f?I('info')+' Se o arquivo não aparecer, abra em nova aba.':''}</span>${u?`<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${I('external-link')}Abrir em nova aba</a>`:''}${V.task&&!V.back?`<button class="btn sm" data-act="open" data-id="${esc(V.task.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div>`;
   drawAnnBar();drawPins();icons();
