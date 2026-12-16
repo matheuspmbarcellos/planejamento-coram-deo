@@ -488,6 +488,28 @@ svg.ov2{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;ove
 .ochip input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
 .ochips.big .ochip span{padding:12px 16px;font-weight:600}
 .ochips.people .ochip span{flex-direction:row}
+body.auth header.top,body.auth #testbar,body.auth nav.tabs,body.auth footer.inst,body.auth .bnav{display:none!important}
+body.auth main#main{max-width:none;margin:0;padding:0!important}
+.authwrap{min-height:100dvh;display:grid;grid-template-columns:minmax(320px,44%) 1fr}
+.authbrand{background:#182d4c;color:#fff;padding:40px 48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;border-top:5px solid #f2070c}
+.authbrand::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border-radius:50%;border:56px solid #ffffff0d}
+.abtop{display:flex;gap:12px;align-items:center}.abtop .mark{width:46px;height:46px;border-radius:8px;background:#850100;display:grid;place-items:center}
+.abtop b{display:block;font-size:16px}.abtop span{color:#ffb600;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.abmid h1{font-family:'Source Serif 4',Georgia,serif;font-size:clamp(34px,4vw,52px);line-height:1.08;margin:0 0 14px;color:#fff}
+.abmid p{font-size:18px;color:#d5deec;margin:0 0 28px;max-width:30ch}
+.abmid ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.abmid li{display:flex;gap:12px;align-items:center;font-size:16px;color:#eef2f8}.abmid li svg{width:20px;height:20px;color:#ffb600;flex:none}
+.abfoot{margin:0;color:#9fb0c8;font-size:14px}
+.authmain{display:grid;place-items:center;padding:32px 20px;background:var(--bg)}
+.authcard{width:min(440px,100%)}
+.authcard .gate{margin:0;text-align:left;max-width:none}
+.authcard .gate>svg:first-child,.authcard .gate>i:first-child{display:none}
+.authcard .gate h2{font-family:'Source Serif 4',Georgia,serif;font-size:30px;margin:0 0 6px;color:var(--ink)}
+.authcard .gate>p{color:var(--mut);margin:0 0 8px}
+.authcard .gatef{margin:18px 0 0;max-width:none;padding:24px;box-shadow:var(--shadow)}
+.authcard .gatef .btn.big{width:100%;justify-content:center}
+.authcard .gatef .linkbtn{justify-content:center;width:100%}
+@media(max-width:820px){.authwrap{grid-template-columns:1fr}.authbrand{padding:22px 22px 26px}.abmid ul,.abfoot,.abmid p{display:none}.abmid h1{font-size:28px;margin:16px 0 0}.authbrand::after{display:none}.authmain{place-items:start center}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top">
@@ -653,6 +675,11 @@ const routineHtml=()=>`<ol class="routine">
   <li><span class="n">5</span><b>Entregue às turmas</b>${roleChip('coord')}<p>O material fica guardado no acervo.</p></li></ol>`;
 
 /* ---------- views ---------- */
+function authLayout(inner){return`<div class="authwrap"><aside class="authbrand"><div class="abtop"><div class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 26 26"><rect x="10" y="3" width="6" height="20" rx="1" fill="#fff"/><rect x="3" y="10" width="20" height="6" rx="1" fill="#fff"/></svg></div><div><b>Escola Cristã Genebra</b><span>Inglês</span></div></div>
+  <div class="abmid"><h1>Planejamento<br>Coram Deo</h1><p>O caminho de cada material, do planejamento à sala de aula.</p>
+  <ul><li>${I('folder-open')}Planejamentos e atividades em um só lugar</li><li>${I('pen-line')}Revisão com anotações direto no arquivo</li><li>${I('printer')}Da aprovação à gráfica, sem perder nada</li></ul></div>
+  <p class="abfoot">Unidades Icaraí e São Francisco</p></aside><div class="authmain"><div class="authcard">${inner}</div></div></div>`}
+
 function vGate(){
   if(!sb)return`<div class="gate">${I('plug-zap','big')}<h2>Portal ainda não configurado</h2><p>Preencha o arquivo <b>config.js</b> com o endereço e a chave do Supabase.</p></div>`;
   if(!S.uid){const mode=S.gate||'login';
@@ -909,11 +936,12 @@ function draw(){
   $('#testbar').innerHTML=isCoord()&&m&&rm&&m.id!==rm.id?`<div class="testbar"><div class="wrap">${I('eye')}<span>Modo de teste: você está vendo como <b>${esc(m.name)}</b> (${esc(ROLE[m.role]||'')}). O que salvar fica no nome dessa pessoa.</span><button class="btn ghost sm" data-act="unas">${I('undo-2')}Voltar para mim</button></div></div>`:'';
   const act=document.activeElement,fid=act&&act.id,pos=act&&act.selectionStart;
   let h;
-  if(S.recover&&S.uid)h=`<div class="gate">${I('key-round','big')}<h2>Crie a sua nova senha</h2><form class="f box gatef" id="fNewPw"><label>Nova senha<input type="password" name="pw" required minlength="8" autocomplete="new-password"></label><label>Repita a senha<input type="password" name="pw2" required minlength="8" autocomplete="new-password"></label><p class="err" id="loginErr" role="alert"></p><button class="btn big">${I('check')}Salvar senha</button></form></div>`;
+  if(S.recover&&S.uid)h=authLayout(`<div class="gate">${I('key-round','big')}<h2>Crie a sua nova senha</h2><form class="f box gatef" id="fNewPw"><label>Nova senha<input type="password" name="pw" required minlength="8" autocomplete="new-password"></label><label>Repita a senha<input type="password" name="pw2" required minlength="8" autocomplete="new-password"></label><p class="err" id="loginErr" role="alert"></p><button class="btn big">${I('check')}Salvar senha</button></form></div>`);
   else if(!S.got.members&&!S.err)h=`<p class="empty">${S.stale?'Os dados ainda não responderam. Verifique sua conexão.':'Carregando…'}</p>`;
   else if(S.err)h=`<p class="note">${esc(S.err)}</p>`;
-  else if(!m)h=vGate();
+  else if(!m)h=authLayout(vGate());
   else h=(S.stale?'<p class="note">Os dados podem estar desatualizados; tentando reconectar.</p>':'')+({inicio:vInicio,planejamento:vPlanejamento,turma:vTurma,quadro:vQuadro,acervo:vAcervo,graficas:vGraficas,equipe:vEquipe}[S.view])();
+  document.body.classList.toggle('auth',(!m&&!!S.got.members&&!S.err)||!!(S.recover&&S.uid));
   $('#main').innerHTML=h;
   if(fid==='q'||fid==='pvq'){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
   refreshTask();icons();if(S.view==='planejamento')setTimeout(thumbScan,50);
