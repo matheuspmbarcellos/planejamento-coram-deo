@@ -556,8 +556,8 @@ body.isdrag .board.dnd .col{outline-color:light-dark(#c9d3e3,#34405a)}
 .segc button:last-child{border-right:0}
 .segc button:hover:not(:disabled):not([aria-pressed=true]){background:var(--soft)}.segc button:disabled{color:var(--mut);opacity:.5;cursor:default}
 .segc button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:600}
-.segc .n{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
-.segc button[aria-pressed=true] .n{color:rgba(255,255,255,.75)}
+.segc .n{display:inline-block;min-width:22px;padding:1px 7px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mut);font-size:11px;font-weight:700;line-height:16px;text-align:center;font-variant-numeric:tabular-nums}
+.segc button[aria-pressed=true] .n{background:rgba(255,255,255,.18);border-color:transparent;color:#fff}
 :root[data-theme=dark] .segc button[aria-pressed=true]{background:var(--blue)}
 .fclear{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:14px}
 @media(max-width:560px){.pfilters{padding:10px 12px;gap:10px}.frow .fl{align-self:flex-start}.segc{border:0;gap:6px;overflow:visible;background:none}.segc button,.segc button:last-child{border:1px solid var(--line);border-radius:8px;background:var(--paper)}.frow{flex-direction:column;align-items:flex-start;gap:6px}.fclear{margin-left:0}}
@@ -899,7 +899,7 @@ function pvCard(it,seg){const F=FOLD[it.folder];
 function tile(act,val,label,ic,items,sub){const th=items.filter(x=>thumbOf(x.file)).slice(0,3);
   return`<button class="ptile ${items.length?'':'empty0'}" data-act="pvset" data-d="${act}" data-v="${esc(val)}"><span class="tthumbs">${th.length?th.map(x=>`<img src="${esc(thumbOf(x.file))}" alt="">`).join(''):`<span class="tic">${I(ic)}</span>`}</span><span class="tt"><b>${esc(label)}</b><small>${items.length?items.length+' '+(items.length>1?'arquivos':'arquivo'):'Vazio'}${sub?' · '+sub:''}</small></span></button>`}
 function chipRow(d,cur,opts,label,cnt){const isAll=d==='b'?cur<0:!cur;if(opts.length<2&&isAll)return'';
-  const btn=(v,l,on)=>{const n=cnt?cnt(v):null;return`<button data-act="pvset" data-d="${d}" data-v="${esc(v)}" aria-pressed="${on}" ${n===0&&!on?'disabled':''}>${esc(l)}${n!=null?`<span class="n">${n}</span>`:''}</button>`};
+  const btn=(v,l,on)=>{const n=cnt?cnt(v):null;return`<button data-act="pvset" data-d="${d}" data-v="${esc(v)}" aria-pressed="${on}" ${n===0&&!on?'disabled':''}>${esc(l)}${n!=null?`<span class="n" title="${n} arquivo${n===1?'':'s'}">${n}</span>`:''}</button>`};
   return`<div class="frow" role="group" aria-label="${esc(label)}"><span class="fl">${esc(label)}</span><div class="segc">${btn(d==='b'?-1:'',d==='b'?'Todos':'Todas',isAll)}${opts.map(([v,l])=>btn(v,l,String(cur)===String(v))).join('')}</div></div>`}
 function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg))pv.seg=segs.find(s=>pvItems(s).length)||segs[0];const seg=pv.seg;
   const all=pvItems(seg),gs=grades(seg),fk=[...SEGFOLD[seg],...(all.some(x=>x.folder==='outros')?['outros']:[])];
@@ -925,7 +925,7 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
   const base=all.filter(x=>main==='f'?x.folder===pv.f:main==='g'?(x.grade===pv.g||(pv.g==='__'&&!x.grade)):x.bim===pv.b);
   const has=k=>new Set(base.map(x=>x[k]));
   const cnt=d=>v=>{const o={f:pv.f,g:pv.g,b:pv.b};o[d]=d==='b'?Number(v):v;return base.filter(x=>(!o.f||x.folder===o.f)&&(!o.g||x.grade===o.g||(!x.grade&&o.g!=='__'))&&(o.b<0||x.bim===o.b)).length};
-  const rows=[main!=='f'?chipRow('f',pv.f,fk.filter(k=>has('folder').has(k)).map(k=>[k,fLabel(k,seg)]),'Pasta',cnt('f')):'',main!=='g'?chipRow('g',pv.g,gs.filter(g=>has('grade').has(g)).map(g=>[g,g]),'Turma',cnt('g')):'',main!=='b'?chipRow('b',pv.b,[1,2,3,4,0].filter(b=>has('bim').has(b)).map(b=>[b,b?b+'º bim.':'Ano todo']),'Bimestre',cnt('b')):''].filter(Boolean);
+  const rows=[main!=='f'?chipRow('f',pv.f,fk.filter(k=>has('folder').has(k)).map(k=>[k,fLabel(k,seg)]),'Pasta',cnt('f')):'',main!=='g'?chipRow('g',pv.g,gs.filter(g=>has('grade').has(g)).map(g=>[g,String(g).replace(/^Infantil\s*(\d+)$/i,'$1 anos')]),'Turma',cnt('g')):'',main!=='b'?chipRow('b',pv.b,[1,2,3,4,0].filter(b=>has('bim').has(b)).map(b=>[b,b?b+'º bim.':'Ano todo']),'Bimestre',cnt('b')):''].filter(Boolean);
   const anyF=(main!=='f'&&pv.f)||(main!=='g'&&pv.g)||(main!=='b'&&pv.b>=0);
   const chips=rows.length?`<div class="pfilters">${rows.join('')}${anyF?`<button class="linkbtn fclear" data-act="pvclear" data-main="${main}">${I('x')}Limpar filtros</button>`:''}</div>`:'';
   const groups=[];const by=(key,lab,order)=>{for(const v of order){const l=items.filter(x=>x[key]===v);if(l.length)groups.push([lab(v),l])}};
