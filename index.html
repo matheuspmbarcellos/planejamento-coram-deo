@@ -310,6 +310,7 @@ a{color:var(--blue)}
 .tabs a{text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:var(--mut)}
 .tabs a[aria-current=page]{color:var(--ink)}
 body:not(.isplan) .ponly{display:none!important}
+body:not(.iscoord) .conly{display:none!important}
 h2,.bar h2,.hello h2{color:light-dark(#182d4c,#f1f4fa)}
 .box,.group,.step,.acv article,.routine li,.col,.next{box-shadow:var(--shadow);border-color:var(--line)}
 .group,.group.hot{border:1px solid var(--line);border-radius:12px}
@@ -602,7 +603,7 @@ main#main{padding-top:40px;padding-bottom:60px}
   <a href="#planejamento"><i data-lucide="calendar"></i>Planejamento</a>
   <a href="#quadro"><i data-lucide="kanban"></i>Tarefas</a>
   <a href="#acervo"><i data-lucide="library"></i>Acervo</a>
-  <a href="#graficas" class="ponly"><i data-lucide="printer"></i>Gráficas</a>
+  <a href="#graficas" class="conly"><i data-lucide="printer"></i>Gráficas</a>
   <a href="#equipe" class="ponly"><i data-lucide="users"></i>Equipe</a>
 </div></nav>
 <main id="main" class="wrap"><p class="empty">Carregando…</p></main>
@@ -612,7 +613,7 @@ main#main{padding-top:40px;padding-bottom:60px}
   <a href="#planejamento"><i data-lucide="calendar"></i>Planejar</a>
   <a href="#quadro"><i data-lucide="kanban"></i>Tarefas</a>
   <a href="#acervo"><i data-lucide="library"></i>Acervo</a>
-  <a href="#graficas" class="ponly"><i data-lucide="printer"></i>Gráficas</a>
+  <a href="#graficas" class="conly"><i data-lucide="printer"></i>Gráficas</a>
   <a href="#equipe" class="ponly"><i data-lucide="users"></i>Equipe</a>
 </nav>
 <div id="ov" class="ov" hidden></div>
@@ -632,7 +633,7 @@ const ST={a_fazer:{l:'A fazer',who:'prof',ic:'pencil'},em_analise:{l:'Em anális
 const STK=Object.keys(ST);
 const WHO={prof:['Professor(a)','user','r-prof'],coord:['Planejamento','clipboard-check','r-coord'],graf:['Gráfica','printer','r-graf']};
 const DONE=['aprovado','enviado','impresso','entregue'];
-const ROLE={planejador:'Planejador(a)',professor:'Professor(a)',admin:'Coordenação'};
+const ROLE={professor:'Professor(a)',planejador:'Planejador(a)',admin:'Coordenação',ti:'TI'};
 const MONTH=['','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const MBIM={1:1,2:1,3:1,4:1,5:2,6:2,7:2,8:3,9:3,10:4,11:4,12:4};
 const DEF_GRADES={infantil:['Infantil 2','Infantil 3','Infantil 4','Infantil 5'],fund1:['1º ano','2º ano','3º ano','4º ano','5º ano']};
@@ -671,8 +672,16 @@ const plans=()=>{const all=S.plans.map(P),m=me();if(!m||m.role!=='professor')ret
 const tasks=()=>{const all=S.tasks.map(T),m=me();return m&&m.role==='professor'?all.filter(t=>t.assigneeId===m.id):all};
 const live=m=>m&&m.active!==false&&!m.deleted;
 const realMe=()=>S.uid?S.members.find(m=>m.authId===S.uid&&live(m))||null:null;
-function me(){const r=realMe();if(!r)return null;if(r.role==='admin'){const as=LS.get('genebra-as');const m=as&&S.members.find(m=>m.id===as);if(m)return m}return r}
-const isCoord=()=>realMe()?.role==='admin';
+function me(){const r=realMe();if(!r)return null;if(r.role==='ti'){const as=LS.get('genebra-as');const m=as&&S.members.find(m=>m.id===as);if(m)return m}return r}
+/* TI: tests and runs the system (storage, zip import, "ver como"). Coordenação: team, all materials, print shop. */
+const ROLE_IC={professor:'user',planejador:'clipboard-check',admin:'shield',ti:'server-cog'};
+/* a TI account can only be created or changed by TI (or by the coordenação while no TI account exists) */
+const canManage=x=>isTI()||(isCoord()&&x?.role!=='ti');
+const isTI=()=>realMe()?.role==='ti';
+const isCoord=()=>['admin','ti'].includes(realMe()?.role);
+const canPrint=()=>['admin','ti'].includes(me()?.role);
+const PRINT_ST=['enviado','impresso','entregue'];
+const hasTI=()=>S.members.some(x=>x.role==='ti'&&!x.deleted&&x.active!==false&&x.authId);
 /* access codes: the coordination gives each person an e-mail + code; only a slow hash is stored */
 const CODE_AB='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const normCode=c=>String(c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -685,7 +694,7 @@ function codeOv(m,code){const msg=accessMsg(m,code),ok=/^[^\s@]+@[^\s@]+\.[^\s@]
   <div class="mail"><div class="mbody">${esc(msg)}</div><div class="btns"><button class="btn sm" data-act="copy" data-v="${esc(msg)}">${I('copy')}Copiar mensagem</button>${ok?`<a class="btn ghost sm" target="_blank" rel="noopener" href="${esc('mailto:'+encodeURIComponent(m.email)+'?subject='+encodeURIComponent('Seu acesso ao Planejamento Coram Deo')+'&body='+encodeURIComponent(msg))}">${I('mail')}Abrir no e-mail</a>`:''}</div></div>
   <p class="hint" style="margin-top:12px">Com o código, a pessoa cria a própria senha no primeiro acesso. Se ela esquecer a senha, gere um código novo.</p><div class="btns"><button class="btn" data-act="close">${I('check')}Pronto</button></div>`)}
 async function newCode(m){const code=genCode();const {error}=await sb.rpc('set_member_code',{p_member:m.id,p_code:code});if(error){toast('Não foi possível gerar o código: '+error.message);return false}codeOv(m,code);return true}
-const isPlan=()=>{const m=me();return !!m&&(m.role==='planejador'||m.role==='admin')};
+const isPlan=()=>{const m=me();return !!m&&['planejador','admin','ti'].includes(m.role)};
 const mName=id=>S.members.find(m=>m.id===id)?.name||'Sem responsável';
 const planOf=id=>{const p=S.plans.find(p=>p.id===id);return p?P(p):null};
 const segOk=x=>S.seg==='todos'||x.segment===S.seg;
@@ -767,7 +776,7 @@ function vGate(){
   return`<div class="gate">${I('user-x','big')}<h2>Sua conta ainda não está ligada à equipe</h2><p>Entre pelo <b>Primeiro acesso</b> com o código que a coordenação enviou, ou peça um código novo.</p><div class="btns" style="justify-content:center"><button class="btn" data-act="logout" data-m="first">${I('key-round')}Usar um código</button><button class="btn ghost" data-act="logout">${I('log-out')}Sair</button></div></div>`;
 }
 function itemHtml(t,btn){const s=ST[t.status];return`<div class="item s-${esc(t.status)}"><span class="ico">${I(s.ic)}</span><div><b>${esc(t.title)}</b><div class="meta">${stPill(t.status)}${placeTag(t)}${unitTag(t)}${dueTag(t)}${isPlan()?`<span class="tag">${I('user')}${esc(first(mName(t.assigneeId)))}</span>`:''}</div></div><div class="go">${viewBtn(t)}${btn?`<button class="btn ${btn[2]||''}" data-act="${btn[3]==='deliver'?'deliver':'open'}" data-id="${esc(t.id)}" data-focus="${btn[3]||''}">${I(btn[1])}${btn[0]}</button>`:`<button class="btn ghost" data-act="open" data-id="${esc(t.id)}">${I('chevron-right')}Abrir</button>`}</div></div>`}
-const RESP={me:['Sua vez','hand','resp-me'],prof:['Aguardando professor(a)','hourglass','resp-wait'],coord:['Aguardando planejamento','hourglass','resp-wait'],graf:['Aguardando gráfica','hourglass','resp-wait'],done:['Concluído','circle-check','resp-done']};
+const RESP={me:['Sua vez','hand','resp-me'],prof:['Aguardando professor(a)','hourglass','resp-wait'],coord:['Aguardando planejamento','hourglass','resp-wait'],graf:['Aguardando gráfica','hourglass','resp-wait'],cord:['Aguardando coordenação','hourglass','resp-wait'],done:['Concluído','circle-check','resp-done']};
 function group(title,icon,list,btn,hot,emptyText,o={}){const l=o.keep?list:sorted(list,'dueDate'),r=RESP[o.who];return`<section class="group ${o.who?'w-'+o.who:''} ${hot&&l.length?'hot':''}">${o.step?`<span class="gstep">${o.step}</span>`:''}<header><h3>${I(icon)}${title}</h3>${r?`<span class="resp ${r[2]}">${I(r[1])}${r[0]}</span>`:''}${o.tool||''}<span class="count">${o.count??l.length}</span></header>${o.sub?`<p class="gsub">${o.sub}</p>`:''}<div class="items">${l.map(t=>itemHtml(t,btn)).join('')||`<p class="empty">${emptyText}</p>`}</div>${o.foot||''}</section>`}
 const ST_ORDER=['aprovado','enviado','impresso','entregue'];
 const gradeRank=t=>{const seg=t.segment==='infantil'?0:1,gi=(DEF_GRADES[t.segment]||[]).indexOf(t.grade);return seg*100+(gi<0?50:gi)};
@@ -781,14 +790,14 @@ function vInicio(){
   const m=me(),ts=scoped(),p=isPlan();let body,pend;
   if(p){
     const rev=ts.filter(t=>t.status==='em_analise'),toPrint=ts.filter(t=>t.status==='aprovado'),atPrint=ts.filter(t=>t.status==='enviado'),printed=ts.filter(t=>t.status==='impresso'),withProf=ts.filter(t=>['a_fazer','pendente'].includes(t.status));pend=rev.length;
-    const mineN=rev.length+toPrint.length+printed.length,waitN=withProf.length+atPrint.length;
-    body=`<p class="respsum"><span class="resp resp-me">${I('hand')}Com você: <b>${mineN}</b></span><span class="resp resp-wait">${I('hourglass')}Aguardando outros: <b>${waitN}</b></span><span class="hint">Siga de cima para baixo: é a ordem do caminho de cada material.</span></p><div class="groups flow">${group('Com os professores','user',withProf,null,false,'Nenhuma tarefa aberta com professores.',{who:'prof',step:1,sub:'Tarefas a fazer ou com ajustes pedidos. Não depende de você agora.'})}${group('Revisar o que os professores enviaram','eye',rev,['Revisar','eye','red','rev'],true,'Nenhuma atividade esperando revisão.',{who:'me',step:2,sub:'Abra, anote se precisar e aprove ou peça ajustes.'})}${group('Mandar para a gráfica','send',toPrint,['Enviar à gráfica','send','navy','print'],false,'Nada aprovado esperando impressão.',{who:'me',step:3,sub:'Materiais aprovados: peça orçamento, escolha a gráfica e envie.'})}${group('Na gráfica','printer',atPrint,null,false,'Nada na gráfica agora.',{who:'graf',step:4,sub:'Enviados para impressão. Quando voltar impresso, marque na tarefa.'})}${group('Confirmar entrega às turmas','package-check',printed,['Confirmar entrega','package-check','ok','deliver'],false,'Nenhum material impresso esperando entrega.',{who:'me',step:5,sub:'Material impresso: confirme quando chegar às turmas.'})}</div>`;
+    const cp=canPrint(),mineN=rev.length+(cp?toPrint.length+printed.length:0),waitN=withProf.length+atPrint.length+(cp?0:toPrint.length+printed.length);
+    body=`<p class="respsum"><span class="resp resp-me">${I('hand')}Com você: <b>${mineN}</b></span><span class="resp resp-wait">${I('hourglass')}Aguardando outros: <b>${waitN}</b></span><span class="hint">Siga de cima para baixo: é a ordem do caminho de cada material.</span></p><div class="groups flow">${group('Com os professores','user',withProf,null,false,'Nenhuma tarefa aberta com professores.',{who:'prof',step:1,sub:'Tarefas a fazer ou com ajustes pedidos. Não depende de você agora.'})}${group('Revisar o que os professores enviaram','eye',rev,['Revisar','eye','red','rev'],true,'Nenhuma atividade esperando revisão.',{who:'me',step:2,sub:'Abra, anote se precisar e aprove ou peça ajustes.'})}${group('Mandar para a gráfica','send',toPrint,cp?['Enviar à gráfica','send','navy','print']:null,false,'Nada aprovado esperando impressão.',{who:cp?'me':'cord',step:3,sub:cp?'Materiais aprovados: peça orçamento, escolha a gráfica e envie.':'Materiais aprovados. A coordenação pede o orçamento e envia para a gráfica.'})}${group('Na gráfica','printer',atPrint,null,false,'Nada na gráfica agora.',{who:'graf',step:4,sub:'Enviados para impressão. Quando voltar impresso, marque na tarefa.'})}${group('Confirmar entrega às turmas','package-check',printed,cp?['Confirmar entrega','package-check','ok','deliver']:null,false,'Nenhum material impresso esperando entrega.',{who:cp?'me':'cord',step:5,sub:cp?'Material impresso: confirme quando chegar às turmas.':'Material impresso. A coordenação confirma a entrega às turmas.'})}</div>`;
   }else{
     const mine=ts.filter(t=>t.assigneeId===m.id);
     const todo=mine.filter(t=>['a_fazer','pendente'].includes(t.status)),wait=mine.filter(t=>t.status==='em_analise'),doneAll=sortDone(mine.filter(t=>DONE.includes(t.status)),S.apSort),done=S.apAll?doneAll:doneAll.slice(0,6);pend=todo.length;
     body=`<p class="respsum"><span class="resp resp-me">${I('hand')}Com você: <b>${todo.length}</b></span><span class="resp resp-wait">${I('hourglass')}Aguardando o planejamento: <b>${wait.length}</b></span></p><div class="groups flow">${group('Enviar suas atividades','pencil',todo,['Enviar atividade','file-up','red','up'],true,'Você está em dia. Nenhuma atividade para enviar.',{who:'me',step:1,sub:'Abra a tarefa, leia as orientações e anexe a sua atividade. Se pediram ajustes, corrija e envie de novo.'})}${group('Em revisão pelo planejamento','clock',wait,null,false,'Nada esperando revisão.',{who:'coord',step:2,sub:'Você já enviou. Agora é com o planejamento: não precisa fazer nada.'})}${group('Aprovadas','circle-check',done,null,false,'Suas atividades aprovadas aparecem aqui.',{who:'done',step:3,sub:'Aprovadas pelo planejamento. A gráfica e a entrega às turmas ficam com a coordenação.',keep:true,count:doneAll.length,tool:doneAll.length>1?doneSortSel():'',foot:doneAll.length>6?`<button class="btn ghost more" data-act="apAll">${I(S.apAll?'chevron-up':'chevron-down')}${S.apAll?'Mostrar menos':'Ver todas ('+doneAll.length+')'}</button>`:''})}</div>`;
   }
-  const nx=p?sorted(ts.filter(t=>t.status==='em_analise'),'dueDate')[0]||sorted(ts.filter(t=>t.status==='aprovado'),'approvedAt')[0]:sorted(ts.filter(t=>t.assigneeId===m.id&&['pendente','a_fazer'].includes(t.status)),'dueDate')[0];
+  const nx=p?sorted(ts.filter(t=>t.status==='em_analise'),'dueDate')[0]||(canPrint()?sorted(ts.filter(t=>t.status==='aprovado'),'approvedAt')[0]:null):sorted(ts.filter(t=>t.assigneeId===m.id&&['pendente','a_fazer'].includes(t.status)),'dueDate')[0];
   const hero=nx?`<section class="next"><div><span class="kick">${I('arrow-right')}Seu próximo passo</span><h3>${esc(p?(nx.status==='aprovado'?'Mandar para a gráfica':'Revisar'):(nx.status==='pendente'?'Ajustar':'Enviar'))}: ${esc(nx.title)}</h3><div class="meta">${placeTag(nx)}${dueTag(nx)}${p?`<span class="tag">${I('user')}${esc(first(mName(nx.assigneeId)))}</span>`:''}</div></div><button class="btn red big" data-act="open" data-id="${esc(nx.id)}" data-focus="${p?(nx.status==='aprovado'?'print':'rev'):'up'}">${I(p?(nx.status==='aprovado'?'printer':'eye'):'file-up')}${p?(nx.status==='aprovado'?'Pedir orçamento':'Revisar agora'):'Enviar agora'}</button></section>`:`<section class="next ok"><div><span class="kick">${I('circle-check')}Tudo em dia</span><h3>Nada esperando por você agora.</h3></div></section>`;
   return`<div class="hello"><h2>Olá, ${esc(first(m.name))}!</h2><p>${roleChip(p?'coord':'prof')}${pend?`Você tem <b>${pend}</b> ${p?'atividade'+(pend>1?'s':'')+' para revisar':'atividade'+(pend>1?'s':'')+' para enviar'}.`:'Tudo em dia por aqui.'}</p></div>${hero}
   <details class="howdet" id="howDet" ${LS.get('genebra-howto')?'':'open'}><summary>${I('list-checks')}Como funciona a rotina</summary>${routineHtml()}</details>${body}`;
@@ -972,8 +981,8 @@ function vQuadro(){
 }
 function vAcervo(){
   const ts=sorted(filterTasks(scoped().filter(t=>DONE.includes(t.status)&&(S.acvAll||t.year===S.year))),'approvedAt',-1);
-  return`<div class="bar"><h2>Acervo aprovado</h2>${yearSel()}<input type="search" id="q" placeholder="Buscar no acervo" value="${esc(S.q)}">${gradeFilter()}${kindFilter()}<label class="chip"><input type="checkbox" id="acvAll" ${S.acvAll?'checked':''}>Todos os anos</label></div><p class="sub">Materiais aprovados ${S.acvAll?'de todos os anos':'de '+S.year}, prontos para consultar e reaproveitar.</p>
-  ${ts.length?`<div class="acv">${ts.map(t=>`<article><div>${stPill(t.status)}</div><h3>${esc(t.title)}</h3><div class="meta" style="margin:0"><span class="tag">${I('tag')}${esc(KIND[t.kind]||'')}</span>${placeTag(t)}${unitTag(t)}<span class="tag">${I('user')}${esc(first(mName(t.assigneeId)))}</span></div>${filesHtml(lastEnvio(t.id)?.files)||'<p class="empty">Sem arquivo anexado.</p>'}<div class="btns">${viewBtn(t,'sm')}<button class="btn ghost sm" data-act="open" data-id="${esc(t.id)}">${I('chevron-right')}Ver detalhes</button></div></article>`).join('')}</div>`:'<p class="empty">Quando um material for aprovado, ele aparece aqui.</p>'}`;
+  return`<div class="bar"><h2>Acervo aprovado</h2>${yearSel()}<input type="search" id="q" placeholder="Buscar no acervo" value="${esc(S.q)}">${gradeFilter()}${kindFilter()}<label class="chip"><input type="checkbox" id="acvAll" ${S.acvAll?'checked':''}>Todos os anos</label></div><p class="sub">Materiais aprovados ${S.acvAll?'de todos os anos':'de '+S.year}, para visualizar e baixar. Aqui nada é editado.</p>
+  ${ts.length?`<div class="acv">${ts.map(t=>`<article><div>${stPill(t.status)}</div><h3>${esc(t.title)}</h3><div class="meta" style="margin:0"><span class="tag">${I('tag')}${esc(KIND[t.kind]||'')}</span>${placeTag(t)}${unitTag(t)}<span class="tag">${I('user')}${esc(first(mName(t.assigneeId)))}</span></div>${filesHtml(lastEnvio(t.id)?.files)||'<p class="empty">Sem arquivo anexado.</p>'}<div class="btns">${viewBtn(t,'sm',true)}${(lastEnvio(t.id)?.files||[]).some(f=>f.kind==='asset')?`<button class="btn ghost sm" data-act="acvdl" data-id="${esc(t.id)}">${I('download')}Baixar</button>`:''}</div></article>`).join('')}</div>`:'<p class="empty">Quando um material for aprovado, ele aparece aqui.</p>'}`;
 }
 /* storage use: lists every file in the bucket (sizes come from Supabase) and splits it by segment */
 const STOR_LIMIT=1024*1024*1024;
@@ -1045,30 +1054,30 @@ function vEquipe(){
   const acc=m=>m.active===false?`<span class="st s-pendente">${I('ban')}Desativado</span>`:m.authId?`${I('circle-check')} Já entrou`:m.codeAt?`${I('key-round')} Código enviado, ainda não entrou`:`<span class="hint">${I('key-round')} Sem código ainda</span>`;
   const demo=[...S.members,...S.plans,...S.tasks,...S.entries].filter(x=>x.demo).length;
   return`<div class="bar"><h2>Equipe e acessos</h2>${p?`<button class="btn" data-act="newMember">${I('user-plus')}Adicionar pessoa</button>`:''}</div>
-  ${p?`<div class="note" style="margin-bottom:16px">${I('shield-check')} Só entra quem está nesta lista, com e-mail e código de acesso. Cada função já vem com as permissões certas: <b>Professor(a)</b> envia atividades das suas turmas; <b>Planejador(a)</b> cria planejamentos e tarefas, revisa, aprova e cuida da gráfica; <b>Coordenação</b> faz tudo isso e também gerencia a equipe, os acessos e as cópias de segurança.</div>`:`<p class="sub">Quem faz parte da equipe de Inglês. Só a coordenação altera esta lista.</p>`}
-  <table class="stack"><thead><tr><th>Nome</th><th>Função</th><th>Turmas</th><th>Unidades</th><th>Acesso</th>${p?'<th></th>':''}</tr></thead><tbody>${ms.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.demo?' <span class="tag">teste</span>':''}</td><td><span class="role ${m.role==='professor'?'r-prof':'r-coord'}">${I(m.role==='professor'?'user':m.role==='admin'?'shield':'clipboard-check')}${esc(ROLE[m.role]||'')}</span></td><td>${esc((m.grades||[]).join(', ')||(m.segments||[]).map(s=>SEG[s]||s).join(', ')||'—')}</td><td>${esc((m.units||[]).map(u=>UNIT[u]).join(', ')||'—')}</td><td>${acc(m)}${m.email&&p?`<br><span class="hint">${esc(m.email)}</span>`:''}</td>${p?`<td><div class="btns"><button class="btn ghost sm" data-act="editMember" data-id="${esc(m.id)}">${I('pen')}Editar</button><button class="btn ghost sm" data-act="gencode" data-id="${esc(m.id)}">${I('key-round')}${m.codeAt||m.authId?'Novo código':'Gerar código'}</button>${m.id!==realMe()?.id?`<button class="btn ghost sm" data-act="mactive" data-id="${esc(m.id)}">${I(m.active===false?'unlock':'ban')}${m.active===false?'Reativar':'Desativar'}</button>`:''}</div></td>`:''}</tr>`).join('')}</tbody></table>
+  ${p?`<div class="note" style="margin-bottom:16px">${I('shield-check')} Só entra quem está nesta lista, com e-mail e código de acesso. Cada função já vem com as permissões certas: <b>Professor(a)</b> vê os materiais das suas turmas e só as próprias atividades; <b>Planejador(a)</b> sobe planejamentos, planos e progressões, pede atividades aos professores, revisa e aprova; <b>Coordenação</b> vê todos os materiais, gerencia a equipe e é quem envia para a gráfica; <b>TI</b> cuida do sistema (armazenamento, pacotes .zip, ver como outra pessoa).</div>`:`<p class="sub">Quem faz parte da equipe de Inglês. Só a coordenação altera esta lista.</p>`}
+  <table class="stack"><thead><tr><th>Nome</th><th>Função</th><th>Turmas</th><th>Unidades</th><th>Acesso</th>${p?'<th></th>':''}</tr></thead><tbody>${ms.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.demo?' <span class="tag">teste</span>':''}</td><td><span class="role ${m.role==='professor'?'r-prof':'r-coord'}">${I(ROLE_IC[m.role]||'user')}${esc(ROLE[m.role]||'')}</span></td><td>${esc((m.grades||[]).join(', ')||(m.segments||[]).map(s=>SEG[s]||s).join(', ')||'—')}</td><td>${esc((m.units||[]).map(u=>UNIT[u]).join(', ')||'—')}</td><td>${acc(m)}${m.email&&p?`<br><span class="hint">${esc(m.email)}</span>`:''}</td>${p?`<td>${canManage(m)?`<div class="btns"><button class="btn ghost sm" data-act="editMember" data-id="${esc(m.id)}">${I('pen')}Editar</button><button class="btn ghost sm" data-act="gencode" data-id="${esc(m.id)}">${I('key-round')}${m.codeAt||m.authId?'Novo código':'Gerar código'}</button>${m.id!==realMe()?.id?`<button class="btn ghost sm" data-act="mactive" data-id="${esc(m.id)}">${I(m.active===false?'unlock':'ban')}${m.active===false?'Reativar':'Desativar'}</button>`:''}</div>`:'<span class="hint">Só a TI altera</span>'}</td>`:''}</tr>`).join('')}</tbody></table>
   ${p?`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 12px">Turmas de cada segmento</h3><form class="f" id="fGrades">${Object.entries(SEG).map(([k,l])=>`<label>${l}<input type="text" name="${k}" value="${esc(grades(k).join(', '))}"><span class="hint">Separe por vírgulas, na ordem em que devem aparecer.</span></label>`).join('')}<div><button class="btn ghost">${I('check')}Salvar turmas</button></div></form></section>`:''}
-  ${adm&&demo?`<p class="note" style="margin-top:24px">Há ${demo} registros de exemplo (marcados como teste). <button class="btn red sm" data-act="delDemo">${I('trash-2')}Apagar dados de exemplo</button></p>`:''}
+  ${isTI()&&demo?`<p class="note" style="margin-top:24px">Há ${demo} registros de exemplo (marcados como teste). <button class="btn red sm" data-act="delDemo">${I('trash-2')}Apagar dados de exemplo</button></p>`:''}
   ${adm?yearBox():''}
-  ${adm?storBox():''}
-  ${adm?impBox():''}
-  ${adm?migBox():''}
-  ${adm?`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 8px">${I('shield-check')} Cópia de segurança</h3><p style="margin:0 0 12px" class="hint">Os dados já ficam guardados no servidor. Para ter uma cópia sua, baixe de vez em quando o arquivo com tudo: equipe, planejamentos, tarefas, comentários, gráficas e marcações. Os PDFs continuam no portal e no Drive.</p><button class="btn ghost" data-act="backup">${I('download')}Baixar cópia de segurança</button></section>`:''}`;
+  ${isTI()?storBox():''}
+  ${isTI()?impBox():''}
+  ${isTI()?migBox():''}
+  ${isTI()?`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 8px">${I('shield-check')} Cópia de segurança</h3><p style="margin:0 0 12px" class="hint">Os dados já ficam guardados no servidor. Para ter uma cópia sua, baixe de vez em quando o arquivo com tudo: equipe, planejamentos, tarefas, comentários, gráficas e marcações. Os PDFs continuam no portal e no Drive.</p><button class="btn ghost" data-act="backup">${I('download')}Baixar cópia de segurança</button></section>`:''}`;
 }
 
 /* ---------- render ---------- */
 let raf=0;function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;draw()})}
 function icons(){try{if(window.lucide&&document.querySelector('i[data-lucide]'))lucide.createIcons({icons:lucide.icons})}catch(e){}}
 function draw(){
-  S.owner=isCoord();if(!S.year||!S.yearPicked)S.year=Number(sessionStorage.getItem('genebra-year'))||anoAtual();
+  S.owner=isTI();if(!S.year||!S.yearPicked)S.year=Number(sessionStorage.getItem('genebra-year'))||anoAtual();
   if(!S.apInit){S.pmode=LS.get('genebra-pmode')||'pastas';S.apInit=1;const v=LS.get('genebra-apsort');if(['status','data','turma'].includes(v))S.apSort=v}
   $('#segSel').value=S.seg;$('#unitSel').value=S.unit;
-  document.body.classList.toggle('isplan',!!isPlan());if((S.view==='graficas'||S.view==='equipe')&&!isPlan())S.view='inicio';applyTheme();
+  document.body.classList.toggle('isplan',!!isPlan());document.body.classList.toggle('iscoord',!!canPrint());if((S.view==='graficas'&&!canPrint())||(S.view==='equipe'&&!isPlan()))S.view='inicio';applyTheme();
   const tab=S.view==='turma'?'planejamento':S.view;
   for(const a of document.querySelectorAll('#tabs a,#bnav a')){if(a.getAttribute('href')==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   const m=me(),rm=realMe();
-  {const op=$('#who details')?.open;$('#who').innerHTML=m?`<details class="umenu" ${op?'open':''}><summary title="${esc(m.name)}"><span class="ini">${esc((m.name||'?').trim().charAt(0).toUpperCase())}</span><span class="un"><b>${esc(first(m.name))}</b><small>${esc(ROLE[m.role]||'')}</small></span>${I('chevron-down','uchev')}</summary><div class="upop"><div class="uhead"><b>${esc(m.name)}</b><small>${esc(ROLE[m.role]||'')}${m.email?' · '+esc(m.email):''}</small></div>${isCoord()?`<label>Ver o portal como<select id="as" aria-label="Ver como outra pessoa"><option value="">Eu mesmo</option>${sorted(S.members,'name').map(x=>`<option value="${esc(x.id)}" ${x.id===m.id&&rm&&m.id!==rm.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}<button class="ulink" data-act="logout">${I('log-out')}Sair</button></div></details>`:''}
-  $('#testbar').innerHTML=isCoord()&&m&&rm&&m.id!==rm.id?`<div class="testbar"><div class="wrap">${I('eye')}<span>Modo de teste: você está vendo como <b>${esc(m.name)}</b> (${esc(ROLE[m.role]||'')}). O que salvar fica no nome dessa pessoa.</span><button class="btn ghost sm" data-act="unas">${I('undo-2')}Voltar para mim</button></div></div>`:'';
+  {const op=$('#who details')?.open;$('#who').innerHTML=m?`<details class="umenu" ${op?'open':''}><summary title="${esc(m.name)}"><span class="ini">${esc((m.name||'?').trim().charAt(0).toUpperCase())}</span><span class="un"><b>${esc(first(m.name))}</b><small>${esc(ROLE[m.role]||'')}</small></span>${I('chevron-down','uchev')}</summary><div class="upop"><div class="uhead"><b>${esc(m.name)}</b><small>${esc(ROLE[m.role]||'')}${m.email?' · '+esc(m.email):''}</small></div>${isTI()?`<label>Ver o portal como<select id="as" aria-label="Ver como outra pessoa"><option value="">Eu mesmo</option>${sorted(S.members,'name').map(x=>`<option value="${esc(x.id)}" ${x.id===m.id&&rm&&m.id!==rm.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>`:''}<button class="ulink" data-act="logout">${I('log-out')}Sair</button></div></details>`:''}
+  $('#testbar').innerHTML=isTI()&&m&&rm&&m.id!==rm.id?`<div class="testbar"><div class="wrap">${I('eye')}<span>Modo de teste: você está vendo como <b>${esc(m.name)}</b> (${esc(ROLE[m.role]||'')}). O que salvar fica no nome dessa pessoa.</span><button class="btn ghost sm" data-act="unas">${I('undo-2')}Voltar para mim</button></div></div>`:'';
   const act=document.activeElement,fid=act&&act.id,pos=act&&act.selectionStart;
   let h;
   if(S.recover&&S.uid)h=authLayout(`<div class="gate">${I('key-round','big')}<h2>Crie a sua nova senha</h2><form class="f box gatef" id="fNewPw"><label>Nova senha<input type="password" name="pw" required minlength="8" autocomplete="new-password"></label><label>Repita a senha<input type="password" name="pw2" required minlength="8" autocomplete="new-password"></label><p class="err" id="loginErr" role="alert"></p><button class="btn big">${I('check')}Salvar senha</button></form></div>`);
@@ -1079,14 +1088,14 @@ function draw(){
   document.body.classList.toggle('auth',(!m&&!!S.got.members&&!S.err)||!!(S.recover&&S.uid));
   $('#main').innerHTML=h;
   if(fid==='q'||fid==='pvq'){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
-  refreshTask();icons();if(S.view==='planejamento')setTimeout(thumbScan,50);if(S.view==='equipe'&&isCoord()&&!S.stor&&!S.storErr)loadStor();
+  refreshTask();icons();if(S.view==='planejamento')setTimeout(thumbScan,50);if(S.view==='equipe'&&isTI()&&!S.stor&&!S.storErr)loadStor();
 }
 
 /* ---------- overlays ---------- */
 
 /* ---------- quick viewer ---------- */
 const V={files:[],i:0,back:null,task:null,items:[],hist:[],entry:null};let downloads=null;
-function viewBtn(t,sz){const le=lastEnvio(t.id);return le&&(le.files||[]).some(f=>f.kind!=='ref')?`<button class="btn ghost ${sz||''}" data-act="view" data-id="${esc(t.id)}">${I('eye')}Visualizar</button>`:''}
+function viewBtn(t,sz,ro){const le=lastEnvio(t.id);return le&&(le.files||[]).some(f=>f.kind!=='ref')?`<button class="btn ghost ${sz||''}" data-act="view" data-id="${esc(t.id)}" ${ro?'data-ro="1"':''}>${I('eye')}Visualizar</button>`:''}
 function embedUrl(f){const u=safeUrl(f.url);if(!u)return null;
   if(f.kind!=='link'){if(isAudio(f))return{audio:u};if(/spreadsheetml|ms-excel/.test(f.type||'')||/\.xlsx$/i.test(f.name||''))return{xlsx:u};if(/image/.test(f.type||'')||/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(f.name||''))return{img:u};if(/pdf/.test(f.type||'')||/\.pdf$/i.test(f.name||''))return{pdf:u};return{frame:u}}
   let m=u.match(/^https:\/\/drive\.google\.com\/file\/d\/([\w-]+)/);if(m)return{frame:`https://drive.google.com/file/d/${m[1]}/preview`};
@@ -1095,11 +1104,11 @@ function embedUrl(f){const u=safeUrl(f.url);if(!u)return null;
   m=u.match(/^https:\/\/www\.canva\.com\/design\/([\w-]+)\/([\w-]+)/);if(m)return{frame:`https://www.canva.com/design/${m[1]}/${m[2]}/view?embed`};
   if(/\.(png|jpe?g|gif|webp)(\?|$)/i.test(u))return{img:u};
   return null}
-function openView(taskId,files,annot){
+function openView(taskId,files,annot,ro){
   flushMarks();
   const back=!$('#ov').hidden&&$('#phead')?S.open:null;let t=null,le=null;
   if(taskId){t=tasks().find(x=>x.id===taskId);le=lastEnvio(taskId);files=(le?.files||[]).map((f,i)=>({...f,_fi:i})).filter(f=>f.kind!=='ref')}
-  V.files=files||[];V.i=0;V.task=t;V.back=back||null;V.entry=le?.id||null;V.canAnn=!!(t&&isPlan());V.ann=!!(annot&&V.canAnn);V.tool=V.tool||'pen';V.color=V.color||MC[0];V.hist=[];loadMarks();
+  V.files=files||[];V.i=0;V.task=t;V.back=back||null;V.entry=le?.id||null;V.canAnn=!!(t&&isPlan()&&!ro);V.ro=!!ro;V.ann=!!(annot&&V.canAnn);V.tool=V.tool||'pen';V.color=V.color||MC[0];V.hist=[];loadMarks();
   const o=$('#ov');o.className='ov view';
   o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Visualizar"><div class="vhead">${V.back?`<button class="btn ghost sm" data-act="vback">${I('arrow-left')}Voltar para a tarefa</button>`:''}<h2>${esc(t?t.title:(V.files[0]?.name||'Arquivo'))}</h2>${t?stPill(t.status):''}<button class="x" data-act="close" aria-label="Fechar">${I('x')}</button></div>${t?`<div class="meta" style="margin:-4px 0 12px">${placeTag(t)}${unitTag(t)}<span class="tag">${I('user')}${esc(mName(t.assigneeId))}</span>${le?.version?`<span class="tag">${I('history')}versão ${esc(le.version)}</span>`:''}</div>`:''}<div id="vbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>`;
   o.hidden=false;drawView();
@@ -1110,7 +1119,7 @@ function drawView(){const f=V.files[V.i],el=$('#vbody');if(!el)return;
   if(!f)inner=`<p class="empty">${I('file-x','big')}<br>Ainda não há arquivo enviado nesta tarefa.</p>`;
   else inner=e&&e.audio?`<div class="audv">${I('music','big')}<b>${esc(f.name||'Áudio')}</b><audio controls preload="metadata" src="${esc(e.audio)}"></audio></div>`:e&&e.xlsx?`<div class="xlsv" id="xlsv"><p class="empty">${I('loader')}<br>Abrindo a planilha…</p></div>`:e&&e.pdf?`<div class="pdfv" id="pdfv"><p class="empty">${I('loader')}<br>Abrindo o PDF…</p></div>`:!e?`<p class="empty">${I('external-link','big')}<br>Este link não pode ser mostrado aqui dentro.<br>Use o botão <b>Abrir em nova aba</b>.</p>`:e.img?`<div class="pdfv" id="pdfv"><div class="pg" data-p="1"><img src="${esc(e.img)}" alt="${esc(f.name||'')}"><svg class="ov2" preserveAspectRatio="none"></svg></div></div>`:`<iframe src="${esc(e.frame)}" title="${esc(f.name||'Arquivo')}" loading="lazy" allow="fullscreen"></iframe>`;
   const u=f&&safeUrl(f.url);
-  el.innerHTML=`${tabs}<div id="annbar"></div><div class="vbox ${V.ann?'annon':''} ${V.tool==='erase'?'erasing':''}">${inner}</div><div id="pins"></div><div class="vfoot"><span class="hint">${f?I('info')+' Se o arquivo não aparecer, abra em nova aba.':''}</span>${u?`<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${I('external-link')}Abrir em nova aba</a>`:''}${V.task&&!V.back?`<button class="btn sm" data-act="open" data-id="${esc(V.task.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div>`;
+  el.innerHTML=`${tabs}<div id="annbar"></div><div class="vbox ${V.ann?'annon':''} ${V.tool==='erase'?'erasing':''}">${inner}</div><div id="pins"></div><div class="vfoot"><span class="hint">${f?I('info')+' Se o arquivo não aparecer, abra em nova aba.':''}</span>${u?`<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${I('external-link')}Abrir em nova aba</a>`:''}${V.ro&&u&&f.kind!=='link'?`<button class="btn sm" data-act="pvdl">${I('download')}Baixar</button>`:''}${V.task&&!V.back&&!V.ro?`<button class="btn sm" data-act="open" data-id="${esc(V.task.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div>`;
   drawAnnBar();drawPins();icons();
   const im=$('#pdfv img');if(im){const fin=()=>{const s=im.nextElementSibling;s.setAttribute('viewBox','0 0 1 '+((im.naturalHeight/im.naturalWidth)||1));paintMarks()};im.complete&&im.naturalWidth?fin():im.addEventListener('load',fin)}
   if(e&&e.pdf)renderPdf(e.pdf);if(e&&e.xlsx)renderXlsx(e.xlsx,Number(f.sheet)||0)}
@@ -1233,10 +1242,11 @@ function printFlow(t){const pr=t.print||{},sh=shops(),qs=pr.quotes||[],asked=new
 function s4Html(t){const p=isPlan(),pr=t.print||{},ch=shopOf(pr.shopId);
   if(!DONE.includes(t.status))return'<p class="empty">Disponível depois da aprovação.</p>';
   const sum=ch?`<div class="okbox"><b>${I('printer')} Gráfica: ${esc(ch.name)}</b>${pr.totalCost!=null?' · '+esc(brl(pr.totalCost)):''}${pr.qty?' · '+esc(pr.qty)+' cópias':''}${pr.sentAt?`<br><span class="hint">Enviado em ${esc(fmtT(pr.sentAt))}</span>`:''}</div>`:'';
-  if(p&&t.status==='aprovado')return printFlow(t);
-  return`<p style="margin:0 0 10px">${stPill(t.status)}</p>${sum}${p?`<div class="btns" style="margin-top:10px">${(NEXT[t.status]||[]).map(([s,l,c,ic])=>`<button class="btn ${c}" data-act="st" data-s="${s}">${I(ic)}${l}</button>`).join('')}</div>`:''}`}
+  if(canPrint()&&t.status==='aprovado')return printFlow(t);
+  if(p&&!canPrint()&&t.status==='aprovado')return`<p style="margin:0 0 10px">${stPill(t.status)}</p><div class="note">${I('printer')} Aprovado. Agora é com a coordenação: ela pede o orçamento e envia para a gráfica.</div>`;
+  return`<p style="margin:0 0 10px">${stPill(t.status)}</p>${sum}${canPrint()?`<div class="btns" style="margin-top:10px">${(NEXT[t.status]||[]).map(([s,l,c,ic])=>`<button class="btn ${c}" data-act="st" data-s="${s}">${I(ic)}${l}</button>`).join('')}</div>`:''}`}
 async function savePrint(t,pr){return save('tasks/'+t.id,{print:pr,updatedAt:Date.now()},'update')}
-function vGraficas(){if(!isPlan())return'<p class="empty">Esta área é da coordenação.</p>';
+function vGraficas(){if(!canPrint())return'<p class="empty">Esta área é da coordenação.</p>';
   const sh=shops(),all=scoped(),yr=S.year;
   const jobs=sorted(all.filter(t=>t.print&&t.print.shopId&&t.print.totalCost!=null&&new Date(t.print.chosenAt||t.print.sentAt||t.updatedAt||0).getFullYear()===yr),'updatedAt',-1);
   const tot=jobs.reduce((a,t)=>a+Number(t.print.totalCost||0),0);
@@ -1306,7 +1316,7 @@ function taskForm(t,pre){t=t||{};pre=pre||{};const pl=planOf(t.planId||pre.plan)
     <label>Unidade<select name="unit">${unitOpts(t.unit||'')}</select></label>${pl?'':`<label>Baseado em qual planejamento?<select name="planId"><option value="">Nenhum</option>${sorted(plans().filter(p=>p.year===S.year),'title').map(p=>`<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}</select></label>`}</details>
   <div class="btns"><button class="btn big">${I('check')}${t.id?'Salvar alterações':'Criar tarefa'}</button></div></form>`}
 function memberForm(m){m=m||{};const sg=m.segments||[],gs=m.grades||[],us=m.units||[];return`<h2>${m.id?'Editar pessoa':'Adicionar pessoa'}</h2><form class="f" id="fMember" data-id="${esc(m.id||'')}"><label>Nome<input type="text" name="name" required value="${esc(m.name)}"></label><label>E-mail (usado para entrar)<input type="email" name="email" required value="${esc(m.email)}" placeholder="nome@exemplo.com"></label>
-  <fieldset><legend>Função</legend><div class="rcards">${Object.entries(ROLE).map(([k,l])=>`<label><input type="radio" name="role" value="${k}" ${(m.role||'professor')===k?'checked':''}>${I(k==='professor'?'user':k==='admin'?'shield':'clipboard-check')}${l}</label>`).join('')}</div><span class="hint">Professor(a) envia atividades. Planejador(a) cria planejamentos e tarefas, revisa, aprova e manda para a gráfica. Coordenação faz tudo e gerencia a equipe e os acessos.</span></fieldset>
+  <fieldset><legend>Função</legend><div class="rcards">${Object.entries(ROLE).filter(([k])=>k!=='ti'||isTI()||m.role==='ti'||!hasTI()).map(([k,l])=>`<label><input type="radio" name="role" value="${k}" ${(m.role||'professor')===k?'checked':''}>${I(ROLE_IC[k])}${l}</label>`).join('')}</div><span class="hint">Professor(a) vê os materiais das suas turmas e envia as próprias atividades. Planejador(a) sobe planejamentos, planos e progressões, pede atividades, métodos fônicos, provas e testes, revisa e aprova. Coordenação vê todos os materiais, gerencia a equipe e envia para a gráfica. TI cuida do sistema e pode ver o portal como outra pessoa.</span></fieldset>
   <fieldset><legend>Segmentos</legend><div class="btns">${Object.entries(SEG).map(([k,l])=>`<label class="chip"><input type="checkbox" name="segments" value="${k}" ${sg.includes(k)?'checked':''}>${l}</label>`).join('')}</div></fieldset>
   <fieldset><legend>Unidades</legend><div class="btns">${Object.entries(UNIT).map(([k,l])=>`<label class="chip"><input type="checkbox" name="units" value="${k}" ${us.includes(k)?'checked':''}>${l}</label>`).join('')}</div></fieldset>
   <fieldset><legend>Turmas em que atua</legend><div class="btns">${Object.keys(SEG).flatMap(k=>grades(k)).map(g=>`<label class="chip"><input type="checkbox" name="grades" value="${esc(g)}" ${gs.includes(g)?'checked':''}>${esc(g)}</label>`).join('')}</div></fieldset>
@@ -1345,7 +1355,7 @@ function manageBar(t){const profs=sorted(S.members.filter(m=>!m.deleted&&m.activ
   const segOk=m=>!(m.segments||[]).length||(m.segments||[]).includes(t.segment);
   const opts=[...profs.filter(segOk),...profs.filter(m=>!segOk(m))];const e=lastStatusEntry(t.id),can=e&&e.from&&ST[e.from]&&e.status===t.status;
   return`<div class="mbar"><label>${I('user')}Responsável<select id="mAssign" data-id="${esc(t.id)}"><option value="">${t.assigneeId?'Sem responsável':'Escolha o professor…'}</option>${opts.map(m=>`<option value="${esc(m.id)}" ${m.id===t.assigneeId?'selected':''}>${esc(m.name)}${segOk(m)?'':' ('+esc(SEG[(m.segments||[])[0]]||'')+')'}</option>`).join('')}</select></label>
-  <label>${I('list-checks')}Etapa<select id="mStatus" data-id="${esc(t.id)}">${Object.keys(ST).filter(k=>k!=='impressao').map(k=>`<option value="${k}" ${k===t.status?'selected':''}>${esc(ST[k].l)}</option>`).join('')}</select></label>
+  <label>${I('list-checks')}Etapa<select id="mStatus" data-id="${esc(t.id)}">${Object.keys(ST).filter(k=>k!=='impressao').map(k=>`<option value="${k}" ${k===t.status?'selected':''} ${k!==t.status&&!canPrint()&&(PRINT_ST.includes(k)||PRINT_ST.includes(t.status))?'disabled':''}>${esc(ST[k].l)}</option>`).join('')}</select></label>
   ${can?`<button type="button" class="btn ghost sm" data-act="undost" data-id="${esc(t.id)}" title="Desfazer a última mudança de etapa">${I('undo-2')}Desfazer: voltar para ${esc(ST[e.from].l)}</button>`:''}</div>
   ${!t.assigneeId?`<p class="noresp">${I('user-x')}Esta tarefa está sem professor responsável. Escolha acima para poder pedir ajustes.</p>`:''}`}
 function refreshTask(){if(!S.open)return;const t=tasks().find(t=>t.id===S.open);if(!t){closeOv();return}const h=$('#phead');if(!h)return;const p=isPlan(),n=STEPN[t.status];
@@ -1365,7 +1375,7 @@ function refreshTask(){if(!S.open)return;const t=tasks().find(t=>t.id===S.open);
   const es=entriesOf(t.id);
   $('#tl').innerHTML=es.map(e=>e.type==='status'?`<div class="ent"><header><span><b>${esc(mName(e.by))}</b> mudou para ${stPill(e.status==='impressao'?'aprovado':e.status)}</span><span>${esc(fmtT(e.at))}</span></header>${e.text?`<p>${esc(e.text)}</p>`:''}</div>`:e.type==='envio'?`<div class="ent"><header><span>${I('paperclip')} <b>${esc(mName(e.by))}</b> enviou a versão ${esc(e.version||'')}</span><span>${esc(fmtT(e.at))}</span></header>${e.text?`<p>${esc(e.text)}</p>`:''}</div>`:`<div class="ent"><header><span>${I('message-circle')} <b>${esc(mName(e.by))}</b></span><span>${esc(fmtT(e.at))}</span></header><p>${esc(e.text)}</p></div>`).join('')||'<p class="empty">Nada por aqui ainda.</p>';
   icons();}
-async function setStatus(t,st,text,quiet){const m=me(),now=Date.now(),from=t.status,patch={status:st,updatedAt:now};if(st==='aprovado'&&!['enviado','impresso','entregue'].includes(t.status)){patch.approvedAt=now;patch.approvedBy=m.id}if(st==='enviado')patch.print={...(t.print||{}),sentAt:now,sentBy:m.id};if(st==='impresso')patch.printedAt=now;if(st==='entregue')patch.deliveredAt=now;
+async function setStatus(t,st,text,quiet){if(!canPrint()&&st!==t.status&&(PRINT_ST.includes(st)||PRINT_ST.includes(t.status))){toast('Só a coordenação envia para a gráfica e muda as etapas de impressão.');return false}const m=me(),now=Date.now(),from=t.status,patch={status:st,updatedAt:now};if(st==='aprovado'&&!['enviado','impresso','entregue'].includes(t.status)){patch.approvedAt=now;patch.approvedBy=m.id}if(st==='enviado')patch.print={...(t.print||{}),sentAt:now,sentBy:m.id};if(st==='impresso')patch.printedAt=now;if(st==='entregue')patch.deliveredAt=now;
   if(!await save('tasks/'+t.id,patch,'update'))return false;await save('entries/'+nid('e'),{taskId:t.id,type:'status',status:st,from:from||null,text:text||'',by:m.id,at:now});if(!quiet)toast('Pronto: '+ST[st].l,from&&from!==st&&isPlan()?()=>undoStatus(t.id):null);return true}
 /* undo = go back to the status the last change came from */
 const lastStatusEntry=id=>entriesOf(id).filter(e=>e.type==='status').pop();
@@ -1391,7 +1401,8 @@ document.addEventListener('click',async e=>{
   else if(a==='open')openTask(id,b.dataset.focus);
   else if(a==='apAll'){S.apAll=!S.apAll;render()}
   else if(a==='deliver'){const t=tasks().find(x=>x.id===id);if(t){b.disabled=true;if(!await setStatus(t,'entregue'))b.disabled=false}}
-  else if(a==='view')openView(id,null,b.dataset.annot==='1');
+  else if(a==='view')openView(id,null,b.dataset.annot==='1',b.dataset.ro==='1');
+  else if(a==='acvdl'){const t=tasks().find(x=>x.id===id);if(t)dlFiles(t)}
   else if(a==='aon'){V.ann=true;$('.vbox')?.classList.add('annon');drawAnnBar();drawPins()}
   else if(a==='aoff'){V.ann=false;flushMarks();$('.vbox')?.classList.remove('annon');drawAnnBar();drawPins()}
   else if(a==='atool'){V.tool=b.dataset.t;$('.vbox')?.classList.toggle('erasing',V.tool==='erase');drawAnnBar()}
@@ -1402,7 +1413,7 @@ document.addEventListener('click',async e=>{
   else if(a==='theme'){const v=curTheme(),dark=v==='dark'||(v==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);LS.set('genebra-theme',dark?'light':'dark');applyTheme()}
   else if(a==='copy'){try{await navigator.clipboard.writeText(b.dataset.v||'');toast('Copiado!')}catch(e){toast('Não foi possível copiar. Selecione o texto e copie.')}}
   else if(a==='dl'){const t=tasks().find(t=>t.id===id);if(t){b.disabled=true;await dlFiles(t);b.disabled=false}}
-  else if(a==='backup')backup();
+  else if(a==='backup'){if(isTI())backup()}
   else if(a==='newShop')openOv(shopForm());
   else if(a==='editShop')openOv(shopForm(shopOf(id)));
   else if(a==='delShop'){if(!b.dataset.sure){b.dataset.sure='1';b.innerHTML=I('trash-2')+'Toque de novo para remover';icons();return}if(await save('shops/'+id,{deleted:true,updatedAt:Date.now()},'update')){closeOv();toast('Gráfica removida')}}
@@ -1440,11 +1451,11 @@ document.addEventListener('click',async e=>{
   else if(a==='delTaskOk'){if(await save('tasks/'+id,null,'delete')){closeOv();toast('Tarefa excluída')}}
   else if(a==='newMember')openOv(memberForm());
   else if(a==='editMember')openOv(memberForm(S.members.find(x=>x.id===id)));
-  else if(a==='delMember'){if(!isCoord())return;if(id===m?.id||id===realMe()?.id){toast('Você não pode remover a si mesmo.');return}if(await save('members/'+id,null,'delete')){closeOv();toast('Pessoa removida')}}
-  else if(a==='gencode'){if(!isCoord())return;const x=S.members.find(x=>x.id===id);if(!x)return;if(!x.email){toast('Cadastre o e-mail da pessoa antes (Editar).');openOv(memberForm(x));return}b.disabled=true;await newCode(x);b.disabled=false}
-  else if(a==='mactive'){if(!isCoord())return;const x=S.members.find(x=>x.id===id);if(!x)return;const on=x.active===false;if(on){if(await save('members/'+id,{active:true},'update'))toast('Acesso reativado. Gere um novo código para a pessoa.')}else{const {error}=await sb.rpc('unlink_member',{p_member:id});if(error){toast(error.message);return}if(await save('members/'+id,{active:false},'update'))toast('Acesso desativado.')}}
+  else if(a==='delMember'){if(!canManage(S.members.find(x=>x.id===id)))return;if(id===m?.id||id===realMe()?.id){toast('Você não pode remover a si mesmo.');return}if(await save('members/'+id,null,'delete')){closeOv();toast('Pessoa removida')}}
+  else if(a==='gencode'){const x=S.members.find(x=>x.id===id);if(!x||!canManage(x))return;if(!x.email){toast('Cadastre o e-mail da pessoa antes (Editar).');openOv(memberForm(x));return}b.disabled=true;await newCode(x);b.disabled=false}
+  else if(a==='mactive'){const x=S.members.find(x=>x.id===id);if(!x||!canManage(x))return;const on=x.active===false;if(on){if(await save('members/'+id,{active:true},'update'))toast('Acesso reativado. Gere um novo código para a pessoa.')}else{const {error}=await sb.rpc('unlink_member',{p_member:id});if(error){toast(error.message);return}if(await save('members/'+id,{active:false},'update'))toast('Acesso desativado.')}}
   else if(a==='delDemo')confirmOv('Todos os registros marcados como teste (pessoas, planos, tarefas e histórico) serão apagados. Os seus ficam.','delDemoOk');
-  else if(a==='delDemoOk'){b.disabled=true;await delDemo();closeOv()}
+  else if(a==='delDemoOk'){if(!isTI())return;b.disabled=true;await delDemo();closeOv()}
   else if(a==='st'){const t=tasks().find(t=>t.id===S.open);if(t){b.disabled=true;const el=$('#revTxt');await setStatus(t,b.dataset.s,b.dataset.s==='aprovado'?(el?.value.trim()||''):'');if(el&&b.dataset.s==='aprovado')el.value='';b.disabled=false}}
   else if(a==='pend'&&!tasks().find(t=>t.id===S.open)?.assigneeId){toast('Antes, escolha o professor responsável no alto da tarefa.');const s=$('#mAssign');if(s){s.scrollIntoView({block:'center'});s.focus();s.classList.add('flash');setTimeout(()=>s.classList.remove('flash'),1500)}}
   else if(a==='pend'){const t=tasks().find(t=>t.id===S.open),el=$('#revTxt'),le=t&&lastEnvio(t.id),pt=le?pinsText(le.id):'',n=le?marksCount(le.id):0,txt=[el.value.trim(),pt].filter(Boolean).join('\n\n')||(n?'Veja as marcações que fiz no arquivo.':'');if(!txt){toast('Escreva o que o professor precisa mudar, ou marque no arquivo.');el.focus();return}b.disabled=true;if(t&&await setStatus(t,'pendente',txt))el.value='';b.disabled=false}
@@ -1457,7 +1468,7 @@ document.addEventListener('dragleave',e=>{const d=e.target.closest?.('[data-drop
 document.addEventListener('drop',e=>{const d=e.target.closest?.('[data-drop]');if(!d)return;e.preventDefault();d.classList.remove('over');const inp=d.querySelector('input[type=file]');try{inp.files=e.dataTransfer.files}catch(err){}showPicked(d)});
 document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='mAssign'&&isPlan()){const t=tasks().find(x=>x.id===el.dataset.id);if(t)setAssignee(t,el.value);return}
-  if(el.id==='mStatus'&&isPlan()){const t=tasks().find(x=>x.id===el.dataset.id);if(t&&el.value!==t.status)setStatus(t,el.value,'Etapa alterada manualmente.');return}
+  if(el.id==='mStatus'&&isPlan()){const t=tasks().find(x=>x.id===el.dataset.id);if(t&&el.value!==t.status)setStatus(t,el.value,'Etapa alterada manualmente.').then(ok=>{if(!ok)el.value=t.status});return}
   if(el.id==='acvAll'){S.acvAll=el.checked;render();return}
   if(el.id==='segSel'){S.seg=el.value;S.fgrade='';LS.set('genebra-seg',S.seg);render();return}
   if(el.id==='unitSel'){S.unit=el.value;LS.set('genebra-unit',S.unit);render();return}
@@ -1466,7 +1477,7 @@ document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='apSort'){S.apSort=el.value;LS.set('genebra-apsort',el.value);render();return}
   if(el.id==='mine'){S.mine=el.checked;render()}if(el.id==='kind'){S.kind=el.value;render()}if(el.id==='fgrade'){S.fgrade=el.value;render()}
   if(el.id==='year'||el.id==='yearTop'){S.year=Number(el.value);S.yearPicked=true;try{sessionStorage.setItem('genebra-year',S.year)}catch(x){}render()}
-  if(el.id==='as'){LS.set('genebra-as',el.value||null);closeOv();if(location.hash!=='#inicio')location.hash='inicio';else render()}
+  if(el.id==='as'){if(!isTI())return;LS.set('genebra-as',el.value||null);closeOv();if(location.hash!=='#inicio')location.hash='inicio';else render()}
   const f=el.form;if(!f)return;const E=f.elements;
   if(el.name==='segment'&&(f.id==='fTask'||f.id==='fPlan')){const gc=f.querySelector('#gradeChips');if(gc)gc.innerHTML=gradeChips(el.value,'');const fc=f.querySelector('#foldChips');if(fc){const cur=E.folder.value;fc.innerHTML=radioChips('folder',PLAN_FOLDS.filter(k=>(SEGFOLD[el.value]||[]).includes(k)||k==='outros').map(k=>[k,fLabel(k,el.value),FOLD[k].ic]),cur,true)}icons()}
   if(el.name==='folder'&&f.id==='fPlan'){const k=el.value;f.querySelector('.whenm').hidden=!MONTH_FOLDS.includes(k);for(const x of f.querySelectorAll('.mopt'))x.hidden=k==='semanal';f.querySelector('.whenb').hidden=k!=='bim';f.querySelector('.whena').hidden=MONTH_FOLDS.includes(k)||k==='bim'}
@@ -1483,9 +1494,9 @@ document.addEventListener('drop',async e=>{const col=e.target.closest?.('.board.
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,fd=new FormData(f),m=me(),now=Date.now(),btn=f.querySelector('button:not([type=button])');
   const run=async fn=>{const old=btn?.innerHTML;if(btn){btn.disabled=true;btn.textContent='Salvando…'}try{await fn()}catch(err){toast(err.message||String(err))}if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=old;icons()}};
-  if(f.id==='fImp'){if(!isCoord())return;const file=f.elements.pkg.files[0];if(!file){toast('Escolha o pacote .zip.');return}const st=$('#impStatus'),say=t=>{if(st)st.textContent=t};
+  if(f.id==='fImp'){if(!isTI())return;const file=f.elements.pkg.files[0];if(!file){toast('Escolha o pacote .zip.');return}const st=$('#impStatus'),say=t=>{if(st)st.textContent=t};
     await run(async()=>{say('Abrindo o pacote…');const r=await importPackage(file,say);const msg=`Pronto: ${r.docs} itens e ${r.files} arquivos importados${r.skipped?`; ${r.skipped} arquivos não entraram`:''}${r.already&&!r.docs?' (tudo já estava no portal)':''}.`;say(msg);await reloadAll();setTimeout(()=>toast(msg),400)});return}
-  if(f.id==='fMig'){if(!isCoord())return;const d=S.mig;if(!d){toast('Selecione a cópia de segurança.');return}const st=$('#migStatus'),say=t=>{if(st)st.textContent=t};
+  if(f.id==='fMig'){if(!isTI())return;const d=S.mig;if(!d){toast('Selecione a cópia de segurança.');return}const st=$('#migStatus'),say=t=>{if(st)st.textContent=t};
     await run(async()=>{const pdfs={};for(const x of f.elements.pdfs.files)pdfs[x.name.replace(/\.[^.]+$/,'')]=x;
       const meNow=realMe(),who=fd.get('who');const up={};let nUp=0,missing=0;
       const blobs=new Set();const scan=fs=>{for(const x of fs||[]){const m=typeof x?.url==='string'&&x.url.match(/^\/_blob\/([\w-]+)/);if(m)blobs.add(m[1])}};
@@ -1520,7 +1531,7 @@ document.addEventListener('submit',async e=>{
       else{const si=await sb.auth.signInWithPassword({email:em,password:pw});if(si.error){say(si.error.message);return}}
       const c=await sb.rpc('claim_member',{p_code:code});if(c.error){say(c.error.message);return}
       await reloadAll();toast('Senha criada. Bem-vindo(a)!')});return}
-  if(f.id==='fMember')await run(async()=>{if(!isCoord()){toast('Só a coordenação altera a equipe.');return}const id=f.dataset.id,em=normEmail(fd.get('email'));if(S.members.some(x=>x.id!==id&&!x.deleted&&normEmail(x.email)===em)){toast('Já existe alguém com este e-mail.');return}
+  if(f.id==='fMember')await run(async()=>{if(!isCoord()){toast('Só a coordenação altera a equipe.');return}const id=f.dataset.id;{const old=S.members.find(x=>x.id===id),nr=fd.get('role');if((old&&!canManage(old))||(nr==='ti'&&!isTI()&&hasTI())){toast('Só a TI cria ou altera um acesso de TI.');return}}const em=normEmail(fd.get('email'));if(S.members.some(x=>x.id!==id&&!x.deleted&&normEmail(x.email)===em)){toast('Já existe alguém com este e-mail.');return}
     if(!id){const nm=nid('m'),d={name:fd.get('name').trim(),email:em,role:fd.get('role'),segments:fd.getAll('segments'),units:fd.getAll('units'),grades:fd.getAll('grades'),active:true,createdAt:now};if(await save('members/'+nm,d)){closeOv();await newCode({...d,id:nm})}return}
     const d={name:fd.get('name').trim(),email:em,role:fd.get('role'),segments:fd.getAll('segments'),units:fd.getAll('units'),grades:fd.getAll('grades'),active:true,updatedAt:now};if(id?await save('members/'+id,d,'update'):await save('members/'+nid('m'),{...d,userId:null,createdAt:now})){closeOv();toast('Equipe atualizada')}});
   if(f.id==='fAno'){if(!isCoord())return;const y=Number(fd.get('ano'));if(!y)return;await run(async()=>{if(await save('settings/ano',{atual:y,updatedAt:now,by:m.id})){S.year=y;S.yearPicked=false;try{sessionStorage.removeItem('genebra-year')}catch(x){}toast('Ano letivo atual: '+y)}});return}
