@@ -530,6 +530,8 @@ select.flash{outline:3px solid #e09a00;outline-offset:2px}
 body.isdrag .board.dnd .col{outline-color:light-dark(#c9d3e3,#34405a)}
 .board.dnd .col.dropok{outline-color:#1c55a6;background:light-dark(#eaf1fb,#1d2a44)}
 .dhint{margin:0 0 10px}@media (max-width:900px){.dhint{display:none}}
+.yearbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;margin:0 0 14px;background:light-dark(#fff6e0,#3a2f12);border:1px solid light-dark(#f0d48a,#6b5520);border-radius:8px;color:light-dark(#5b4300,#f6dc9a)}.yearbar svg{width:18px;height:18px}.yearbar .btn{margin-left:auto}
+.tag.yr{background:light-dark(#fff1cc,#3a2f12);color:light-dark(#7a5600,#f6dc9a)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top">
@@ -540,6 +542,7 @@ body.isdrag .board.dnd .col{outline-color:light-dark(#c9d3e3,#34405a)}
     </div>
     <div class="filters">
       <select id="segSel" aria-label="Segmento"><option value="todos">Todos os segmentos</option><option value="infantil">Infantil</option><option value="fund1">Fundamental 1</option></select>
+      <select id="yearTop" aria-label="Ano letivo"></select>
       <select id="unitSel" aria-label="Unidade"><option value="todas">Todas as unidades</option><option value="icarai">Icaraí</option><option value="sf">São Francisco</option></select>
     </div>
     <button class="help" data-act="howto"><i data-lucide="circle-help"></i><span>Como funciona</span></button>
@@ -647,7 +650,8 @@ const lastEnvio=id=>envios(id).pop();
 const lastAsk=id=>entriesOf(id).filter(e=>e.type==='status'&&e.status==='pendente').pop();
 const segsShown=()=>S.seg==='todos'?['infantil','fund1']:[S.seg];
 const isLate=t=>t.dueDate&&t.dueDate<today()&&!DONE.includes(t.status);
-function years(){const ys=new Set([new Date().getFullYear()]);for(const p of plans())ys.add(p.year);for(const t of tasks())ys.add(t.year);return[...ys].sort()}
+const anoAtual=()=>Number(S.settings.find(x=>x.id==='ano')?.atual)||new Date().getFullYear();
+function years(){const a=anoAtual(),ys=new Set([a,a+1,new Date().getFullYear()]);for(const p of plans())ys.add(p.year);for(const t of tasks())ys.add(t.year);return[...ys].sort()}
 const scoped=()=>tasks().filter(t=>segOk(t)&&unitOk(t));
 
 let tt,undoFn=null;function toast(t,undo){const el=$('#toast');el.textContent=t;undoFn=undo||null;if(undo){el.insertAdjacentHTML('beforeend',` <button type="button" class="tundo" data-act="tundo">${I('undo-2')}Desfazer</button>`);icons()}el.classList.toggle('hasundo',!!undo);el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{el.classList.remove('on');undoFn=null},undo?9000:4000)}
@@ -906,14 +910,14 @@ function vTurma(){
   <p class="legend"><span>${I('files')}${c.tot} materiais</span><span>${I('circle-check')}${c.done} aprovados</span><span>${I('eye')}${c.an} em análise</span><span style="${c.pend?'color:var(--red);font-weight:600':''}">${I('triangle-alert')}${c.pend} pendentes</span><span>${I('user')}${esc(teach.join(', ')||'nenhum professor ainda')}</span></p>
   ${gen.length?`<section class="box" style="margin-bottom:18px"><h3 style="margin:0 0 10px;font-size:18px">Plano de curso e documentos do ano</h3><div class="plist">${gen.map(planItem).join('')}</div></section>`:''}<div class="bims">${bims}</div>`;
 }
-function cardHtml(t){const n=S.entries.filter(e=>e.taskId===t.id&&e.type==='comentario').length,le=lastEnvio(t.id);
-  return`<div class="card s-${esc(t.status)}" ${isPlan()?`draggable="true" data-drag="${esc(t.id)}"`:''}><button class="cm" data-act="open" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><div class="meta">${placeTag(t)}${unitTag(t)}${dueTag(t)}</div><small>${I('user')}${esc(mName(t.assigneeId))}</small><small>${le?I('paperclip')+'Arquivo enviado · versão '+esc(le.version||1):I('file-x')+'Sem arquivo ainda'}${n?' · '+I('message-circle')+n:''}</small></button>${le&&(le.files||[]).some(f=>f.kind!=='ref')?`<button class="cv" data-act="view" data-id="${esc(t.id)}">${I('eye')}Visualizar atividade</button>`:''}</div>`}
+function cardHtml(t){const yt=t.year&&t.year!==S.year?`<span class="tag yr">${I('calendar')}${t.year}</span>`:'';const n=S.entries.filter(e=>e.taskId===t.id&&e.type==='comentario').length,le=lastEnvio(t.id);
+  return`<div class="card s-${esc(t.status)}" ${isPlan()?`draggable="true" data-drag="${esc(t.id)}"`:''}><button class="cm" data-act="open" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><div class="meta">${yt}${placeTag(t)}${unitTag(t)}${dueTag(t)}</div><small>${I('user')}${esc(mName(t.assigneeId))}</small><small>${le?I('paperclip')+'Arquivo enviado · versão '+esc(le.version||1):I('file-x')+'Sem arquivo ainda'}${n?' · '+I('message-circle')+n:''}</small></button>${le&&(le.files||[]).some(f=>f.kind!=='ref')?`<button class="cv" data-act="view" data-id="${esc(t.id)}">${I('eye')}Visualizar atividade</button>`:''}</div>`}
 function filterTasks(ts){const m=me();if(S.mine)ts=ts.filter(t=>t.assigneeId===m.id||t.createdBy===m.id);if(S.fgrade)ts=ts.filter(t=>t.grade===S.fgrade);if(S.kind)ts=ts.filter(t=>t.kind===S.kind);
   if(S.q){const q=S.q.toLowerCase();ts=ts.filter(t=>[t.title,planOf(t.planId)?.title,mName(t.assigneeId),t.grade].join(' ').toLowerCase().includes(q))}return ts}
 const gradeFilter=()=>`<select id="fgrade" aria-label="Turma"><option value="">Todas as turmas</option>${segsShown().map(s=>grades(s).map(g=>`<option ${S.fgrade===g?'selected':''}>${esc(g)}</option>`).join('')).join('')}</select>`;
 const kindFilter=()=>`<select id="kind" aria-label="Tipo"><option value="">Todos os tipos</option>${Object.entries(KIND).map(([k,l])=>`<option value="${k}" ${S.kind===k?'selected':''}>${l}</option>`).join('')}</select>`;
 function vQuadro(){
-  const ts=filterTasks(scoped().filter(t=>t.year===S.year||t.status!=='entregue'));
+  const ts=filterTasks(scoped().filter(t=>t.year===S.year||(t.status!=='entregue'&&t.year<S.year)));
   const by=k=>sorted(ts.filter(t=>t.status===k),'dueDate');
   if(!S.mst||!STK.includes(S.mst))S.mst=STK.find(k=>by(k).length)||'a_fazer';
   return`<div class="bar"><h2>Tarefas</h2><input type="search" id="q" placeholder="Buscar tarefa, turma, professor" value="${esc(S.q)}">${gradeFilter()}<label class="chip"><input type="checkbox" id="mine" ${S.mine?'checked':''}>Só as minhas</label>${isPlan()?`<button class="btn" data-act="newTask">${I('plus')}Nova tarefa</button>`:''}</div>
@@ -921,8 +925,8 @@ function vQuadro(){
   <div class="mboard"><div class="stchips">${STK.map(k=>`<button data-act="mst" data-s="${k}" aria-pressed="${S.mst===k}">${I(ST[k].ic)}${ST[k].l} · ${by(k).length}</button>`).join('')}</div><p class="hint" style="margin:0 0 10px">${ST[S.mst].who?'Esta etapa é com: '+roleChip(ST[S.mst].who):''}</p>${by(S.mst).map(cardHtml).join('')||'<p class="empty">Nada nesta etapa.</p>'}</div>`;
 }
 function vAcervo(){
-  const ts=sorted(filterTasks(scoped().filter(t=>DONE.includes(t.status))),'approvedAt',-1);
-  return`<div class="bar"><h2>Acervo aprovado</h2><input type="search" id="q" placeholder="Buscar no acervo" value="${esc(S.q)}">${gradeFilter()}${kindFilter()}</div><p class="sub">Todos os materiais aprovados, prontos para consultar e reaproveitar.</p>
+  const ts=sorted(filterTasks(scoped().filter(t=>DONE.includes(t.status)&&(S.acvAll||t.year===S.year))),'approvedAt',-1);
+  return`<div class="bar"><h2>Acervo aprovado</h2><input type="search" id="q" placeholder="Buscar no acervo" value="${esc(S.q)}">${gradeFilter()}${kindFilter()}<label class="chip"><input type="checkbox" id="acvAll" ${S.acvAll?'checked':''}>Todos os anos</label></div><p class="sub">Materiais aprovados ${S.acvAll?'de todos os anos':'de '+S.year}, prontos para consultar e reaproveitar.</p>
   ${ts.length?`<div class="acv">${ts.map(t=>`<article><div>${stPill(t.status)}</div><h3>${esc(t.title)}</h3><div class="meta" style="margin:0"><span class="tag">${I('tag')}${esc(KIND[t.kind]||'')}</span>${placeTag(t)}${unitTag(t)}<span class="tag">${I('user')}${esc(first(mName(t.assigneeId)))}</span></div>${filesHtml(lastEnvio(t.id)?.files)||'<p class="empty">Sem arquivo anexado.</p>'}<div class="btns">${viewBtn(t,'sm')}<button class="btn ghost sm" data-act="open" data-id="${esc(t.id)}">${I('chevron-right')}Ver detalhes</button></div></article>`).join('')}</div>`:'<p class="empty">Quando um material for aprovado, ele aparece aqui.</p>'}`;
 }
 /* storage use: lists every file in the bucket (sizes come from Supabase) and splits it by segment */
@@ -938,6 +942,10 @@ async function storageUsage(){const size={};let n=0;
   for(const e of S.entries){const t=S.tasks.find(x=>x.id===e.taskId);for(const f of e.files||[])tag(f,t?.segment||'')}
   let total=0;for(const [p,b] of Object.entries(size)){total+=b;const k=owner[p]!=null?(SEG[owner[p]]?owner[p]:'outros'):'soltos';seg[k]=(seg[k]||0)+b}
   return{total,n,seg,at:Date.now()}}
+function yearBox(){const a=anoAtual(),set=S.settings.find(x=>x.id==='ano'),cal=new Date().getFullYear(),cnt=y=>S.plans.filter(p=>p.year===y).length+S.tasks.filter(t=>t.year===y).length;
+  return`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 8px">${I('calendar-clock')} Ano letivo atual</h3><p class="hint" style="margin-top:0">É o ano que todos veem ao abrir o portal. Os anos anteriores continuam guardados e podem ser abertos no seletor de ano, no topo.</p>
+  <form class="f" id="fAno"><div class="ochips">${[...new Set([a-1,a,a+1,cal,cal+1])].sort().map(y=>`<label class="ochip"><input type="radio" name="ano" value="${y}" ${y===a?'checked':''}><span>${y}${cnt(y)?' · '+cnt(y)+' itens':''}</span></label>`).join('')}</div>
+  <p class="hint">${set?`Definido pela coordenação.`:`Automático: segue o calendário (${cal}).`}</p><div><button class="btn">${I('check')}Salvar ano atual</button></div></form></section>`}
 function storBox(){const u=S.stor;const pct=u?Math.min(100,u.total/STOR_LIMIT*100):0,cls=pct>=90?'bad':pct>=75?'warn':'';
   const rows=u?[...Object.keys(SEG),'outros','soltos'].filter(k=>u.seg[k]).map(k=>`<li><span>${esc(SEG[k]||(k==='outros'?'Outros documentos':'Arquivos sem cadastro (sobras de envios apagados)'))}</span><b>${fmtMB(u.seg[k])}</b></li>`).join(''):'';
   return`<section class="box stor" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 8px">${I('hard-drive')} Armazenamento</h3>
@@ -995,6 +1003,7 @@ function vEquipe(){
   <table class="stack"><thead><tr><th>Nome</th><th>Função</th><th>Turmas</th><th>Unidades</th><th>Acesso</th>${p?'<th></th>':''}</tr></thead><tbody>${ms.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.demo?' <span class="tag">teste</span>':''}</td><td><span class="role ${m.role==='professor'?'r-prof':'r-coord'}">${I(m.role==='professor'?'user':m.role==='admin'?'shield':'clipboard-check')}${esc(ROLE[m.role]||'')}</span></td><td>${esc((m.grades||[]).join(', ')||(m.segments||[]).map(s=>SEG[s]||s).join(', ')||'—')}</td><td>${esc((m.units||[]).map(u=>UNIT[u]).join(', ')||'—')}</td><td>${acc(m)}${m.email&&p?`<br><span class="hint">${esc(m.email)}</span>`:''}</td>${p?`<td><div class="btns"><button class="btn ghost sm" data-act="editMember" data-id="${esc(m.id)}">${I('pen')}Editar</button><button class="btn ghost sm" data-act="gencode" data-id="${esc(m.id)}">${I('key-round')}${m.codeAt||m.authId?'Novo código':'Gerar código'}</button>${m.id!==realMe()?.id?`<button class="btn ghost sm" data-act="mactive" data-id="${esc(m.id)}">${I(m.active===false?'unlock':'ban')}${m.active===false?'Reativar':'Desativar'}</button>`:''}</div></td>`:''}</tr>`).join('')}</tbody></table>
   ${p?`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 12px">Turmas de cada segmento</h3><form class="f" id="fGrades">${Object.entries(SEG).map(([k,l])=>`<label>${l}<input type="text" name="${k}" value="${esc(grades(k).join(', '))}"><span class="hint">Separe por vírgulas, na ordem em que devem aparecer.</span></label>`).join('')}<div><button class="btn ghost">${I('check')}Salvar turmas</button></div></form></section>`:''}
   ${adm&&demo?`<p class="note" style="margin-top:24px">Há ${demo} registros de exemplo (marcados como teste). <button class="btn red sm" data-act="delDemo">${I('trash-2')}Apagar dados de exemplo</button></p>`:''}
+  ${adm?yearBox():''}
   ${adm?storBox():''}
   ${adm?impBox():''}
   ${adm?migBox():''}
@@ -1005,9 +1014,9 @@ function vEquipe(){
 let raf=0;function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;draw()})}
 function icons(){try{if(window.lucide&&document.querySelector('i[data-lucide]'))lucide.createIcons({icons:lucide.icons})}catch(e){}}
 function draw(){
-  S.owner=isCoord();if(!S.year)S.year=Number(LS.get('genebra-year'))||Math.max(...years());
+  S.owner=isCoord();if(!S.year||!S.yearPicked)S.year=Number(sessionStorage.getItem('genebra-year'))||anoAtual();
   if(!S.apInit){S.pmode=LS.get('genebra-pmode')||'pastas';S.apInit=1;const v=LS.get('genebra-apsort');if(['status','data','turma'].includes(v))S.apSort=v}
-  $('#segSel').value=S.seg;$('#unitSel').value=S.unit;
+  $('#segSel').value=S.seg;$('#unitSel').value=S.unit;{const ys=years(),a=anoAtual();$('#yearTop').innerHTML=ys.map(y=>`<option value="${y}" ${y===S.year?'selected':''}>${y===a?'Ano letivo '+y+' (atual)':'Ano letivo '+y}</option>`).join('')}
   document.body.classList.toggle('isplan',!!isPlan());if((S.view==='graficas'||S.view==='equipe')&&!isPlan())S.view='inicio';applyTheme();
   const tab=S.view==='turma'?'planejamento':S.view;
   for(const a of document.querySelectorAll('#tabs a,#bnav a')){if(a.getAttribute('href')==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
@@ -1020,7 +1029,7 @@ function draw(){
   else if(!S.got.members&&!S.err)h=`<p class="empty">${S.stale?'Os dados ainda não responderam. Verifique sua conexão.':'Carregando…'}</p>`;
   else if(S.err)h=`<p class="note">${esc(S.err)}</p>`;
   else if(!m)h=authLayout(vGate());
-  else h=(S.stale?'<p class="note">Os dados podem estar desatualizados; tentando reconectar.</p>':'')+({inicio:vInicio,planejamento:vPlanejamento,turma:vTurma,quadro:vQuadro,acervo:vAcervo,graficas:vGraficas,equipe:vEquipe}[S.view])();
+  else h=(S.year!==anoAtual()?`<div class="yearbar">${I('calendar-clock')}<span>Você está vendo o ano letivo <b>${S.year}</b>${S.year<anoAtual()?' (ano anterior)':' (próximo ano)'}. O ano atual é ${anoAtual()}.</span><button class="btn ghost sm" data-act="yearnow">${I('undo-2')}Voltar para ${anoAtual()}</button></div>`:'')+(S.stale?'<p class="note">Os dados podem estar desatualizados; tentando reconectar.</p>':'')+({inicio:vInicio,planejamento:vPlanejamento,turma:vTurma,quadro:vQuadro,acervo:vAcervo,graficas:vGraficas,equipe:vEquipe}[S.view])();
   document.body.classList.toggle('auth',(!m&&!!S.got.members&&!S.err)||!!(S.recover&&S.uid));
   $('#main').innerHTML=h;
   if(fid==='q'||fid==='pvq'){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
@@ -1327,6 +1336,7 @@ document.addEventListener('click',async e=>{
   if(a==='close')closeOv();
   else if(a==='tundo'){const f=undoFn;undoFn=null;$('#toast').classList.remove('on');if(f)await f()}
   else if(a==='undost')await undoStatus(id);
+  else if(a==='yearnow'){S.year=anoAtual();S.yearPicked=false;try{sessionStorage.removeItem('genebra-year')}catch(x){}render()}
   else if(a==='howto')howto();
   else if(a==='open')openTask(id,b.dataset.focus);
   else if(a==='apAll'){S.apAll=!S.apAll;render()}
@@ -1398,13 +1408,14 @@ document.addEventListener('drop',e=>{const d=e.target.closest?.('[data-drop]');i
 document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='mAssign'&&isPlan()){const t=tasks().find(x=>x.id===el.dataset.id);if(t)setAssignee(t,el.value);return}
   if(el.id==='mStatus'&&isPlan()){const t=tasks().find(x=>x.id===el.dataset.id);if(t&&el.value!==t.status)setStatus(t,el.value,'Etapa alterada manualmente.');return}
+  if(el.id==='acvAll'){S.acvAll=el.checked;render();return}
   if(el.id==='segSel'){S.seg=el.value;S.fgrade='';LS.set('genebra-seg',S.seg);render();return}
   if(el.id==='unitSel'){S.unit=el.value;LS.set('genebra-unit',S.unit);render();return}
   if(el.type==='file'&&el.closest('[data-drop]')){showPicked(el.closest('[data-drop]'));return}
   if(el.name==='json'&&el.form?.id==='fMig'){const f=el.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);S.mig=d;const ms=(d.members||[]).filter(m=>!m.deleted&&m.role!=='professor');$('#migWho').innerHTML=ms.map(m=>`<option value="${esc(m.id)}" ${m.role==='admin'&&!m.demo?'selected':''}>${esc(m.name)} (${esc(ROLE[m.role]||m.role)})</option>`).join('')+'<option value="">Nenhum destes</option>';$('#migStatus').textContent=`Cópia lida: ${(d.members||[]).length} pessoas, ${(d.plans||[]).length} planejamentos, ${(d.tasks||[]).length} tarefas, ${(d.entries||[]).length} envios.`}catch(e){toast('Este arquivo não é uma cópia de segurança válida.')}})}
   if(el.id==='apSort'){S.apSort=el.value;LS.set('genebra-apsort',el.value);render();return}
   if(el.id==='mine'){S.mine=el.checked;render()}if(el.id==='kind'){S.kind=el.value;render()}if(el.id==='fgrade'){S.fgrade=el.value;render()}
-  if(el.id==='year'){S.year=Number(el.value);LS.set('genebra-year',S.year);render()}
+  if(el.id==='year'||el.id==='yearTop'){S.year=Number(el.value);S.yearPicked=true;try{sessionStorage.setItem('genebra-year',S.year)}catch(x){}render()}
   if(el.id==='as'){LS.set('genebra-as',el.value||null);closeOv();if(location.hash!=='#inicio')location.hash='inicio';else render()}
   const f=el.form;if(!f)return;const E=f.elements;
   if(el.name==='segment'&&(f.id==='fTask'||f.id==='fPlan')){const gc=f.querySelector('#gradeChips');if(gc)gc.innerHTML=gradeChips(el.value,'');const fc=f.querySelector('#foldChips');if(fc){const cur=E.folder.value;fc.innerHTML=radioChips('folder',PLAN_FOLDS.filter(k=>(SEGFOLD[el.value]||[]).includes(k)||k==='outros').map(k=>[k,fLabel(k,el.value),FOLD[k].ic]),cur,true)}icons()}
@@ -1462,6 +1473,7 @@ document.addEventListener('submit',async e=>{
   if(f.id==='fMember')await run(async()=>{if(!isCoord()){toast('Só a coordenação altera a equipe.');return}const id=f.dataset.id,em=normEmail(fd.get('email'));if(S.members.some(x=>x.id!==id&&!x.deleted&&normEmail(x.email)===em)){toast('Já existe alguém com este e-mail.');return}
     if(!id){const nm=nid('m'),d={name:fd.get('name').trim(),email:em,role:fd.get('role'),segments:fd.getAll('segments'),units:fd.getAll('units'),grades:fd.getAll('grades'),active:true,createdAt:now};if(await save('members/'+nm,d)){closeOv();await newCode({...d,id:nm})}return}
     const d={name:fd.get('name').trim(),email:em,role:fd.get('role'),segments:fd.getAll('segments'),units:fd.getAll('units'),grades:fd.getAll('grades'),active:true,updatedAt:now};if(id?await save('members/'+id,d,'update'):await save('members/'+nid('m'),{...d,userId:null,createdAt:now})){closeOv();toast('Equipe atualizada')}});
+  if(f.id==='fAno'){if(!isCoord())return;const y=Number(fd.get('ano'));if(!y)return;await run(async()=>{if(await save('settings/ano',{atual:y,updatedAt:now,by:m.id})){S.year=y;S.yearPicked=false;try{sessionStorage.removeItem('genebra-year')}catch(x){}toast('Ano letivo atual: '+y)}});return}
   if(f.id==='fGrades')await run(async()=>{const g={};for(const k of Object.keys(SEG))g[k]=String(fd.get(k)||'').split(',').map(x=>x.trim()).filter(Boolean);if(await save('settings/school',{grades:g,updatedAt:now}))toast('Turmas salvas')});
   if(f.id==='fPlan')await run(async()=>{const id=f.dataset.id,old=id?S.plans.find(p=>p.id===id):null,keep=fd.getAll('keep').map(Number);const files=[...(old?.files||[]).filter((x,i)=>keep.includes(i)),...await collectFiles(f)];
     const fk=fd.get('folder')||'outros',mo=MONTH_FOLDS.includes(fk)?Number(fd.get('month'))||null:null,d={folder:fk,level:FOLD[fk]?.plan||'outro',sub:fk===old?.folder?String(fd.get('sub')||old?.sub||''):'',title:fd.get('title').trim(),segment:fd.get('segment'),grade:fd.get('grade')||'',year:Number(fd.get('year'))||S.year,month:mo,bimester:fk==='bim'?Number(fd.get('bimester'))||null:mo?MBIM[mo]:null,description:(fd.get('description')||'').trim(),files,updatedAt:now};if(fk==='semanal'&&!mo){toast('Escolha o mês do plano semanal.');return}if(fk==='bim'&&!d.bimester){toast('Escolha o bimestre.');return}
