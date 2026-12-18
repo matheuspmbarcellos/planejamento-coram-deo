@@ -727,13 +727,14 @@ function dropZone(id,title){return`<div class="drop" data-drop><input class="sr"
   <details class="alt"><summary>${I('link')}Prefere enviar um link do Google Drive ou Canva?</summary><label style="margin-top:8px">Cole o link (um por linha)<textarea name="links" rows="2" placeholder="https://drive.google.com/..."></textarea><span class="hint">Arquivos do Word e PowerPoint: envie pelo link do Drive ou salve em PDF.</span></label></details>`}
 async function collectFiles(form){
   const out=[],inp=form.querySelector('input[type=file]');
-  for(const f of inp?[...inp.files]:[]){
-    if(f.size>50*1024*1024)throw new Error('O arquivo '+f.name+' passa de 50 MB. Envie pelo link do Drive.');
+  for(const f0 of inp?[...inp.files]:[]){let f=f0;
+    if(f.size>2*1024*1024&&/pdf|jpeg|png/i.test(f.type||f.name)){try{toast('Diminuindo '+f.name+' sem perder qualidade…');await loadShrink();f=await window.shrinkFile(f0,(i,n)=>toast(`Diminuindo ${f0.name}: imagem ${i} de ${n}…`));if(f.size<f0.size)toast(`${f0.name}: ${fmtMB(f0.size)} → ${fmtMB(f.size)}. Enviando…`)}catch(e){f=f0}}
+    if(f.size>50*1024*1024)throw new Error('O arquivo '+f.name+' passa de 50 MB mesmo depois de diminuir. Envie pelo link do Drive.');
     const path=`u/${new Date().getFullYear()}/${Date.now().toString(36)}-${Math.random().toString(36).slice(2,8)}-${f.name.normalize('NFD').replace(/[^\w.-]+/g,'_').slice(-80)}`;
     const {error}=await sb.storage.from('arquivos').upload(path,f,{contentType:f.type||'application/octet-stream',upsert:false});
     if(error)throw new Error((error.message||'Falha no envio')+' ('+f.name+')');
     const th=await upThumb(await thumbFromFile(f));
-    out.push({kind:'asset',name:f.name,path,url:'sb:'+path,type:f.type||'',size:f.size||0,...(th?{thumb:th}:{})});
+    out.push({kind:'asset',name:f.name,path,url:'sb:'+path,type:f.type||'',size:f.size||0,...(f!==f0?{origSize:f0.size}:{}),...(th?{thumb:th}:{})});
   }
   for(const raw of (form.querySelector('[name=links]')?.value||'').split(/\s+/)){
     const u=raw.trim();if(!u)continue;
@@ -1014,6 +1015,8 @@ function impBox(){const done=S.settings.filter(x=>String(x.id).startsWith('pacot
   ${done.map(d=>`<p class="hint">${I('circle-check')} ${esc(d.label||d.id)}: ${d.docs} itens e ${d.files} arquivos, em ${esc(fmtT(d.at))}${d.skipped?` (${d.skipped} não entraram)`:''}.</p>`).join('')}
   <form class="f" id="fImp"><label>Pacote (.zip)<input type="file" name="pkg" accept=".zip,application/zip" required></label><p class="hint" id="impStatus" role="status"></p><div><button class="btn">${I('upload')}Importar</button></div></form></section>`}
 let jszipLib=null;
+let shrinkLib=null;const loadJs=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('Não foi possível carregar '+src));document.head.appendChild(s)});
+function loadShrink(){if(window.shrinkFile&&window.PDFLib)return Promise.resolve();return shrinkLib||(shrinkLib=(async()=>{if(!window.PDFLib)await loadJs('vendor/pdf-lib.min.js');if(!window.shrinkFile)await loadJs('vendor/shrink.js')})().catch(e=>{shrinkLib=null;throw e}))}
 function loadZipLib(){if(jszipLib)return jszipLib;jszipLib=new Promise((ok,no)=>{if(window.JSZip)return ok(window.JSZip);const s=document.createElement('script');s.src='vendor/jszip.min.js';s.onload=()=>ok(window.JSZip);s.onerror=()=>{jszipLib=null;no(new Error('Não foi possível carregar o leitor de .zip.'))};document.head.appendChild(s)});return jszipLib}
 const gradeForAge=(seg,a)=>{if(!a)return'';const gs=grades(seg);return gs.find(g=>new RegExp('(^|\\D)'+a+'(\\D|$)').test(g))||(DEF_GRADES[seg]||[]).find(g=>g.endsWith(' '+a))||''};
 async function importPackage(file,say){
