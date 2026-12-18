@@ -931,7 +931,7 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
   const groups=[];const by=(key,lab,order)=>{for(const v of order){const l=items.filter(x=>x[key]===v);if(l.length)groups.push([lab(v),l])}};
   if(main==='f'&&(pv.f==='semanal'||pv.f==='projetos'))by('month',m=>m?MONTH[m]:'Sem mês',[...new Set(items.map(x=>x.month))].sort((a,b)=>(a||99)-(b||99)));
   else if(main==='f'&&items.some(x=>x.sub))by('sub',v=>v||'Outros',[...new Set(items.map(x=>x.sub))].sort((a,b)=>(a?0:1)-(b?0:1)||String(a).localeCompare(String(b),'pt')));
-  else if(main==='f')by('grade',g=>g||'Todas as turmas',[...new Set(items.map(x=>x.grade))].sort((a,b)=>gIdx(seg,a)-gIdx(seg,b)));
+  else if(main==='f')by('grade',g=>g?String(g).replace(/^Infantil\s*(\d+)$/i,'$1 anos'):'Todas as turmas',[...new Set(items.map(x=>x.grade))].sort((a,b)=>gIdx(seg,a)-gIdx(seg,b)));
   else by('folder',k=>fLabel(k,seg),fk);
   S.pvList=groups.flatMap(([,l])=>l.map(x=>x.t+':'+x.id));
   return head+crumb+`<div class="pvhead"><h3>${I(main==='f'?FOLD[pv.f]?.ic||'folder':main==='g'?'users':'calendar')}${esc(main==='f'?fLab:main==='g'?gLab:bLab)}<span class="count">${items.length}</span></h3>${main==='f'&&FOLD[pv.f]?.d?`<p class="sub">${esc(FOLD[pv.f].d)}</p>`:''}</div>${chips}
@@ -1449,8 +1449,11 @@ document.addEventListener('click',async e=>{
   else if(a==='mst'){S.mst=b.dataset.s;render()}
   else if(a==='turma'){S.tseg=pre.seg;S.tgrade=pre.grade||'';if(location.hash!=='#turma')location.hash='turma';else render();if(pre.bim)setTimeout(()=>document.getElementById('bim-'+pre.bim)?.scrollIntoView({block:'start'}),150)}
   else if(a==='visao'){S.pmode='turma';LS.set('genebra-pmode','turma');location.hash='planejamento'}
-  else if(a==='pvclear'){const pv=PV(),mn=b.dataset.main;if(mn!=='f')pv.f='';if(mn!=='g')pv.g='';if(mn!=='b')pv.b=-1;render()}
-  else if(a==='pvset'){const pv=PV(),d=b.dataset.d,v=b.dataset.v;if(d==='seg'){pv.seg=v;pv.f='';pv.g='';pv.b=-1}else if(d==='b')pv.b=Number(v);else pv[d]=v;render();if(['f','g'].includes(d)||d==='b')window.scrollTo(0,0)}
+  else if(a==='pvclear'){const pv=PV(),mn=b.dataset.main,y0=b.closest('.pfilters')?.getBoundingClientRect().top;if(mn!=='f')pv.f='';if(mn!=='g')pv.g='';if(mn!=='b')pv.b=-1;render();const nb=$('.pfilters');if(nb&&y0!=null)window.scrollBy(0,nb.getBoundingClientRect().top-y0)}
+  else if(a==='pvset'){const pv=PV(),d=b.dataset.d,v=b.dataset.v;if(d==='seg'){pv.seg=v;pv.f='';pv.g='';pv.b=-1}else if(d==='b')pv.b=Number(v);else pv[d]=v;
+    /* a filter chip keeps the filter bar where it was on screen; opening a folder/turma/bimestre goes to the top */
+    const inBar=b.closest('.pfilters'),y0=inBar?inBar.getBoundingClientRect().top:0;render();
+    if(inBar){const nb=$('.pfilters');if(nb){window.scrollBy(0,nb.getBoundingClientRect().top-y0);nb.querySelector(`[data-d="${d}"][aria-pressed=true]`)?.focus({preventScroll:true})}}else if(['f','g'].includes(d)||d==='b')window.scrollTo(0,0)}
   else if(a==='pvmode'){const pv=PV();pv.mode=b.dataset.m;pv.f='';pv.g='';pv.b=-1;LS.set('genebra-pvmode',pv.mode);render()}
   else if(a==='pvopen')pvOpen(b.dataset.k,id);
   else if(a==='pvnav'){const [k,i]=b.dataset.to.split(':');pvOpen(k,i)}
