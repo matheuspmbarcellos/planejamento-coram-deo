@@ -548,6 +548,19 @@ body.isdrag .board.dnd .col{outline-color:light-dark(#c9d3e3,#34405a)}
 .gtools{display:flex;gap:8px;justify-content:flex-end;margin:-4px 0 10px}
 .pvbar{margin:6px 0 26px}.segtabs{margin:4px 0 22px}.crumbs{margin:0 0 18px}.pvhead{margin:0 0 14px}
 .fchips{margin:0 0 12px}.fchips+.fchips{margin-top:-2px}.fchips:last-of-type{margin-bottom:24px}
+.pfilters{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;margin:0 0 26px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.frow{display:flex;align-items:center;gap:10px;min-width:0}.frow+.frow{padding-left:28px;border-left:1px solid var(--line)}@media(max-width:900px){.frow+.frow{padding-left:0;border-left:0}}
+.frow .fl{padding:0;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.segc{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--paper)}
+.segc button{display:inline-flex;align-items:center;gap:6px;border:0;border-right:1px solid var(--line);background:none;padding:6px 12px;min-height:34px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.segc button:last-child{border-right:0}
+.segc button:hover:not(:disabled):not([aria-pressed=true]){background:var(--soft)}.segc button:disabled{color:var(--mut);opacity:.5;cursor:default}
+.segc button[aria-pressed=true]{background:var(--navy);color:#fff;font-weight:600}
+.segc .n{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.segc button[aria-pressed=true] .n{color:rgba(255,255,255,.75)}
+:root[data-theme=dark] .segc button[aria-pressed=true]{background:var(--blue)}
+.fclear{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font-size:14px}
+@media(max-width:560px){.pfilters{padding:10px 12px;gap:10px}.frow .fl{align-self:flex-start}.segc{border:0;gap:6px;overflow:visible;background:none}.segc button,.segc button:last-child{border:1px solid var(--line);border-radius:8px;background:var(--paper)}.frow{flex-direction:column;align-items:flex-start;gap:6px}.fclear{margin-left:0}}
 .pgrid{gap:18px}.bar{margin-bottom:22px}
 /* clean header */
 .top .wrap{display:flex;flex-wrap:nowrap;align-items:center;gap:16px;padding-block:18px}
@@ -885,7 +898,9 @@ function pvCard(it,seg){const F=FOLD[it.folder];
   return`<button class="pcard" data-act="pvopen" data-k="${it.t}" data-id="${esc(it.id)}">${thumbHtml(it)}<span class="pc"><b>${esc(it.title)}</b><span class="pm"><span>${I(F?.ic||'folder')}${esc(fLabel(it.folder,seg))}</span><span>${I('school')}${esc(it.grade||'Todas as turmas')}</span>${it.month?`<span>${I('calendar')}${esc(MONTH[it.month])}</span>`:it.bim?`<span>${I('calendar')}${it.bim}º bim</span>`:''}</span>${it.t==='task'?stPill(it.status):''}</span></button>`}
 function tile(act,val,label,ic,items,sub){const th=items.filter(x=>thumbOf(x.file)).slice(0,3);
   return`<button class="ptile ${items.length?'':'empty0'}" data-act="pvset" data-d="${act}" data-v="${esc(val)}"><span class="tthumbs">${th.length?th.map(x=>`<img src="${esc(thumbOf(x.file))}" alt="">`).join(''):`<span class="tic">${I(ic)}</span>`}</span><span class="tt"><b>${esc(label)}</b><small>${items.length?items.length+' '+(items.length>1?'arquivos':'arquivo'):'Vazio'}${sub?' · '+sub:''}</small></span></button>`}
-function chipRow(d,cur,opts,label){return`<div class="fchips" role="group" aria-label="${esc(label)}"><span class="fl">${esc(label)}</span><button data-act="pvset" data-d="${d}" data-v="${d==='b'?-1:''}" aria-pressed="${d==='b'?cur<0:!cur}">Todos</button>${opts.map(([v,l])=>`<button data-act="pvset" data-d="${d}" data-v="${esc(v)}" aria-pressed="${String(cur)===String(v)}">${esc(l)}</button>`).join('')}</div>`}
+function chipRow(d,cur,opts,label,cnt){const isAll=d==='b'?cur<0:!cur;if(opts.length<2&&isAll)return'';
+  const btn=(v,l,on)=>{const n=cnt?cnt(v):null;return`<button data-act="pvset" data-d="${d}" data-v="${esc(v)}" aria-pressed="${on}" ${n===0&&!on?'disabled':''}>${esc(l)}${n!=null?`<span class="n">${n}</span>`:''}</button>`};
+  return`<div class="frow" role="group" aria-label="${esc(label)}"><span class="fl">${esc(label)}</span><div class="segc">${btn(d==='b'?-1:'',d==='b'?'Todos':'Todas',isAll)}${opts.map(([v,l])=>btn(v,l,String(cur)===String(v))).join('')}</div></div>`}
 function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg))pv.seg=segs.find(s=>pvItems(s).length)||segs[0];const seg=pv.seg;
   const all=pvItems(seg),gs=grades(seg),fk=[...SEGFOLD[seg],...(all.some(x=>x.folder==='outros')?['outros']:[])];
   const flt=x=>(!pv.f||x.folder===pv.f)&&(!pv.g||x.grade===pv.g||(!x.grade&&pv.g!=='__'))&&(pv.b<0||x.bim===pv.b);
@@ -909,7 +924,10 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
   const crumb=`<nav class="crumbs"><button class="back" data-act="pvset" data-d="${main}" data-v="${main==='b'?-1:''}">${I('arrow-left')}${pv.mode==='pastas'?'Todas as pastas':pv.mode==='turmas'?'Todas as turmas':'Todos os bimestres'}</button>${I('chevron-right')}<b>${esc(main==='f'?fLab:main==='g'?gLab:bLab)}</b></nav>`;
   const base=all.filter(x=>main==='f'?x.folder===pv.f:main==='g'?(x.grade===pv.g||(pv.g==='__'&&!x.grade)):x.bim===pv.b);
   const has=k=>new Set(base.map(x=>x[k]));
-  const chips=[main!=='f'?chipRow('f',pv.f,fk.filter(k=>has('folder').has(k)).map(k=>[k,fLabel(k,seg)]),'Pasta'):'',main!=='g'?chipRow('g',pv.g,gs.filter(g=>has('grade').has(g)).map(g=>[g,g]),'Turma'):'',main!=='b'?chipRow('b',pv.b,[1,2,3,4,0].filter(b=>has('bim').has(b)).map(b=>[b,b?b+'º bim':'Ano todo']),'Bimestre'):''].join('');
+  const cnt=d=>v=>{const o={f:pv.f,g:pv.g,b:pv.b};o[d]=d==='b'?Number(v):v;return base.filter(x=>(!o.f||x.folder===o.f)&&(!o.g||x.grade===o.g||(!x.grade&&o.g!=='__'))&&(o.b<0||x.bim===o.b)).length};
+  const rows=[main!=='f'?chipRow('f',pv.f,fk.filter(k=>has('folder').has(k)).map(k=>[k,fLabel(k,seg)]),'Pasta',cnt('f')):'',main!=='g'?chipRow('g',pv.g,gs.filter(g=>has('grade').has(g)).map(g=>[g,g]),'Turma',cnt('g')):'',main!=='b'?chipRow('b',pv.b,[1,2,3,4,0].filter(b=>has('bim').has(b)).map(b=>[b,b?b+'º bim.':'Ano todo']),'Bimestre',cnt('b')):''].filter(Boolean);
+  const anyF=(main!=='f'&&pv.f)||(main!=='g'&&pv.g)||(main!=='b'&&pv.b>=0);
+  const chips=rows.length?`<div class="pfilters">${rows.join('')}${anyF?`<button class="linkbtn fclear" data-act="pvclear" data-main="${main}">${I('x')}Limpar filtros</button>`:''}</div>`:'';
   const groups=[];const by=(key,lab,order)=>{for(const v of order){const l=items.filter(x=>x[key]===v);if(l.length)groups.push([lab(v),l])}};
   if(main==='f'&&(pv.f==='semanal'||pv.f==='projetos'))by('month',m=>m?MONTH[m]:'Sem mês',[...new Set(items.map(x=>x.month))].sort((a,b)=>(a||99)-(b||99)));
   else if(main==='f'&&items.some(x=>x.sub))by('sub',v=>v||'Outros',[...new Set(items.map(x=>x.sub))].sort((a,b)=>(a?0:1)-(b?0:1)||String(a).localeCompare(String(b),'pt')));
@@ -1431,6 +1449,7 @@ document.addEventListener('click',async e=>{
   else if(a==='mst'){S.mst=b.dataset.s;render()}
   else if(a==='turma'){S.tseg=pre.seg;S.tgrade=pre.grade||'';if(location.hash!=='#turma')location.hash='turma';else render();if(pre.bim)setTimeout(()=>document.getElementById('bim-'+pre.bim)?.scrollIntoView({block:'start'}),150)}
   else if(a==='visao'){S.pmode='turma';LS.set('genebra-pmode','turma');location.hash='planejamento'}
+  else if(a==='pvclear'){const pv=PV(),mn=b.dataset.main;if(mn!=='f')pv.f='';if(mn!=='g')pv.g='';if(mn!=='b')pv.b=-1;render()}
   else if(a==='pvset'){const pv=PV(),d=b.dataset.d,v=b.dataset.v;if(d==='seg'){pv.seg=v;pv.f='';pv.g='';pv.b=-1}else if(d==='b')pv.b=Number(v);else pv[d]=v;render();if(['f','g'].includes(d)||d==='b')window.scrollTo(0,0)}
   else if(a==='pvmode'){const pv=PV();pv.mode=b.dataset.m;pv.f='';pv.g='';pv.b=-1;LS.set('genebra-pvmode',pv.mode);render()}
   else if(a==='pvopen')pvOpen(b.dataset.k,id);
