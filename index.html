@@ -532,6 +532,14 @@ body.isdrag .board.dnd .col{outline-color:light-dark(#c9d3e3,#34405a)}
 .dhint{margin:0 0 10px}@media (max-width:900px){.dhint{display:none}}
 .yearbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;margin:0 0 14px;background:light-dark(#fff6e0,#3a2f12);border:1px solid light-dark(#f0d48a,#6b5520);border-radius:8px;color:light-dark(#5b4300,#f6dc9a)}.yearbar svg{width:18px;height:18px}.yearbar .btn{margin-left:auto}
 .tag.yr{background:light-dark(#fff1cc,#3a2f12);color:light-dark(#7a5600,#f6dc9a)}
+.gtog{display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:6px 4px;font:inherit;font-size:19px;font-weight:700;color:var(--ink);cursor:pointer;border-radius:6px}.gtog:hover{background:var(--soft)}
+.gtog .gchev{width:20px;height:20px;transition:transform .15s}.fgroup.shut .gchev{transform:rotate(-90deg)}
+.fgroup{margin:0 0 34px;padding-top:6px}.fgroup.shut{margin-bottom:10px}.fgroup>h3{margin:0 0 14px}
+.fgroup+.fgroup{border-top:1px solid var(--line);padding-top:14px}
+.gtools{display:flex;gap:8px;justify-content:flex-end;margin:-4px 0 10px}
+.pvbar{margin:6px 0 26px}.segtabs{margin:4px 0 22px}.crumbs{margin:0 0 18px}.pvhead{margin:0 0 14px}
+.fchips{margin:0 0 12px}.fchips+.fchips{margin-top:-2px}.fchips:last-of-type{margin-bottom:24px}
+.pgrid{gap:18px}.bar{margin-bottom:22px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top">
@@ -762,7 +770,7 @@ function vVisao(sw){
       <button class="cell c0 ${curso.length?'':'none'}" data-act="turma" data-seg="${seg}" data-grade="${esc(g)}"><span class="ml">Plano de curso</span>${curso.length?curso.map(p=>`<span>${I(LEVEL[p.level][1])} ${esc(LEVEL[p.level][0])}</span>`).join(''):'<span>Sem plano de curso</span>'}</button>
       ${[1,2,3,4].map(b=>{const bp=gp.filter(p=>p.bimester===b),bt=gt.filter(t=>t.bimester===b),c=cellStats(bt);const ms=[...new Set(bp.filter(p=>p.month).map(p=>p.month))].sort((a,b)=>a-b);
         return`<button class="cell ${bp.length||bt.length?'':'none'}" data-act="turma" data-seg="${seg}" data-grade="${esc(g)}" data-bim="${b}"><span class="ml">${b}º bimestre</span><b>${I('calendar')} ${bp.length} plano${bp.length===1?'':'s'}</b>${ms.length?`<span>${ms.map(m=>MONTH[m].slice(0,3)).join(' · ')}</span>`:''}<span>${c.tot?`${c.done} de ${c.tot} aprovados`:'Sem materiais'}</span>${c.pend?`<span class="p">${c.pend} pendente${c.pend>1?'s':''}</span>`:''}${c.tot?`<div class="prog"><i style="width:${Math.round(c.done/c.tot*100)}%"></i></div>`:''}</button>`}).join('')}`}).join('')}</div></section>`}).join('');
-  return`<div class="bar"><h2>Planejamento ${S.year}</h2>${yearSel()}${isPlan()?`<button class="btn" data-act="newPlan">${I('plus')}Novo planejamento</button>`:''}</div>${sw||''}<p class="legend"><span>${I('mouse-pointer-click')}Toque numa turma ou bimestre para ver os detalhes</span><span>${I('chart-no-axes-column')}A barra verde mostra os materiais aprovados</span></p>${out}`;
+  return`<div class="bar"><h2>Planejamento ${S.year}</h2>${isPlan()?`<button class="btn" data-act="newPlan">${I('plus')}Novo planejamento</button>`:''}</div>${sw||''}<p class="legend"><span>${I('mouse-pointer-click')}Toque numa turma ou bimestre para ver os detalhes</span><span>${I('chart-no-axes-column')}A barra verde mostra os materiais aprovados</span></p>${out}`;
 }
 /* ---------- planning folders (same structure as the school's Drive) ---------- */
 const FOLD={
@@ -834,7 +842,7 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
   const all=pvItems(seg),gs=grades(seg),fk=[...SEGFOLD[seg],...(all.some(x=>x.folder==='outros')?['outros']:[])];
   const flt=x=>(!pv.f||x.folder===pv.f)&&(!pv.g||x.grade===pv.g||(!x.grade&&pv.g!=='__'))&&(pv.b<0||x.bim===pv.b);
   const items=all.filter(flt).sort(pvSort(seg));
-  const head=`<div class="bar"><h2>Planejamento ${S.year}</h2>${yearSel()}${isPlan()?`<button class="btn" data-act="newPlan" data-seg="${seg}" data-grade="${esc(pv.g)}" data-level="${esc(FOLD[pv.f]?.plan||'')}">${I('plus')}Adicionar planejamento</button><button class="btn ghost" data-act="newTask" data-seg="${seg}" data-grade="${esc(pv.g)}" data-kind="${esc(FOLD[pv.f]?.kind||'')}">${I('user-plus')}Pedir atividade a um professor</button>`:''}</div>
+  const head=`<div class="bar"><h2>Planejamento ${S.year}</h2>${isPlan()?`<button class="btn" data-act="newPlan" data-seg="${seg}" data-grade="${esc(pv.g)}" data-level="${esc(FOLD[pv.f]?.plan||'')}">${I('plus')}Adicionar planejamento</button><button class="btn ghost" data-act="newTask" data-seg="${seg}" data-grade="${esc(pv.g)}" data-kind="${esc(FOLD[pv.f]?.kind||'')}">${I('user-plus')}Pedir atividade a um professor</button>`:''}</div>
   ${segs.length>1?`<div class="segtabs" role="tablist">${segs.map(s=>`<button role="tab" data-act="pvset" data-d="seg" data-v="${s}" aria-selected="${s===seg}">${I('school')}${esc(SEG[s])}</button>`).join('')}</div>`:''}
   <div class="pvbar"><div class="seg2" role="group" aria-label="Ver por"><span class="fl">Ver por</span>${Object.entries(PVM).map(([k,[l,ic]])=>`<button data-act="pvmode" data-m="${k}" aria-pressed="${pv.mode===k}">${I(ic)}${l}</button>`).join('')}</div><input type="search" id="pvq" placeholder="Buscar pelo nome" value="${esc(S.pvq||'')}"></div>`;
   const q=(S.pvq||'').trim().toLowerCase();
@@ -861,7 +869,7 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
   else by('folder',k=>fLabel(k,seg),fk);
   S.pvList=groups.flatMap(([,l])=>l.map(x=>x.t+':'+x.id));
   return head+crumb+`<div class="pvhead"><h3>${I(main==='f'?FOLD[pv.f]?.ic||'folder':main==='g'?'users':'calendar')}${esc(main==='f'?fLab:main==='g'?gLab:bLab)}<span class="count">${items.length}</span></h3>${main==='f'&&FOLD[pv.f]?.d?`<p class="sub">${esc(FOLD[pv.f].d)}</p>`:''}</div>${chips}
-  ${groups.length?groups.map(([t,l])=>`<section class="fgroup"><h3>${esc(t)}<span class="count">${l.length}</span></h3><div class="pgrid">${l.map(x=>pvCard(x,seg)).join('')}</div></section>`).join(''):`<p class="empty">${I('folder-open','big')}<br>Nada aqui ainda com esses filtros.</p>`}`}
+  ${groups.length?(groups.length>1?`<div class="gtools"><button class="btn ghost sm" data-act="gall" data-v="0">${I('chevrons-down-up')}Recolher tudo</button><button class="btn ghost sm" data-act="gall" data-v="1">${I('chevrons-up-down')}Expandir tudo</button></div>`:'')+groups.map(([t,l])=>{const k=pv.mode+'|'+main+'|'+t,shut=(S.gClosed||new Set()).has(k);return`<section class="fgroup ${shut?'shut':''}"><h3><button type="button" class="gtog" data-act="gtog" data-k="${esc(k)}" aria-expanded="${!shut}">${I('chevron-down','gchev')}${esc(t)}<span class="count">${l.length}</span></button></h3>${shut?'':`<div class="pgrid">${l.map(x=>pvCard(x,seg)).join('')}</div>`}</section>`}).join(''):`<p class="empty">${I('folder-open','big')}<br>Nada aqui ainda com esses filtros.</p>`}`}
 /* thumbnail generation: rendered once from page 1; saved for everyone when a planner is viewing */
 let thQ=[],thBusy=0,thIO=null;const thTried=new Set();
 function thumbScan(){const els=[...document.querySelectorAll('[data-gen]')];if(!els.length)return;
@@ -1337,6 +1345,8 @@ document.addEventListener('click',async e=>{
   if(a==='close')closeOv();
   else if(a==='tundo'){const f=undoFn;undoFn=null;$('#toast').classList.remove('on');if(f)await f()}
   else if(a==='undost')await undoStatus(id);
+  else if(a==='gtog'){S.gClosed=S.gClosed||new Set();const k=b.dataset.k;S.gClosed.has(k)?S.gClosed.delete(k):S.gClosed.add(k);render()}
+  else if(a==='gall'){S.gClosed=S.gClosed||new Set();for(const x of document.querySelectorAll('.gtog'))b.dataset.v==='1'?S.gClosed.delete(x.dataset.k):S.gClosed.add(x.dataset.k);render()}
   else if(a==='yearnow'){S.year=anoAtual();S.yearPicked=false;try{sessionStorage.removeItem('genebra-year')}catch(x){}render()}
   else if(a==='howto')howto();
   else if(a==='open')openTask(id,b.dataset.focus);
