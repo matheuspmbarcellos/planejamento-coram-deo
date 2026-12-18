@@ -525,6 +525,11 @@ table.xl tr:first-child td{font-weight:700}
 .mbar label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}.mbar label svg{width:14px;height:14px;vertical-align:-2px;margin-right:4px}.mbar select{min-width:200px}
 .noresp{display:flex;gap:8px;align-items:center;color:#a5520a;font-weight:600;margin:6px 0}
 select.flash{outline:3px solid #e09a00;outline-offset:2px}
+.board.dnd .card{cursor:grab}.board.dnd .card.dragging{opacity:.45}
+.board .col{transition:background .15s,outline-color .15s;outline:2px dashed transparent;outline-offset:-2px;border-radius:8px}
+body.isdrag .board.dnd .col{outline-color:light-dark(#c9d3e3,#34405a)}
+.board.dnd .col.dropok{outline-color:#1c55a6;background:light-dark(#eaf1fb,#1d2a44)}
+.dhint{margin:0 0 10px}@media (max-width:900px){.dhint{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top">
@@ -902,7 +907,7 @@ function vTurma(){
   ${gen.length?`<section class="box" style="margin-bottom:18px"><h3 style="margin:0 0 10px;font-size:18px">Plano de curso e documentos do ano</h3><div class="plist">${gen.map(planItem).join('')}</div></section>`:''}<div class="bims">${bims}</div>`;
 }
 function cardHtml(t){const n=S.entries.filter(e=>e.taskId===t.id&&e.type==='comentario').length,le=lastEnvio(t.id);
-  return`<div class="card s-${esc(t.status)}"><button class="cm" data-act="open" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><div class="meta">${placeTag(t)}${unitTag(t)}${dueTag(t)}</div><small>${I('user')}${esc(mName(t.assigneeId))}</small><small>${le?I('paperclip')+'Arquivo enviado · versão '+esc(le.version||1):I('file-x')+'Sem arquivo ainda'}${n?' · '+I('message-circle')+n:''}</small></button>${le&&(le.files||[]).some(f=>f.kind!=='ref')?`<button class="cv" data-act="view" data-id="${esc(t.id)}">${I('eye')}Visualizar atividade</button>`:''}</div>`}
+  return`<div class="card s-${esc(t.status)}" ${isPlan()?`draggable="true" data-drag="${esc(t.id)}"`:''}><button class="cm" data-act="open" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><div class="meta">${placeTag(t)}${unitTag(t)}${dueTag(t)}</div><small>${I('user')}${esc(mName(t.assigneeId))}</small><small>${le?I('paperclip')+'Arquivo enviado · versão '+esc(le.version||1):I('file-x')+'Sem arquivo ainda'}${n?' · '+I('message-circle')+n:''}</small></button>${le&&(le.files||[]).some(f=>f.kind!=='ref')?`<button class="cv" data-act="view" data-id="${esc(t.id)}">${I('eye')}Visualizar atividade</button>`:''}</div>`}
 function filterTasks(ts){const m=me();if(S.mine)ts=ts.filter(t=>t.assigneeId===m.id||t.createdBy===m.id);if(S.fgrade)ts=ts.filter(t=>t.grade===S.fgrade);if(S.kind)ts=ts.filter(t=>t.kind===S.kind);
   if(S.q){const q=S.q.toLowerCase();ts=ts.filter(t=>[t.title,planOf(t.planId)?.title,mName(t.assigneeId),t.grade].join(' ').toLowerCase().includes(q))}return ts}
 const gradeFilter=()=>`<select id="fgrade" aria-label="Turma"><option value="">Todas as turmas</option>${segsShown().map(s=>grades(s).map(g=>`<option ${S.fgrade===g?'selected':''}>${esc(g)}</option>`).join('')).join('')}</select>`;
@@ -912,7 +917,7 @@ function vQuadro(){
   const by=k=>sorted(ts.filter(t=>t.status===k),'dueDate');
   if(!S.mst||!STK.includes(S.mst))S.mst=STK.find(k=>by(k).length)||'a_fazer';
   return`<div class="bar"><h2>Tarefas</h2><input type="search" id="q" placeholder="Buscar tarefa, turma, professor" value="${esc(S.q)}">${gradeFilter()}<label class="chip"><input type="checkbox" id="mine" ${S.mine?'checked':''}>Só as minhas</label>${isPlan()?`<button class="btn" data-act="newTask">${I('plus')}Nova tarefa</button>`:''}</div>
-  <div class="board">${STK.map(k=>`<div class="col"><h3>${I(ST[k].ic)}${ST[k].l}<i>${by(k).length}</i></h3><div class="who2">${ST[k].who?'Com: '+roleChip(ST[k].who):'Concluído'}</div>${by(k).map(cardHtml).join('')||'<p class="empty">Nada aqui.</p>'}</div>`).join('')}</div>
+  ${isPlan()?`<p class="hint dhint">${I("grab")} Arraste um cartão para outra coluna para mudar a etapa. Se errar, use “Desfazer” no aviso que aparece.</p>`:''}<div class="board ${isPlan()?'dnd':''}">${STK.map(k=>`<div class="col" data-st="${k}"><h3>${I(ST[k].ic)}${ST[k].l}<i>${by(k).length}</i></h3><div class="who2">${ST[k].who?'Com: '+roleChip(ST[k].who):'Concluído'}</div>${by(k).map(cardHtml).join('')||'<p class="empty">Nada aqui.</p>'}</div>`).join('')}</div>
   <div class="mboard"><div class="stchips">${STK.map(k=>`<button data-act="mst" data-s="${k}" aria-pressed="${S.mst===k}">${I(ST[k].ic)}${ST[k].l} · ${by(k).length}</button>`).join('')}</div><p class="hint" style="margin:0 0 10px">${ST[S.mst].who?'Esta etapa é com: '+roleChip(ST[S.mst].who):''}</p>${by(S.mst).map(cardHtml).join('')||'<p class="empty">Nada nesta etapa.</p>'}</div>`;
 }
 function vAcervo(){
@@ -1406,6 +1411,14 @@ document.addEventListener('change',e=>{const el=e.target;
   if(el.name==='folder'&&f.id==='fPlan'){const k=el.value;f.querySelector('.whenm').hidden=!MONTH_FOLDS.includes(k);for(const x of f.querySelectorAll('.mopt'))x.hidden=k==='semanal';f.querySelector('.whenb').hidden=k!=='bim';f.querySelector('.whena').hidden=MONTH_FOLDS.includes(k)||k==='bim'}
   if(el.type==='file'&&f.id==='fPlan'&&!E.title.value.trim()&&el.files[0])E.title.value=el.files[0].name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ');
   if(el.name==='planId'&&f.id==='fTask'){const p=planOf(el.value);if(p){const sg=f.querySelector(`input[name=segment][value="${p.segment}"]`);if(sg)sg.checked=true;const gc=f.querySelector('#gradeChips');if(gc)gc.innerHTML=gradeChips(p.segment,p.grade);if(p.bimester){const b=f.querySelector(`input[name=bimester][value="${p.bimester}"]`);if(b)b.checked=true}icons()}}});
+/* drag a task card to another column (planners, desktop board) */
+let dragId=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('[data-drag]');if(!c||!isPlan())return;dragId=c.dataset.drag;c.classList.add('dragging');try{e.dataTransfer.setData('text/plain',dragId);e.dataTransfer.effectAllowed='move'}catch(x){}document.body.classList.add('isdrag')});
+document.addEventListener('dragend',e=>{dragId=null;document.body.classList.remove('isdrag');for(const x of document.querySelectorAll('.dragging,.dropok'))x.classList.remove('dragging','dropok')});
+document.addEventListener('dragover',e=>{const col=e.target.closest?.('.board.dnd .col');if(!col||!dragId)return;e.preventDefault();try{e.dataTransfer.dropEffect='move'}catch(x){}for(const x of document.querySelectorAll('.dropok'))if(x!==col)x.classList.remove('dropok');col.classList.add('dropok')});
+document.addEventListener('dragleave',e=>{const col=e.target.closest?.('.col');if(col&&!col.contains(e.relatedTarget))col.classList.remove('dropok')});
+document.addEventListener('drop',async e=>{const col=e.target.closest?.('.board.dnd .col');if(!col||!dragId)return;e.preventDefault();const id=dragId,st=col.dataset.st;dragId=null;col.classList.remove('dropok');document.body.classList.remove('isdrag');
+  const t=tasks().find(x=>x.id===id);if(!t||!ST[st]||t.status===st)return;await setStatus(t,st,'Movida no quadro de tarefas.')});
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,fd=new FormData(f),m=me(),now=Date.now(),btn=f.querySelector('button:not([type=button])');
   const run=async fn=>{const old=btn?.innerHTML;if(btn){btn.disabled=true;btn.textContent='Salvando…'}try{await fn()}catch(err){toast(err.message||String(err))}if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=old;icons()}};
