@@ -574,17 +574,15 @@ main#main{padding-top:40px;padding-bottom:60px}
 .bar{margin-bottom:26px;gap:12px}.bar h2{margin-right:auto}
 .bar .ysel{flex:0 0 auto;width:auto}
 @media(max-width:900px){.top .wrap{flex-wrap:wrap;gap:12px}.filters{order:3;width:100%}.filters select{flex:1}.umenu .un{display:none}.tools{border-left:0;padding-left:0;margin-left:auto}.brand p{display:none}main#main{padding-top:24px}.brand{flex:1 1 0!important;min-width:0;width:auto!important}.brand h1{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tools{order:2}.tools .ibtn[data-act=howto]{display:none}}
-.klogo{display:inline-flex;align-items:center;flex:none}.klogo img{height:30px;width:auto;display:block}.klogo .kl-d{display:none}
-:root[data-theme=dark] .klogo .kl-l{display:none}:root[data-theme=dark] .klogo .kl-d{display:block}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .klogo .kl-l{display:none}:root:not([data-theme=light]) .klogo .kl-d{display:block}}
-.abtop{flex-direction:column;align-items:flex-start;gap:14px}.ablogo{height:110px;width:auto;display:block}
-@media(max-width:900px){.klogo img{height:22px}}@media(max-width:820px){.ablogo{height:56px}}
+.klogo{display:inline-flex;align-items:center;flex:none;background:#fff;border-radius:8px;padding:4px 8px}.klogo img{height:46px;width:auto;display:block}
+.abtop{flex-direction:column;align-items:flex-start;gap:14px}.ablogo{display:inline-block;background:#fff;border-radius:10px;padding:12px 18px}.ablogo img{height:100px;width:auto;display:block}
+@media(max-width:900px){.klogo img{height:34px}}@media(max-width:820px){.ablogo img{height:60px}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top">
   <div class="wrap">
     <div class="brand">
-      <span class="klogo" aria-hidden="true"><img class="kl-l" src="img/chave.png" alt=""><img class="kl-d" src="img/chave-branca.png" alt=""></span>
+      <span class="klogo"><img src="img/logo.png" alt="Coram Deo"></span>
       <div><h1>Planejamento Coram Deo</h1><p>Escola Cristã Genebra · Inglês</p></div>
     </div>
     <div class="filters">
@@ -748,7 +746,7 @@ const routineHtml=()=>`<ol class="routine">
   <li><span class="n">5</span><b>Entregue às turmas</b>${roleChip('coord')}<p>O material fica guardado no acervo.</p></li></ol>`;
 
 /* ---------- views ---------- */
-function authLayout(inner){return`<div class="authwrap"><aside class="authbrand"><div class="abtop"><img class="ablogo" src="img/logo-branca.png" alt="Coram Deo"><div><b>Escola Cristã Genebra</b><span>Inglês</span></div></div>
+function authLayout(inner){return`<div class="authwrap"><aside class="authbrand"><div class="abtop"><span class="ablogo"><img src="img/logo.png" alt="Coram Deo"></span><div><b>Escola Cristã Genebra</b><span>Inglês</span></div></div>
   <div class="abmid"><h1>Planejamento<br>Coram Deo</h1><p>O caminho de cada material, do planejamento à sala de aula.</p>
   <ul><li>${I('folder-open')}Planejamentos e atividades em um só lugar</li><li>${I('pen-line')}Revisão com anotações direto no arquivo</li><li>${I('printer')}Da aprovação à gráfica, sem perder nada</li></ul></div>
   <p class="abfoot">Unidades Icaraí e São Francisco</p></aside><div class="authmain"><div class="authcard">${inner}</div></div></div>`}
