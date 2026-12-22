@@ -1603,18 +1603,29 @@ function ptHome(lines){const out=[];let on=false,cur=null,last=null;const flush=
   flush();return out.filter(s=>s.length>3&&!PT_SKIP.test(s)&&(!/\bpages?\b|\bp[aá]ginas?\b/i.test(s)||/worksheet|goal|prepar/i.test(s)))}
 const ptTitle=s=>{s=s.replace(/\s+I (learn to|do|can) read\b.*$/i,'').replace(/\s+(para ser enviad\w*|para enviar|e (envie|enviar|peça)|to apply as|in which|according to|with the students|and teach|and place|and use|to review|Begin the)\b.*$/i,'').replace(/\s*\((mon|tue|wed|thu|fri)[a-z]*\.?\)/ig,'').replace(/^(prepare|preparar|produzir|fazer|faça|make|create)\s+(an?|uma?|the|o|a)?\s*/i,'').replace(/\s+/g,' ').replace(/[\s.;,:–-]+$/,'').trim();s=s.charAt(0).toUpperCase()+s.slice(1);return s.length>90?s.slice(0,88).replace(/\s\S*$/,'')+'…':s};
 /* materials named in the lesson steps */
-function ptBody(text){const out=[];let cls='';for(const s0 of text.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú“"])/)){const s=s0.trim(),c=s.match(/\b(?:begin|start)\s+(?:the\s+)?([A-Z][\w.&]*(?:\s(?:&|and)\s\w+)?)\s+class\b/i);if(c&&!/^the$/i.test(c[1]))cls=c[1].replace(/\.$/,'');let m;
+const PT_AREA={Math:/number|count|shape|quant|more|less|pattern|size|math|graph|add|subtract/i,Phonics:/letter|sound|vowel|phon|cvc|blend|rhym|allit|syllab|word/i};
+/* "a worksheet about it": the subject is in the Conteúdos cell of the same day */
+const ptAbout=(cont,cls)=>{const l=cont.split(/[;.]/).map(x=>x.trim()).filter(x=>x.length>2&&!/project$/i.test(x)),a=PT_AREA[cls]?l.filter(x=>PT_AREA[cls].test(x)):[];const r=(a.length?a:l).slice(0,2),j=r.join('; ');return j.length>50?r[0].split(/,\s/).slice(0,2).join(', '):j};
+function ptBody(text,cont){const out=[];let cls='';for(const s0 of text.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú“"])/)){const s=s0.trim(),c=s.match(/\b(?:begin|start)\s+(?:the\s+)?([A-Z][\w.&]*(?:\s(?:&|and)\s\w+)?)\s+class\b/i);if(c&&!/^the$/i.test(c[1]))cls=c[1].replace(/\.$/,'');let m;
     if(m=s.match(/\bformativa\s*\d+/i))out.push({title:m[0].charAt(0).toUpperCase()+m[0].slice(1),kind:'formativa',src:s});
     else if(m=s.match(/\b((?:[A-Z][\w’'.]*\s+){1,4})project\b/)){const n=m[1].trim().replace(/^(The|Begin|Start|Work|Follow|Working|On|Art|Project)\s+/,'');if(!/^(The|Art|Project|Begin|Class|Follow)$/.test(n))out.push({title:n+' Project',kind:'projeto',src:s})}
-    else if(m=s.match(/\b(?:([\w’'-]+(?:\s[\w’'-]+){0,2})\s+)?bingo\b/i))out.push({title:'Bingo'+(cls?' ('+cls+')':''),kind:'jogo',src:s});
-    else if(m=s.match(/\bworksheets?\b(?:\s+(?:about|on|for|of|with|to review)\s+((?:[^.;,(]|,(?=\s*\d))+))?/i)){const pre=s.match(/\b(?:an?|the)\s+((?:[\w’'-]+\s+){1,5})(?:GOAL\s+)?worksheets?\b/i)?.[1]?.replace(/\b(GOAL|short|simple|new|printed)\b\s*/ig,'').trim(),of=m[1]&&!/^(it|them|this|that)\b/i.test(m[1])?m[1].trim():'';
-      const nice=x=>x&&!/\b(a|an|to|with|on|and|or|through|use|do|days?|students?|teacher|continue|activity|part|proposed)\b/i.test(x)?x:'',t=(of||nice(pre)||'').replace(/^(the\s+)?(contents?|topic)\s+(of\s+)?/i,'').replace(/^the\s+/i,'').replace(/^(contents?|students?|story|worksheet)$/i,'').replace(/\s+worksheet$/i,'');out.push({title:t?ptTitle('Worksheet: '+t):'Worksheet'+(cls?' ('+cls+')':''),kind:ptKind(t||s,'atividade'),src:s})}}
+    else if(m=s.match(/\bbingo\b/i)){const n=ptAbout(cont,cls);out.push({title:'Bingo'+(n?': '+n:cls?' ('+cls+')':''),kind:'jogo',src:s})}
+    else if(!/workbook/i.test(s)&&(m=s.match(/\b(?:(?:GOAL|extra|printed)\s+(?:\w+\s+)?(?:worksheets?|activit(?:y|ies)|crafts?)|worksheets?|(?:work(?:ing)? on|prepar(?:e|ing)|do(?:ing)?|complet(?:e|ing)|hand out|give (?:them|students|each \w+)) (?:an?|the) (?:[\w’'-]+\s){0,5}(?:activity|craft|word search)|mini-?books?)\b(?:\s+(?:about|on|for|of|with|to review)\s+((?:[^.;,(]|,(?=\s*\d))+))?/i))){
+      const pre=s.match(/\b(?:an?|the)\s+((?:[\w’'-]+\s+){1,5})(?:GOAL\s+)?worksheets?\b/i)?.[1]?.replace(/\b(GOAL|short|simple|new|printed)\b\s*/ig,'').trim(),of=m[1]&&!/^(it|them|this|that|these|those)\b/i.test(m[1])?m[1].trim():'';
+      const nice=x=>x&&!/\b(a|an|to|with|on|and|or|through|use|do|days?|students?|teacher|continue|activity|part|proposed)\b/i.test(x)?x:'',t=(of||nice(pre)||'').replace(/^(the\s+)?(contents?|topic)\s+(of\s+)?/i,'').replace(/^the\s+/i,'').replace(/^(contents?|students?|story|worksheet|each student|the class)$/i,'').replace(/\s+worksheet$/i,'')||ptAbout(cont,cls);
+      const w=/mini-?book/i.test(m[0])?'Mini-book':/word search/i.test(m[0])?'Word search':/craft/i.test(m[0])?'Craft':/worksheet/i.test(m[0])?'Worksheet':'Activity';if(/^pages?\s*\d/i.test(t))continue;out.push({title:t?ptTitle(w+': '+t):w+(cls?' ('+cls+')':''),kind:ptKind(t||s,'atividade'),src:s})}}
   return out}
 function ptPage(its,W){const ls=ptLines(its),side=its.filter(t=>PT_HEAD.test(t.s.trim())&&t.x>W*.55).map(t=>t.x),sx=side.length?Math.min(...side)-W*.012:W*.8;
   const head=its.find(t=>/^Sequ[êe]ncia/i.test(t.s.trim())),right=head?its.filter(t=>/^(Sequ[êe]ncia|Did[áa]tica)/i.test(t.s.trim())&&Math.abs(t.y-head.y)<4).reduce((a,t)=>Math.max(a,t.x+t.w),0):0,left=head?Math.max(W*.2,head.x+right-(sx-W*.004))-W*.012:W*.38;
-  const dates=its.filter(t=>t.x<W*.2).map(t=>t.s.match(/^\s*(\d{1,2})\/(\d{1,2})\b/)).filter(Boolean).map(m=>[Number(m[1]),Number(m[2])]).filter(([d,m])=>d>0&&d<32&&m>0&&m<13);
-  const wk=dates.length?dates.reduce((a,b)=>b[1]*100+b[0]<a[1]*100+a[0]?b:a):null;
-  return{wk,plan:!!head||side.length>0,home:ptHome(ptLines(its.filter(t=>t.x>=sx))),body:head?ptBody(ptLines(its.filter(t=>t.x>=left&&t.x+t.w*.5<sx&&t.y>head.y+head.h)).map(l=>l.s).join(' ')):[]}}
+  /* one row per day: the text is centred in each cell, so rows split at the widest gap between two dates */
+  const dates=ptLines(its.filter(t=>t.x<W*.2)).map(l=>({y:l.y,m:l.s.match(/^(\d{1,2})\/(\d{1,2})\b/)})).filter(x=>x.m).map(x=>({y:x.y,d:[Number(x.m[1]),Number(x.m[2])]})).filter(x=>x.d[0]>0&&x.d[0]<32&&x.d[1]>0&&x.d[1]<13);
+  const wk=dates.length?dates.map(x=>x.d).reduce((a,b)=>b[1]*100+b[0]<a[1]*100+a[0]?b:a):null;
+  const cut=ls=>{const b=[];for(let i=0;i+1<dates.length;i++){let best=0,at=(dates[i].y+dates[i+1].y)/2;for(let k=0;k+1<ls.length;k++)if(ls[k+1].y>dates[i].y&&ls[k].y<dates[i+1].y&&ls[k+1].y-ls[k].y>best+.5){best=ls[k+1].y-ls[k].y;at=(ls[k].y+ls[k+1].y)/2}b.push(at)}
+    return(dates.length?dates:[{d:null}]).map((_,i)=>ls.filter(l=>(i===0||l.y>b[i-1])&&(i>=b.length||l.y<=b[i])).map(l=>l.s).join(' '))};
+  const top=head?head.y+head.h:0,ch=its.find(t=>/^Conte[úu]dos/i.test(t.s.trim())),oh=its.find(t=>/^(Objetivos|Aprendizagem)/i.test(t.s.trim())&&t.x<left),th=its.find(t=>/^Tema/i.test(t.s.trim()));
+  const cx=ch?ch.x+ch.w/2:0,half=ch&&oh?Math.min(oh.x+oh.w/2-cx,cx-(th?th.x+th.w/2:0))/2:0,below=its.filter(t=>t.y>top);
+  const seq=head?cut(ptLines(below.filter(t=>t.x>=left&&t.x+t.w*.5<sx))):[],con=half?cut(ptLines(below.filter(t=>Math.abs(t.x+t.w/2-cx)<half))):[];
+  return{wk,plan:!!head||side.length>0,home:ptHome(ptLines(its.filter(t=>t.x>=sx))),body:seq.flatMap((t,i)=>ptBody(t,con[i]||'').map(x=>({...x,day:dates[i]?.d||null})))}}
 async function readPlanPdf(data){const lib=await loadPdfLib(),doc=await lib.getDocument({data}).promise,out=[],seen=new Map();let chars=0;
   for(let i=1;i<=Math.min(doc.numPages,60);i++){const pg=await doc.getPage(i),v=pg.getViewport({scale:1}),tc=await pg.getTextContent();
     const its=tc.items.filter(t=>t.str&&t.str.trim()).map(t=>{const[x,y]=v.convertToViewportPoint(t.transform[4],t.transform[5]);return{x,y,w:t.width,h:t.height||Math.hypot(t.transform[2],t.transform[3])||8,s:t.str}});chars+=its.length;
@@ -1634,13 +1645,13 @@ function ptDue(wk,y){if(!wk)return'';const d=new Date(y,wk[1]-1,wk[0]-7,12);whil
 const ptDM=wk=>String(wk[0]).padStart(2,'0')+'/'+String(wk[1]).padStart(2,'0');
 async function ptRead(f,srcs){const P=S.pt={items:[],read:srcs.length?'lendo':'',tok:nid('r')};ptDraw(f);if(!srcs.length)return;let bad=0,n=0;
   for(const get of srcs){try{const r=await readPlanPdf(new Uint8Array(await get()));if(r.empty)bad++;if(S.pt!==P)return;
-    for(const x of r.items){n++;P.items.push(ptNew({...x,src:ptTitle(x.src)===x.title?'':x.src,on:false,own:false}))}}catch(e){bad++}}
+    for(const x of r.items){n++;P.items.push(ptNew({...x,src:x.home&&ptTitle(x.src)===x.title?'':x.src,on:false,own:false}))}}catch(e){bad++}}
   if(S.pt!==P||!f.isConnected)return;P.read=n?'ok':bad?'erro':'nada';
   const pl=ptPlan(f);if(f.id==='fPT'&&pl){const had=new Set(tasks().filter(t=>t.planId===pl.id).map(t=>ptKey(t.title)));P.items=P.items.filter(x=>x.own||!ptKey(x.title)||!had.has(ptKey(x.title)))}
   ptDraw(f);if(f.id==='fPT'&&!ptOn().length)S.wzSnap=wzSnap(f)}
 /* fills what is still empty from the class and the week of the plan */
-function ptFill(f){const pl=ptPlan(f),[a]=ptProfs(pl.segment,pl.grade);for(const x of S.pt?.items||[]){if(!x.whoSet)x.who=a.length===1?a[0].id:'';if(!x.dueSet)x.due=ptDue(x.wk,pl.year)}}
-function ptRow(x,pl){return`<div class="ptr ${x.on?'on':''}" data-k="${x.k}">${x.own?`<div class="pth"><b>${I('pencil-ruler')}Atividade nova</b><button type="button" class="linkbtn" data-act="ptdel" data-k="${x.k}">Remover</button></div>`:`<label class="pth"><input type="checkbox" data-pt="on" ${x.on?'checked':''}><span><b>${esc(x.title)}</b><small>${esc(KIND[x.kind])} · ${x.home?'atividade de casa':'usada em aula'}</small></span></label>`}
+function ptFill(f){const pl=ptPlan(f),[a]=ptProfs(pl.segment,pl.grade);for(const x of S.pt?.items||[]){if(!x.whoSet)x.who=a.length===1?a[0].id:'';if(!x.dueSet)x.due=ptDue(x.day||x.wk,pl.year)}}
+function ptRow(x,pl){return`<div class="ptr ${x.on?'on':''}" data-k="${x.k}">${x.own?`<div class="pth"><b>${I('pencil-ruler')}Atividade nova</b><button type="button" class="linkbtn" data-act="ptdel" data-k="${x.k}">Remover</button></div>`:`<label class="pth"><input type="checkbox" data-pt="on" ${x.on?'checked':''}><span><b>${esc(x.title)}</b><small>${esc(KIND[x.kind])} · ${x.home?'atividade de casa':x.day?'aula de '+ptDM(x.day):'usada em aula'}</small></span></label>`}
   ${x.on?`<div class="ptb"><label class="w">Nome<input type="text" name="pt_title" data-pt="title" value="${esc(x.title)}" placeholder="Ex.: Worksheet about beginning sounds"></label>
   <label>Tipo<select name="pt_kind" data-pt="kind">${TASK_KINDS.map(k=>`<option value="${k}" ${k===x.kind?'selected':''}>${KIND[k]}</option>`).join('')}</select></label><label>Professor(a)<select name="pt_who" data-pt="who">${ptWho(pl.segment,pl.grade,x.who,'Escolher depois')}</select></label><label>Prazo<input type="date" name="pt_due" data-pt="due" value="${esc(x.due)}"></label>
   <label class="w">Orientações para o professor<textarea name="pt_src" data-pt="src" rows="2" placeholder="Ex.: Uma folha, frente e verso.">${esc(x.src)}</textarea></label></div>`:''}</div>`}
