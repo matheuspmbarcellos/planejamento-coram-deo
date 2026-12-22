@@ -591,6 +591,136 @@ main#main{padding-top:40px;padding-bottom:60px}
 .klogo{display:inline-flex;align-items:center;flex:none;background:#fff;border-radius:8px;padding:4px 8px}.klogo img{height:46px;width:auto;display:block}
 .abtop{flex-direction:column;align-items:flex-start;gap:14px}.ablogo{display:inline-block;background:#fff;border-radius:10px;padding:12px 18px}.ablogo img{height:100px;width:auto;display:block}
 @media(max-width:900px){.klogo img{height:34px}}@media(max-width:820px){.ablogo img{height:60px}}
+/* ---------- comfort layer (Dec 21): one main action per screen, documents as the visual, red only for what is late ---------- */
+:root{--accent:light-dark(#1c55a6,#8fb0ff);--tint:light-dark(#eaf0f9,#1d2a45);--good:light-dark(#e6f2ec,#173526)}
+body{font-size:17px;line-height:1.5}
+input[type=email],input[type=password]{border:1px solid light-dark(#c9ced8,#34405e);background:var(--paper);border-radius:6px;padding:10px 12px;min-height:48px;font-size:16px;width:100%}
+.btn{border-radius:8px;transition:background .15s,border-color .15s}
+.btn:not(.ghost):not(.ok):not(.red):hover{background:light-dark(#24406b,#2f5796)}
+:root[data-theme=dark] .btn:not(.ghost):not(.ok):not(.red){background:#2b4f8c}
+.btn.sm svg.lucide{width:16px;height:16px}
+body.isprof .filters{display:none}
+.sh{font-size:20px;font-weight:700;color:light-dark(#182d4c,#f1f4fa)}
+.sh2{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.sh2 .sub,.stagebody>.sub{margin:4px 0 0}.blk{margin-top:44px}
+.kick{margin:0;font-size:15px;font-weight:600;color:var(--accent)}
+.more{margin-top:12px;align-self:start}
+/* greeting */
+.hello{margin:0 0 24px}.hello .hday{margin:0 0 4px;font-size:15px;color:var(--mut);display:block}.hello h2{font-size:clamp(30px,4vw,42px)}.hello .hsub{font-size:18px;margin:6px 0 0;display:block;color:var(--mut)}
+/* the desk: the one thing to do now, shown with its document */
+.deskrow{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:stretch}
+.desk{display:grid;grid-template-columns:168px minmax(0,1fr);gap:26px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:var(--shadow);align-items:center}
+.dkc .th{aspect-ratio:3/4;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 16px rgba(24,45,76,.12)}
+.desk h3{font:700 clamp(23px,2.6vw,30px)/1.15 "Source Serif 4",Georgia,serif;margin:4px 0 6px;color:light-dark(#182d4c,#f1f4fa);overflow-wrap:anywhere}
+.dkw{margin:0;color:var(--mut)}.dka{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:20px}
+.dkq{margin:14px 0 0;padding:12px 14px;background:var(--soft);border-radius:8px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.desk.calm{grid-template-columns:auto minmax(0,1fr);gap:18px}.calmi{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--good);color:var(--ok)}.calmi svg.lucide{width:28px;height:28px}
+.starts{display:grid;gap:12px}
+.start{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);transition:border-color .15s,background .15s}
+.start:hover{border-color:var(--accent);background:var(--tint)}.start b{display:block;font-size:18px;line-height:1.25}.start small{color:var(--mut);font-size:15px}
+.start>svg.lucide{color:var(--mut)}.si{width:46px;height:46px;border-radius:10px;background:var(--tint);color:var(--accent);display:grid;place-items:center}.si svg.lucide{width:23px;height:23px}
+/* the path */
+.path{margin-top:44px}.stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:14px 14px 0 0;overflow:hidden}
+.stages button{display:grid;gap:2px;justify-items:start;align-content:start;text-align:left;border:0;border-right:1px solid var(--line);background:none;padding:14px 16px 13px;min-height:104px;box-shadow:inset 0 0 0 transparent}
+.stages button:last-child{border-right:0}.stages button:hover{background:var(--soft)}
+.stages button[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 -3px 0 var(--accent)}
+.sn{font:700 28px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}.sl{font-size:15px;font-weight:600;line-height:1.25}.sv{font-size:13px;font-weight:600;color:var(--accent)}
+.stages .zero .sn,.stages .zero .sl{color:var(--mut);font-weight:500}
+.stages button:focus-visible{outline-offset:-3px}
+.stagebody{background:var(--paper);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:16px 20px 18px}.stagebody>.sub{margin:0 0 8px;font-size:15px}
+.rows{display:grid}.blk .rows,.segsec .rows{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 20px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.rowm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;text-align:left;background:none;border:0;padding:4px 0;min-height:48px;border-radius:8px}
+.rk{width:42px;height:42px;border-radius:9px;background:var(--soft);color:var(--mut);display:grid;place-items:center}.rk svg.lucide{width:20px;height:20px}
+.rt b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.rowm:hover .rt b{text-decoration:underline;text-underline-offset:3px}.rt small{color:var(--mut);font-size:15px}
+.rs{display:grid;gap:2px;justify-items:start;width:150px;font-size:14px}.ra{display:flex;gap:8px;justify-content:flex-end;min-width:210px}
+.sdot{display:inline-flex;gap:7px;align-items:center;font-size:14px;font-weight:600;color:var(--ink)}.sdot i{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.sdot.s-pendente{--c:#d98a00}.sdot.s-a_fazer{--c:light-dark(#9aa3b5,#7d87a0)}
+.due{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);white-space:nowrap}.due svg.lucide{width:15px;height:15px}.due.soon{color:var(--warn);font-weight:600}.due.late{color:light-dark(#b00a10,#ff8a84);font-weight:600}
+.sortsel{display:inline-flex;gap:8px;align-items:center;font-size:15px;color:var(--mut)}.sortsel svg.lucide{width:16px;height:16px}.sortsel select{width:auto;min-height:40px;padding:6px 10px;font-size:15px}
+/* first visit */
+.first{list-style:none;margin:8px 0 0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.first li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;padding:22px;border-top:1px solid var(--line)}.first li:first-child{border-top:0}.first b{font-size:19px}.first p{margin:2px 0 0;color:var(--mut)}.first .num{border-radius:50%;width:36px;height:36px}
+/* step by step forms */
+.ov.wiz{padding:4vh 12px;align-items:flex-start}.ov.mid.wiz .sheet{width:min(820px,100%);background:var(--paper);padding:26px clamp(18px,4vw,40px) 0;border-radius:14px}
+.wzh{margin:0 0 26px}.wzk{margin:0 56px 14px 0;color:var(--mut);font-weight:600;line-height:46px}
+.wzt{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.wzt button{display:grid;gap:7px;width:100%;border:0;background:none;padding:4px 0;text-align:left;font-size:14px;color:var(--mut);min-height:40px}.wzt button:disabled{cursor:default}
+.wzt i{height:5px;border-radius:3px;background:var(--line);width:100%}.wzt .done i{background:var(--ok)}.wzt [aria-current] i{background:var(--accent)}.wzt [aria-current]{color:var(--ink);font-weight:700}
+.wzs{display:grid;gap:18px;min-height:300px;align-content:start}.wzs[hidden]{display:none}.wzs h2{font-size:clamp(25px,3.4vw,32px);outline:none}.wzs .sub{margin:-10px 0 0}
+.wzs h4{margin:4px 0 -8px;font-size:15px;font-weight:600}.wzs>div>h4{margin:0 0 10px}.whenm,.whenb{display:grid;gap:10px}.whenm[hidden],.whenb[hidden]{display:none}.wzs>.whenm>h4,.wzs>.whenb>h4{margin:0}
+.fl1{display:grid;gap:7px;font-weight:600;font-size:15px}.fl1>*{font-weight:400}.fl1.nar{max-width:280px}
+.wzf{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;background:var(--paper);border-top:1px solid var(--line);margin:28px calc(-1*clamp(18px,4vw,40px)) 0;padding:16px clamp(18px,4vw,40px) calc(16px + env(safe-area-inset-bottom));border-radius:0 0 14px 14px;z-index:2}.wzf .sp{flex:1}.wzf [hidden]{display:none}
+.wze{margin:18px 0 0;color:light-dark(#b00a10,#ff8a84);font-weight:600}
+.wzq{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:20px;padding:12px 14px;border-radius:8px;background:light-dark(#fff6e0,#3a2f12)}.wzq span{margin-right:auto}
+.wzg,.wzn{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:8px;background:var(--tint);font-size:15px}.wzg[hidden]{display:none}.wzg svg.lucide,.wzn svg.lucide{color:var(--accent);margin-top:3px}
+.otiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}.otiles.sm{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.otile,.pcd{position:relative;cursor:pointer}.otile input,.pcd input{position:absolute;opacity:0;width:1px;height:1px}
+.otile>span{align-content:center;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;height:100%;border:1px solid light-dark(#cfd5df,#34405e);border-radius:10px;padding:13px 14px;background:var(--paper)}.otile b{font-weight:600;font-size:16px;line-height:1.25}.otile small{grid-column:2;color:var(--mut);font-size:14px;line-height:1.3}.otile svg.lucide{color:var(--accent);width:21px;height:21px}
+.otile:hover>span,.pcd:hover>span{border-color:var(--accent)}.otile input:checked+span,.pcd input:checked+span{border-color:var(--accent);background:var(--tint);box-shadow:inset 0 0 0 1px var(--accent)}
+.otile input:focus-visible+span,.pcd input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.ochip span{min-height:44px;font-size:15px;padding:8px 14px;border-color:light-dark(#cfd5df,#34405e)}.ochip:hover span{border-color:var(--accent)}
+.ochip input:checked+span,.qd[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--accent)}
+.qd{border:1px solid light-dark(#cfd5df,#34405e);background:var(--paper);border-radius:8px;min-height:44px;padding:8px 14px;font-size:15px}.qd:hover{border-color:var(--accent)}.ochips input[type=date]{width:auto;min-height:44px}
+#profs{display:grid;gap:14px}.pcds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}#profs h4{margin:4px 0 -4px}
+.pcd>span{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;height:100%;border:1px solid light-dark(#cfd5df,#34405e);border-radius:10px;padding:12px 14px;background:var(--paper)}.pcd b{display:block;font-weight:600}.pcd small{display:block;color:var(--mut);font-size:14px;line-height:1.35}.pcd .ini{font-style:normal}
+.wzr{margin:0;border-top:1px solid var(--line)}.wzr div{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}.wzr dt{color:var(--mut);font-size:15px}.wzr dd{margin:0;font-weight:600;overflow-wrap:anywhere;white-space:pre-wrap}.wzr .linkbtn{font-size:15px;min-height:32px}
+.keeps{display:flex;flex-wrap:wrap;gap:8px}.keeps .hint{width:100%;margin:0}
+.drop{border:1.5px dashed light-dark(#8a9bbd,#5a6d99);background:var(--soft)}.drop label{padding:30px 16px}.drop:hover{border-color:var(--accent);background:var(--tint)}.drop label b{font-size:18px}.drop.has{background:var(--good)}.drop.has label{padding:14px 16px;order:2}.drop.has label svg,.drop.has label span{display:none}.drop.has label b{font-size:15px;text-decoration:underline}.drop.has{display:flex;flex-direction:column}.drop.has .picked{padding:16px 16px 0}.picked li{color:var(--ink)}.picked li svg.lucide{color:var(--ok)}
+/* end of a step */
+.fin{text-align:center;padding:20px 0 12px}.fini{width:72px;height:72px;border-radius:50%;background:var(--good);color:var(--ok);display:inline-grid;place-items:center;margin:12px 0 10px 46px}.fini svg.lucide{width:36px;height:36px;stroke-width:2.6}.fin h2{font-size:clamp(26px,3.6vw,34px)}.fin p{margin:10px auto 0;max-width:46ch;color:var(--mut)}.fin p b{color:var(--ink)}.fina{display:grid;gap:10px;max-width:360px;margin:26px auto 8px}
+/* task panel */
+.sheet{background:var(--bg)}.ph .kick{margin-right:60px}.ph h2{margin:4px 0 8px;font-size:clamp(25px,3.2vw,32px)}.phs{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:0;font-size:15px;color:var(--mut)}.phs svg.lucide{width:16px;height:16px;margin-right:5px}
+.track{gap:6px;margin:22px 0 18px}.track li{font-size:14px}.track li::before{height:5px}.track li.now::before{background:var(--accent)}
+.turn,.turn.mine,.turn.other{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:0;color:var(--ink);gap:14px}.turn.mine{background:var(--tint);border-color:transparent}.turn>div{flex:1}.turn b{font-size:19px}.turn .dkq b{display:inline;font-size:inherit}.turn.mine .dkq{background:var(--paper)}.turn.mine svg.lucide{color:var(--accent)}
+details.step{padding:0;margin-top:12px;border-radius:12px;box-shadow:none}details.step>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 20px;min-height:54px;border-radius:12px}details.step>summary::-webkit-details-marker{display:none}details.step>summary h3{margin-right:auto;font-size:18px}
+details.step .gchev{width:20px;height:20px;color:var(--mut);transition:transform .15s}details.step:not([open]) .gchev{transform:rotate(-90deg)}.stepb{padding:0 20px 20px}.stepb>form{margin-top:16px}.stepb>p:first-child{margin-top:0}
+.step.quiet{background:none;border-style:dashed}.step.quiet h3{font-weight:500;color:var(--mut);font-size:16px!important}
+.instr{white-space:pre-wrap;margin:0 0 12px;font-size:17px;overflow-wrap:anywhere}.instr.sm{font-size:15px;color:var(--mut)}.sentby{margin:0;color:var(--mut)}.sentby b{color:var(--ink)}
+.ask,.okbox{border:0;border-radius:8px}.ask{background:light-dark(#fff6e0,#3a2f12)}.ask p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.okbox{background:var(--good)}
+.file .ibtn{color:var(--mut)}.file{border-width:1px}.file .btns{flex-wrap:nowrap}
+/* viewer */
+.vbody{display:flex;flex-direction:column;flex:1;min-height:0}.vsub{margin:-8px 0 12px;color:var(--mut)}.dvside h3{font:700 22px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 14px}.dvside #fRev{margin:14px 0}.dvside #fRev .btn{width:100%}.or{margin:0;text-align:center;color:var(--mut);font-size:15px}.dvside .hint{margin:-6px 0 0}
+.ov.dv .sheet{background:var(--paper)}
+/* tasks board */
+.tools2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 22px}.tools2 select{width:auto;flex:0 1 210px;border-radius:8px}.srch{position:relative;flex:1 1 300px;max-width:440px}.srch svg.lucide{position:absolute;left:14px;top:50%;translate:0 -50%;color:var(--mut)}.srch input[type=search]{padding-left:42px;border-radius:8px}.tools2.big .srch{max-width:none;flex-basis:380px}.tools2 .chip{min-height:48px;border-radius:8px}
+.board{grid-auto-columns:minmax(208px,1fr);gap:14px;align-items:start}.bcol h3{display:flex;justify-content:space-between;font-size:16px;margin:0 4px 10px;padding-bottom:8px;border-bottom:2px solid light-dark(#c9d1de,#34405a)}.bcol i{font-style:normal;color:var(--mut);font-weight:600}
+.board .col{background:none;box-shadow:none;padding:4px;min-height:90px}.col h4{display:flex;justify-content:space-between;margin:4px 0 8px;font-size:14px;color:var(--mut)}.col .empty{font-size:14px;padding:2px 0}
+.card{border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);margin-bottom:10px}.card>.cm{padding:13px 14px;display:grid;gap:3px}.card b{font-size:16px}.card small{margin:0;font-size:14px}.card .due{margin-top:6px}
+.cf{min-height:42px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:0 14px}.cf button{border:0;background:none;padding:0;min-height:42px;font-size:14px;font-weight:600;color:var(--accent);display:inline-flex;gap:6px;align-items:center}.cf span{display:inline-flex;gap:4px;align-items:center;color:var(--mut);font-size:14px}.cf svg.lucide{width:16px;height:16px}
+.stchips{scrollbar-width:none}.stchips button[aria-pressed=true]{background:var(--navy)}
+/* folders and library */
+.ptiles{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}.ptile{border-radius:12px}.tthumbs{background:var(--tint);height:104px}.tthumbs img{height:94px}.tt b{font-size:18px}.tt small{font-size:15px}
+.vaz{margin:26px 0 0;color:var(--mut)}.vaz .linkbtn{font-weight:500;min-height:32px}
+.pc b{font-size:16px}.pm{font-size:14px}.pc small{color:var(--mut);font-size:14px}.pc .sdot{font-size:14px}
+.cnt{margin:0 0 14px;color:var(--mut)}.shelf{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:22px}
+.acard{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .15s,box-shadow .15s}.acard:hover{border-color:var(--accent);box-shadow:var(--shadow)}.acm{display:flex;flex-direction:column;flex:1;text-align:left;border:0;background:none;padding:0}.acm:disabled{cursor:default}.acm:focus-visible{outline-offset:-3px}.acm .th{aspect-ratio:1/1.05}.ak{font-weight:600;color:var(--accent)!important}.pc .ak+b{margin-top:-4px}
+.adl{display:flex;gap:8px;justify-content:center;align-items:center;border:0;border-top:1px solid var(--line);background:none;min-height:44px;font-weight:600;font-size:15px;color:var(--accent)}.adl:hover{background:var(--tint)}
+.blank{text-align:center;padding:56px 20px;background:var(--paper);border:1px solid var(--line);border-radius:14px;color:var(--mut)}.blank svg.lucide{color:var(--accent)}.blank b{display:block;font-size:20px;color:var(--ink);margin-top:10px}.blank p{margin:4px 0 0}
+.segsec>h3{font-size:22px;margin-bottom:12px}
+.hw{margin:12px 0 18px;padding-left:22px;display:grid;gap:8px}.hw+.btns{margin-top:18px}.sheet .routine+.sh{margin-top:26px}.ov.mid.wide .sheet{width:min(960px,100%)}
+.skel{display:grid;gap:16px}.skel i{height:130px;border-radius:14px;background:var(--paper);border:1px solid var(--line);animation:sk 1.4s ease-in-out infinite alternate}.skel i:first-child{height:64px;width:min(360px,70%)}@keyframes sk{to{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.skel i{animation:none}*{transition:none!important}}
+.gate form.f label{font-weight:600}
+@media(max-width:1020px){.deskrow{grid-template-columns:1fr}.starts{grid-template-columns:1fr 1fr}.row{grid-template-columns:minmax(0,1fr) auto}.rs{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;gap:4px 14px;width:auto;padding-left:56px}.ra{grid-row:1/3;grid-column:2;min-width:0}}
+@media(max-width:760px){
+  .hello h2{font-size:30px}.desk{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:16px;align-items:start}.dka{margin-top:14px}.dka .btn{width:100%}.dkq{font-size:15px}
+  .starts{grid-template-columns:1fr}.start{padding:14px}
+  .stages{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}.stages button{flex:0 0 132px;min-height:96px;padding:12px;scroll-snap-align:start}
+  .stagebody{padding:14px 14px 16px}.blk .rows,.segsec .rows{padding:4px 14px}
+  .row{grid-template-columns:minmax(0,1fr)}.ra{grid-row:auto;grid-column:1;padding-left:56px}.ra .btn{flex:1;min-height:44px}.rs{grid-row:auto}
+  .first li{grid-template-columns:auto minmax(0,1fr)}.first li .btn{grid-column:1/-1}
+  .ov.mid.wiz{padding:0;background:var(--paper)}.ov.mid.wiz .sheet{border-radius:0;min-height:100dvh;padding-top:12px;display:flex}.ov.wiz form{display:flex;flex-direction:column;flex:1;width:100%}.ov.wiz .sheet>.x{position:absolute;right:14px;top:10px;z-index:3}.wzf{margin-top:auto;border-radius:0}.wzs{padding-bottom:24px}.wzf .btn.big{flex:1}.wzf .sp{display:none}
+  .wzt span{font-size:13px}.wzr div{grid-template-columns:minmax(0,1fr) auto}.wzr dd{grid-column:1;grid-row:2}.wzr .linkbtn{grid-row:1/3;grid-column:2;align-self:center}
+  .otiles,.otiles.sm{grid-template-columns:1fr 1fr}.otile>span{padding:12px}.otiles:not(.sm) .otile small{display:none}
+  .srch{flex-basis:100%!important;max-width:none}.tools2 select{flex:1 1 40%}.track li{font-size:13px}
+  .ptiles{grid-template-columns:1fr 1fr;gap:12px}.pgrid,.shelf{grid-template-columns:1fr 1fr;gap:12px}.bar .ysel{width:auto}.bar .btn{flex:1}
+  .file{flex-wrap:wrap}.stepb{padding:0 16px 16px}details.step>summary{padding:12px 16px}
+  .ov.dv .sheet{overflow-y:auto;display:block}.dvgrid{display:flex;flex-direction:column}.dvside{order:2}.vbox{min-height:50dvh;max-height:64dvh}
+  .bar h2{flex:1 1 100%}.bar .ysel{flex:1 1 100%}.bar .btn{flex:1 1 auto;white-space:nowrap;padding-inline:12px;font-size:15px}.bar .btn+.btn svg.lucide,.bar .btn:has(+.btn) svg.lucide{display:none}.brand h1{white-space:normal;overflow:visible;font-size:16px;line-height:1.15}
+  .file div{flex-basis:calc(100% - 60px)}.file .btns{width:100%;padding-left:52px}.file .btns .btn{flex:1}.row2{grid-template-columns:1fr}.segtabs{overflow-x:auto;scrollbar-width:none}.segtabs button{white-space:nowrap;padding:10px}
+  #toast{width:max-content;max-width:calc(100vw - 28px)}
+}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top">
@@ -642,16 +772,16 @@ const SEG={infantil:'Infantil',fund1:'Fundamental 1'};
 const UNIT={icarai:'Icaraí',sf:'São Francisco'};
 const KIND={atividade:'Atividade',fonico:'Método fônico',homework:'Homework',formativa:'Formativa',somativa:'Prova somativa',teste:'Teste',revisao:'Revisão',jogo:'Jogo / bingo',flashcards:'Flashcards',aula:'Aula',projeto:'Projeto',outro:'Outro'};
 const LEVEL={anual:['Progressão anual','map'],bimestral:['Plano de curso bimestral','book-open'],mensal:['Plano semanal do mês','calendar'],projeto:['Projeto','lightbulb'],guia:['Guia do ensino','book-marked'],outro:['Outro documento','file-text']};
-const ST={a_fazer:{l:'A fazer',who:'prof',ic:'pencil'},em_analise:{l:'Em análise',who:'coord',ic:'eye'},pendente:{l:'Pendente · ajustar',who:'prof',ic:'triangle-alert'},aprovado:{l:'Aprovado · pronto p/ impressão',who:'coord',ic:'circle-check'},enviado:{l:'Enviado p/ impressão',who:'graf',ic:'send'},impresso:{l:'Impresso',who:'coord',ic:'printer'},entregue:{l:'Entregue',who:'',ic:'package-check'}};
+const ST={a_fazer:{l:'A fazer',who:'prof',ic:'pencil'},em_analise:{l:'Em revisão',who:'coord',ic:'eye'},pendente:{l:'Ajustes pedidos',who:'prof',ic:'triangle-alert'},aprovado:{l:'Aprovada',who:'coord',ic:'circle-check'},enviado:{l:'Na gráfica',who:'graf',ic:'send'},impresso:{l:'Impressa',who:'coord',ic:'printer'},entregue:{l:'Entregue',who:'',ic:'package-check'}};
 const STK=Object.keys(ST);
-const WHO={prof:['Professor(a)','user','r-prof'],coord:['Planejamento','clipboard-check','r-coord'],graf:['Gráfica','printer','r-graf']};
+const WHO={prof:['Professor(a)','user','r-prof'],coord:['Planejamento','clipboard-check','r-coord'],cord:['Coordenação','shield','r-coord'],graf:['Gráfica','printer','r-graf']};
 const DONE=['aprovado','enviado','impresso','entregue'];
 const ROLE={professor:'Professor(a)',planejador:'Planejador(a)',admin:'Coordenação',ti:'TI'};
 const MONTH=['','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const MBIM={1:1,2:1,3:1,4:1,5:2,6:2,7:2,8:3,9:3,10:4,11:4,12:4};
 const DEF_GRADES={infantil:['Infantil 2','Infantil 3','Infantil 4','Infantil 5'],fund1:['1º ano','2º ano','3º ano','4º ano','5º ano']};
 const VIEWS=['inicio','planejamento','turma','quadro','acervo','graficas','equipe'];
-const STEPS=['Tarefa criada','Professor envia','Coordenação revisa','Gráfica','Entregue'];
+const STEPS=['Pedido','Envio','Revisão','Gráfica','Entrega'];
 const STEPN={a_fazer:1,pendente:1,em_analise:2,aprovado:3,enviado:3,impresso:4,entregue:5};
 const S={members:[],plans:[],tasks:[],entries:[],settings:[],shops:[],marks:[],got:{},uid:null,owner:false,seg:'todos',unit:'todas',view:'inicio',mine:false,q:'',kind:'',fgrade:'',mst:'',year:0,apSort:'status',apAll:false,tseg:'',tgrade:'',open:null,stale:false,err:''};
 let db=null,user=null,assets=null,sb=null;
@@ -710,34 +840,33 @@ async function newCode(m){const code=genCode();const {error}=await sb.rpc('set_m
 const isPlan=()=>{const m=me();return !!m&&['planejador','admin','ti'].includes(m.role)};
 const mName=id=>S.members.find(m=>m.id===id)?.name||'Sem responsável';
 const planOf=id=>{const p=S.plans.find(p=>p.id===id);return p?P(p):null};
-const segOk=x=>S.seg==='todos'||x.segment===S.seg;
-const unitOk=t=>S.unit==='todas'||!t.unit||t.unit===S.unit;
+const isProf=()=>me()?.role==='professor';
+const segOk=x=>isProf()||S.seg==='todos'||x.segment===S.seg;
+const unitOk=t=>isProf()||S.unit==='todas'||!t.unit||t.unit===S.unit;
 const entriesOf=id=>sorted(S.entries.filter(e=>e.taskId===id),'at');
 const envios=id=>entriesOf(id).filter(e=>e.type==='envio');
 const lastEnvio=id=>envios(id).pop();
 const lastAsk=id=>entriesOf(id).filter(e=>e.type==='status'&&e.status==='pendente').pop();
-const segsShown=()=>S.seg==='todos'?['infantil','fund1']:[S.seg];
+const segsShown=()=>isProf()?(me().segments?.length?Object.keys(SEG).filter(k=>me().segments.includes(k)):Object.keys(SEG)):S.seg==='todos'?['infantil','fund1']:[S.seg];
 const isLate=t=>t.dueDate&&t.dueDate<today()&&!DONE.includes(t.status);
 const anoAtual=()=>Number(S.settings.find(x=>x.id==='ano')?.atual)||new Date().getFullYear();
 function years(){const a=anoAtual(),ys=new Set([a,a+1,new Date().getFullYear()]);for(const p of plans())ys.add(p.year);for(const t of tasks())ys.add(t.year);return[...ys].sort()}
 const scoped=()=>tasks().filter(t=>segOk(t)&&unitOk(t));
 
 let tt,undoFn=null;function toast(t,undo){const el=$('#toast');el.textContent=t;undoFn=undo||null;if(undo){el.insertAdjacentHTML('beforeend',` <button type="button" class="tundo" data-act="tundo">${I('undo-2')}Desfazer</button>`);icons()}el.classList.toggle('hasundo',!!undo);el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{el.classList.remove('on');undoFn=null},undo?9000:4000)}
-async function save(path,data,mode){try{if(mode==='update')await db.doc(path).update(data);else if(mode==='delete')await db.doc(path).delete();else await db.doc(path).set(data);return true}catch(e){toast(e?.code==='42501'||/permiss|row-level/i.test(e?.message||'')?'Você não tem permissão para fazer isso.':'Não foi possível salvar: '+(e?.message||e));return false}}
+function applyLocal(path,data,mode){const [c,id]=path.split('/');if(!Array.isArray(S[c]))return;if(mode==='delete')S[c]=S[c].filter(x=>x.id!==id);else if(mode==='update')S[c]=S[c].map(x=>x.id===id?{...x,...data}:x);else S[c]=[...S[c].filter(x=>x.id!==id),{...data,id}];render()}
+async function save(path,data,mode){try{if(mode==='update')await db.doc(path).update(data);else if(mode==='delete')await db.doc(path).delete();else await db.doc(path).set(data);applyLocal(path,data,mode);return true}catch(e){toast(e?.code==='42501'||/permiss|row-level/i.test(e?.message||'')?'Você não tem permissão para fazer isso.':'Não foi possível salvar: '+(e?.message||e));return false}}
 
 /* ---------- small pieces ---------- */
 const roleChip=w=>WHO[w]?`<span class="role ${WHO[w][2]}">${I(WHO[w][1])}${WHO[w][0]}</span>`:'';
 const stPill=s=>`<span class="st s-${esc(s)}">${I(ST[s]?.ic||'circle')}${esc(ST[s]?.l||s)}</span>`;
-const unitTag=t=>t.unit?`<span class="tag">${I('building-2')}${esc(UNIT[t.unit]||t.unit)}</span>`:'';
-const placeTag=t=>`<span class="tag">${I('school')}${esc(t.grade||SEG[t.segment]||'')}${t.bimester?' · '+t.bimester+'º bim':''}</span>`;
-const dueTag=t=>t.dueDate?`<span class="tag ${isLate(t)?'late':''}">${I(isLate(t)?'clock':'calendar')}${isLate(t)?'atrasado · ':'até '}${esc(fmtD(t.dueDate))}</span>`:'';
 const isAudio=f=>/^audio\//.test(f?.type||'')||/\.(mp3|m4a|wav|ogg)$/i.test(f?.name||'');
 function fileCard(f){const u=safeUrl(f.url),k=f.kind==='link'?'link':f.kind==='ref'?'folder':isAudio(f)?'music':/image/.test(f.type||'')?'image':'file-text';
   const sub=f.kind==='link'?'Link externo':f.kind==='ref'?'Guardado no Drive (não anexado aqui)':(f.size?Math.max(1,Math.round(f.size/1024))+' KB · ':'')+'Arquivo anexado';
-  return`<div class="file"><span class="fi">${I(k)}</span><div><b>${esc(f.name||'arquivo')}</b><span>${esc(sub)}</span></div>${u?`<span class="btns"><button type="button" class="btn sm" data-act="vfile" data-u="${esc(u)}" data-t="${esc(f.type||'')}" data-n="${esc(f.name||'arquivo')}" data-k="${esc(f.kind||'')}">${I('eye')}Visualizar</button><a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${I('external-link')}Abrir</a></span>`:''}</div>`}
+  return`<div class="file"><span class="fi">${I(k)}</span><div><b>${esc(f.name||'arquivo')}</b><span>${esc(sub)}</span></div>${u?`<span class="btns"><button type="button" class="btn ghost sm" data-act="vfile" data-u="${esc(u)}" data-t="${esc(f.type||'')}" data-n="${esc(f.name||'arquivo')}" data-k="${esc(f.kind||'')}">${I('eye')}Visualizar</button><a class="ibtn" href="${esc(u)}" target="_blank" rel="noopener" title="Abrir em nova aba" aria-label="Abrir em nova aba">${I('external-link')}</a></span>`:''}</div>`}
 const filesHtml=fs=>Array.isArray(fs)&&fs.length?`<div class="files">${fs.map(fileCard).join('')}</div>`:'';
-function dropZone(id,title){return`<div class="drop" data-drop><input class="sr" type="file" id="${id}" name="files" multiple accept=".pdf,image/*,.mp3,audio/*"><label for="${id}">${I('file-up','big')}<b>${title}</b><span>Toque para escolher ou arraste o arquivo aqui · PDF, imagem ou áudio MP3</span></label><ul class="picked"></ul></div>
-  <details class="alt"><summary>${I('link')}Prefere enviar um link do Google Drive ou Canva?</summary><label style="margin-top:8px">Cole o link (um por linha)<textarea name="links" rows="2" placeholder="https://drive.google.com/..."></textarea><span class="hint">Arquivos do Word e PowerPoint: envie pelo link do Drive ou salve em PDF.</span></label></details>`}
+function dropZone(id,title){return`<div class="drop" data-drop><input class="sr" type="file" id="${id}" name="files" multiple accept=".pdf,image/*,.mp3,audio/*"><label for="${id}">${I('file-up','big')}<b>${title}</b><span>Toque para escolher ou arraste até aqui. PDF, imagem ou áudio.</span></label><ul class="picked"></ul></div>
+  <details class="alt"><summary>${I('link')}O arquivo está no Google Drive ou no Canva?</summary><label style="margin-top:8px">Cole o link (um por linha)<textarea name="links" rows="2" placeholder="https://drive.google.com/..."></textarea><span class="hint">Arquivos do Word e PowerPoint: envie pelo link do Drive ou salve em PDF.</span></label></details>`}
 async function collectFiles(form){
   const out=[],inp=form.querySelector('input[type=file]');
   for(const f0 of inp?[...inp.files]:[]){let f=f0;
@@ -762,11 +891,11 @@ const bimOpts=sel=>`<option value="">Ano todo / sem bimestre</option>`+[1,2,3,4]
 const segOpts=sel=>Object.entries(SEG).map(([k,l])=>`<option value="${k}" ${sel===k?'selected':''}>${l}</option>`).join('');
 const unitOpts=sel=>`<option value="">As duas unidades</option>`+Object.entries(UNIT).map(([k,l])=>`<option value="${k}" ${sel===k?'selected':''}>Só ${l}</option>`).join('');
 const routineHtml=()=>`<ol class="routine">
-  <li><span class="n">1</span><b>Coordenação cria a tarefa</b>${roleChip('coord')}<p>Sobe o planejamento e escolhe o professor e o prazo.</p></li>
-  <li><span class="n">2</span><b>Professor anexa a atividade</b>${roleChip('prof')}<p>Abre a tarefa, lê as orientações e envia o arquivo.</p></li>
-  <li><span class="n">3</span><b>Coordenação revisa</b>${roleChip('coord')}<p>Aprova ou pede ajustes. Se pedir, o professor corrige e envia de novo.</p></li>
-  <li><span class="n">4</span><b>Gráfica imprime</b>${roleChip('graf')}<p>A coordenação envia e marca quando voltar impresso.</p></li>
-  <li><span class="n">5</span><b>Entregue às turmas</b>${roleChip('coord')}<p>O material fica guardado no acervo.</p></li></ol>`;
+  <li><span class="n">1</span><b>Pedido</b>${roleChip('coord')}<p>O planejador escolhe o professor e o prazo.</p></li>
+  <li><span class="n">2</span><b>Envio</b>${roleChip('prof')}<p>O professor lê as orientações e envia o arquivo.</p></li>
+  <li><span class="n">3</span><b>Revisão</b>${roleChip('coord')}<p>O planejador aprova ou pede ajustes.</p></li>
+  <li><span class="n">4</span><b>Gráfica</b>${roleChip('cord')}<p>A coordenação envia para impressão.</p></li>
+  <li><span class="n">5</span><b>Entrega</b>${roleChip('cord')}<p>O material chega às turmas e fica no acervo.</p></li></ol>`;
 
 /* ---------- views ---------- */
 function authLayout(inner){return`<div class="authwrap"><aside class="authbrand"><div class="abtop"><span class="ablogo"><img src="img/logo.png" alt="Coram Deo"></span><div><b>Escola Cristã Genebra</b><span>Inglês</span></div></div>
@@ -789,9 +918,23 @@ function vGate(){
   if(mine&&!live(mine))return`<div class="gate">${I('lock','big')}<h2>Seu acesso está desativado</h2><p>Fale com a coordenação de Inglês para liberar de novo.</p><button class="btn ghost" data-act="logout">${I('log-out')}Sair</button></div>`;
   return`<div class="gate">${I('user-x','big')}<h2>Sua conta ainda não está ligada à equipe</h2><p>Entre pelo <b>Primeiro acesso</b> com o código que a coordenação enviou, ou peça um código novo.</p><div class="btns" style="justify-content:center"><button class="btn" data-act="logout" data-m="first">${I('key-round')}Usar um código</button><button class="btn ghost" data-act="logout">${I('log-out')}Sair</button></div></div>`;
 }
-function itemHtml(t,btn){const s=ST[t.status];return`<div class="item s-${esc(t.status)}"><span class="ico">${I(s.ic)}</span><div><b>${esc(t.title)}</b><div class="meta">${stPill(t.status)}${placeTag(t)}${unitTag(t)}${dueTag(t)}${isPlan()?`<span class="tag">${I('user')}${esc(first(mName(t.assigneeId)))}</span>`:''}</div></div><div class="go">${viewBtn(t)}${btn?`<button class="btn ${btn[2]||''}" data-act="${btn[3]==='deliver'?'deliver':'open'}" data-id="${esc(t.id)}" data-focus="${btn[3]||''}">${I(btn[1])}${btn[0]}</button>`:`<button class="btn ghost" data-act="open" data-id="${esc(t.id)}">${I('chevron-right')}Abrir</button>`}</div></div>`}
-const RESP={me:['Sua vez','hand','resp-me'],prof:['Aguardando professor(a)','hourglass','resp-wait'],coord:['Aguardando planejamento','hourglass','resp-wait'],graf:['Aguardando gráfica','hourglass','resp-wait'],cord:['Aguardando coordenação','hourglass','resp-wait'],done:['Concluído','circle-check','resp-done']};
-function group(title,icon,list,btn,hot,emptyText,o={}){const l=o.keep?list:sorted(list,'dueDate'),r=RESP[o.who];return`<section class="group ${o.who?'w-'+o.who:''} ${hot&&l.length?'hot':''}">${o.step?`<span class="gstep">${o.step}</span>`:''}<header><h3>${I(icon)}${title}</h3>${r?`<span class="resp ${r[2]}">${I(r[1])}${r[0]}</span>`:''}${o.tool||''}<span class="count">${o.count??l.length}</span></header>${o.sub?`<p class="gsub">${o.sub}</p>`:''}<div class="items">${l.map(t=>itemHtml(t,btn)).join('')||`<p class="empty">${emptyText}</p>`}</div>${o.foot||''}</section>`}
+/* ---------- friendly wording ---------- */
+const plural=(n,s,p)=>n+' '+(n===1?s:p);
+const dayDiff=s=>{const [y,m,d]=s.split('-').map(Number),n=new Date();return Math.round((Date.UTC(y,m-1,d)-Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)};
+function dueText(t){if(!t.dueDate||t.dueDate.length!==10||DONE.includes(t.status))return'';const n=dayDiff(t.dueDate);
+  return n<0?`atrasada ${plural(-n,'dia','dias')}`:n===0?'prazo é hoje':n===1?'prazo é amanhã':n<=7?`prazo em ${n} dias`:`prazo ${fmtD(t.dueDate)}`}
+const dueHtml=t=>{const x=dueText(t);return x?`<span class="due ${isLate(t)?'late':dayDiff(t.dueDate)<=1?'soon':''}" title="Prazo: ${esc(fmtD(t.dueDate))}">${I(isLate(t)?'clock-alert':'calendar')}${x}</span>`:''};
+const gradeLabel=g=>String(g||'').replace(/^Infantil\s*(\d+)$/i,'Infantil $1 anos');
+/* "1º ano · 4º bimestre · Icaraí · Bruno" */
+const whereText=(t,who=isPlan())=>[t.grade?gradeLabel(t.grade):SEG[t.segment],t.bimester?t.bimester+'º bimestre':'',UNIT[t.unit]||'',t.year&&t.year!==S.year?String(t.year):'',who?first(mName(t.assigneeId)):''].filter(Boolean).join(' · ');
+const stDot=s=>`<span class="sdot s-${esc(s)}"><i></i>${esc(ST[s]?.s||ST[s]?.l||s)}</span>`;
+function taskItem(t){const le=lastEnvio(t.id);return{t:'task',id:t.id,title:t.title,grade:t.grade||'',bim:t.bimester||0,month:0,folder:taskFolder(t),file:firstFile(le?.files),nf:(le?.files||[]).length,status:t.status,o:t}}
+const planCardItem=p=>({t:'plan',id:p.id,title:p.title,grade:p.grade||'',bim:p.bimester||0,month:p.month||0,folder:planFolder(p),file:firstFile(p.files),nf:(p.files||[]).length,o:p});
+/* cover of a task: the activity that was sent, or the planning it is based on */
+function taskCover(t){const it=taskItem(t);if(it.file)return thumbHtml(it);const p=planOf(t.planId);return p&&firstFile(p.files)?thumbHtml(planCardItem(p)):`<span class="th ph">${I(KIC[t.kind]||'file')}<small>${esc(KIND[t.kind]||'')}</small></span>`}
+/* one calm line per task; the whole line opens it */
+function itemHtml(t,btn){const due=dueHtml(t);
+  return`<div class="row"><button class="rowm" data-act="${btn?.[3]==='rev'?'review':'open'}" data-id="${esc(t.id)}" data-focus="${btn?.[3]&&btn[3]!=='deliver'?btn[3]:''}"><span class="rk">${I(KIC[t.kind]||'file')}</span><span class="rt"><b>${esc(t.title)}</b><small>${esc(whereText(t))}</small></span></button><span class="rs">${stDot(t.status)}${due}</span><span class="ra">${btn?.[3]==='rev'?'':viewBtn(t,'sm')}${btn?`<button class="btn sm ${btn[2]||''}" data-act="${btn[3]==='deliver'?'deliver':btn[3]==='rev'?'review':'open'}" data-id="${esc(t.id)}" data-focus="${btn[3]||''}">${I(btn[1])}${btn[0]}</button>`:`<button class="btn ghost sm" data-act="open" data-id="${esc(t.id)}">Abrir${I('chevron-right')}</button>`}</span></div>`}
 const ST_ORDER=['aprovado','enviado','impresso','entregue'];
 const gradeRank=t=>{const seg=t.segment==='infantil'?0:1,gi=(DEF_GRADES[t.segment]||[]).indexOf(t.grade);return seg*100+(gi<0?50:gi)};
 const doneAt=t=>t.approvedAt||t.updatedAt||t.createdAt||0;
@@ -800,22 +943,48 @@ function sortDone(list,how){const a=[...list];
   if(how==='turma')return a.sort((x,y)=>gradeRank(x)-gradeRank(y)||String(x.grade||'').localeCompare(String(y.grade||''),'pt')||ST_ORDER.indexOf(x.status)-ST_ORDER.indexOf(y.status)||doneAt(y)-doneAt(x));
   return a.sort((x,y)=>ST_ORDER.indexOf(x.status)-ST_ORDER.indexOf(y.status)||doneAt(y)-doneAt(x))}
 const doneSortSel=()=>`<label class="sortsel">${I('arrow-up-down')}<span>Ordenar</span><select id="apSort" aria-label="Ordenar aprovadas"><option value="status" ${S.apSort==='status'?'selected':''}>Por status</option><option value="data" ${S.apSort==='data'?'selected':''}>Por data</option><option value="turma" ${S.apSort==='turma'?'selected':''}>Por turma</option></select></label>`;
-function vInicio(){
-  const m=me(),ts=scoped(),p=isPlan();let body,pend;
-  if(p){
-    const rev=ts.filter(t=>t.status==='em_analise'),toPrint=ts.filter(t=>t.status==='aprovado'),atPrint=ts.filter(t=>t.status==='enviado'),printed=ts.filter(t=>t.status==='impresso'),withProf=ts.filter(t=>['a_fazer','pendente'].includes(t.status));pend=rev.length;
-    const cp=canPrint(),mineN=rev.length+(cp?toPrint.length+printed.length:0),waitN=withProf.length+atPrint.length+(cp?0:toPrint.length+printed.length);
-    body=`<p class="respsum"><span class="resp resp-me">${I('hand')}Com você: <b>${mineN}</b></span><span class="resp resp-wait">${I('hourglass')}Aguardando outros: <b>${waitN}</b></span><span class="hint">Siga de cima para baixo: é a ordem do caminho de cada material.</span></p><div class="groups flow">${group('Com os professores','user',withProf,null,false,'Nenhuma tarefa aberta com professores.',{who:'prof',step:1,sub:'Tarefas a fazer ou com ajustes pedidos. Não depende de você agora.'})}${group('Revisar o que os professores enviaram','eye',rev,['Revisar','eye','red','rev'],true,'Nenhuma atividade esperando revisão.',{who:'me',step:2,sub:'Abra, anote se precisar e aprove ou peça ajustes.'})}${group('Mandar para a gráfica','send',toPrint,cp?['Enviar à gráfica','send','navy','print']:null,false,'Nada aprovado esperando impressão.',{who:cp?'me':'cord',step:3,sub:cp?'Materiais aprovados: peça orçamento, escolha a gráfica e envie.':'Materiais aprovados. A coordenação pede o orçamento e envia para a gráfica.'})}${group('Na gráfica','printer',atPrint,null,false,'Nada na gráfica agora.',{who:'graf',step:4,sub:'Enviados para impressão. Quando voltar impresso, marque na tarefa.'})}${group('Confirmar entrega às turmas','package-check',printed,cp?['Confirmar entrega','package-check','ok','deliver']:null,false,'Nenhum material impresso esperando entrega.',{who:cp?'me':'cord',step:5,sub:cp?'Material impresso: confirme quando chegar às turmas.':'Material impresso. A coordenação confirma a entrega às turmas.'})}</div>`;
-  }else{
-    const mine=ts.filter(t=>t.assigneeId===m.id);
-    const todo=mine.filter(t=>['a_fazer','pendente'].includes(t.status)),wait=mine.filter(t=>t.status==='em_analise'),doneAll=sortDone(mine.filter(t=>DONE.includes(t.status)),S.apSort),done=S.apAll?doneAll:doneAll.slice(0,6);pend=todo.length;
-    body=`<p class="respsum"><span class="resp resp-me">${I('hand')}Com você: <b>${todo.length}</b></span><span class="resp resp-wait">${I('hourglass')}Aguardando o planejamento: <b>${wait.length}</b></span></p><div class="groups flow">${group('Enviar suas atividades','pencil',todo,['Enviar atividade','file-up','red','up'],true,'Você está em dia. Nenhuma atividade para enviar.',{who:'me',step:1,sub:'Abra a tarefa, leia as orientações e anexe a sua atividade. Se pediram ajustes, corrija e envie de novo.'})}${group('Em revisão pelo planejamento','clock',wait,null,false,'Nada esperando revisão.',{who:'coord',step:2,sub:'Você já enviou. Agora é com o planejamento: não precisa fazer nada.'})}${group('Aprovadas','circle-check',done,null,false,'Suas atividades aprovadas aparecem aqui.',{who:'done',step:3,sub:'Aprovadas pelo planejamento. A gráfica e a entrega às turmas ficam com a coordenação.',keep:true,count:doneAll.length,tool:doneAll.length>1?doneSortSel():'',foot:doneAll.length>6?`<button class="btn ghost more" data-act="apAll">${I(S.apAll?'chevron-up':'chevron-down')}${S.apAll?'Mostrar menos':'Ver todas ('+doneAll.length+')'}</button>`:''})}</div>`;
-  }
-  const nx=p?sorted(ts.filter(t=>t.status==='em_analise'),'dueDate')[0]||(canPrint()?sorted(ts.filter(t=>t.status==='aprovado'),'approvedAt')[0]:null):sorted(ts.filter(t=>t.assigneeId===m.id&&['pendente','a_fazer'].includes(t.status)),'dueDate')[0];
-  const hero=nx?`<section class="next"><div><span class="kick">${I('arrow-right')}Seu próximo passo</span><h3>${esc(p?(nx.status==='aprovado'?'Mandar para a gráfica':'Revisar'):(nx.status==='pendente'?'Ajustar':'Enviar'))}: ${esc(nx.title)}</h3><div class="meta">${placeTag(nx)}${dueTag(nx)}${p?`<span class="tag">${I('user')}${esc(first(mName(nx.assigneeId)))}</span>`:''}</div></div><button class="btn red big" data-act="open" data-id="${esc(nx.id)}" data-focus="${p?(nx.status==='aprovado'?'print':'rev'):'up'}">${I(p?(nx.status==='aprovado'?'printer':'eye'):'file-up')}${p?(nx.status==='aprovado'?'Pedir orçamento':'Revisar agora'):'Enviar agora'}</button></section>`:`<section class="next ok"><div><span class="kick">${I('circle-check')}Tudo em dia</span><h3>Nada esperando por você agora.</h3></div></section>`;
-  return`<div class="hello"><h2>Olá, ${esc(first(m.name))}!</h2><p>${roleChip(p?'coord':'prof')}${pend?`Você tem <b>${pend}</b> ${p?'atividade'+(pend>1?'s':'')+' para revisar':'atividade'+(pend>1?'s':'')+' para enviar'}.`:'Tudo em dia por aqui.'}</p></div>${hero}
-  <details class="howdet" id="howDet" ${LS.get('genebra-howto')?'':'open'}><summary>${I('list-checks')}Como funciona a rotina</summary>${routineHtml()}</details>${body}`;
-}
+/* the path of every material, in the order it happens */
+const STAGES=[
+  {k:'prof',l:'Com os professores',ic:'pencil',st:['a_fazer','pendente'],d:'Atividades que os professores ainda vão enviar.',e:'Nenhum professor com atividade em aberto.'},
+  {k:'rev',l:'Para revisar',ic:'eye',st:['em_analise'],btn:['Revisar','eye','','rev'],d:'Abra o arquivo, anote se precisar e aprove ou peça ajustes.',e:'Nada para revisar agora.'},
+  {k:'apr',l:'Mandar à gráfica',ic:'send',st:['aprovado'],btn:['Enviar à gráfica','send','','print'],coord:1,d:'Aprovadas. Peça orçamento, escolha a gráfica e envie.',dw:'Aprovadas. A coordenação envia para a gráfica.',e:'Nada esperando a gráfica.'},
+  {k:'graf',l:'Na gráfica',ic:'printer',st:['enviado'],d:'Em impressão. Quando o material voltar, marque como impresso.',dw:'Em impressão.',e:'Nada na gráfica agora.'},
+  {k:'ent',l:'Entregar às turmas',ic:'package-check',st:['impresso'],btn:['Confirmar entrega','package-check','ok','deliver'],coord:1,d:'Já impresso. Confirme quando chegar às turmas.',dw:'Já impresso. A coordenação confirma a entrega.',e:'Nada esperando entrega.'}];
+const stageMine=g=>g.k==='rev'||(!!g.coord&&canPrint());
+const hojeText=()=>{const s=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)};
+const helloHtml=sub=>`<header class="hello"><p class="hday">${esc(hojeText())}</p><h2>Olá, ${esc(first(me().name))}.</h2><p class="hsub">${sub}</p></header>`;
+function startCards(pre=''){return`<div class="starts"><button class="start" data-act="newPlan" ${pre}><span class="si">${I('file-plus-2')}</span><span><b>Adicionar planejamento</b><small>Suba o PDF e diga a turma</small></span>${I('chevron-right')}</button>
+  <button class="start" data-act="newTask" ${pre}><span class="si">${I('user-plus')}</span><span><b>Pedir atividade</b><small>Escolha o professor e o prazo</small></span>${I('chevron-right')}</button></div>`}
+function deskHtml(o){return`<section class="desk ${o.cls||''}"><div class="dkc">${o.cover}</div><div class="dkt"><p class="kick">${o.kick}</p><h3>${esc(o.title)}</h3><p class="dkw">${esc(o.where)}</p>${o.quote?`<blockquote class="dkq"><b>${esc(o.quote[0])}</b>${esc(o.quote[1])}</blockquote>`:''}<div class="dka"><button class="btn big" data-act="${o.act}" data-id="${esc(o.id)}" data-focus="${o.focus||''}">${I(o.ic)}${o.btn}</button>${o.due||''}</div></div></section>`}
+const calmHtml=(t,s)=>`<section class="desk calm"><span class="calmi">${I('circle-check')}</span><div><h3>${t}</h3><p class="dkw">${s}</p></div></section>`;
+/* what a planner or the coordination should do next */
+function nextFor(ts,skip){const pick=(k,by)=>sorted(ts.filter(t=>t.status===k&&t.id!==skip),by).sort((a,b)=>(a.dueDate?0:1)-(b.dueDate?0:1))[0];return pick('em_analise','dueDate')||(canPrint()?pick('impresso','printedAt')||pick('aprovado','approvedAt'):null)||null}
+function vInicio(){return isPlan()?vInicioPlan():vInicioProf()}
+function vInicioPlan(){const ts=scoped(),by=g=>sorted(ts.filter(t=>g.st.includes(t.status)),'dueDate').sort((a,b)=>(a.dueDate?0:1)-(b.dueDate?0:1));
+  if(!S.plans.length&&!S.tasks.length)return helloHtml('Vamos começar? São três passos.')+`<ol class="first">
+    <li><span class="num">1</span><div><b>Adicione um planejamento</b><p>O PDF do plano semanal, da progressão ou do projeto.</p></div><button class="btn" data-act="newPlan">${I('file-plus-2')}Adicionar planejamento</button></li>
+    <li><span class="num">2</span><div><b>Peça uma atividade a um professor</b><p>Você escolhe a turma, o professor e o prazo.</p></div><button class="btn ghost" data-act="newTask">${I('user-plus')}Pedir atividade</button></li>
+    <li><span class="num">3</span><div><b>Revise o que chegar</b><p>A atividade enviada aparece aqui, pronta para aprovar ou pedir ajustes.</p></div></li></ol>`;
+  const nx=nextFor(ts),mine=STAGES.filter(stageMine).reduce((n,g)=>n+by(g).length,0),rev=by(STAGES[1]).length;
+  const cur=STAGES.find(g=>g.k===S.stage)||STAGES.find(g=>stageMine(g)&&by(g).length)||STAGES.find(g=>by(g).length)||STAGES[0],list=by(cur),lim=S.stageAll?list:list.slice(0,8),mineCur=stageMine(cur);
+  const sub=!mine?'Nada espera por você agora.':rev?`${plural(rev,'atividade espera','atividades esperam')} a sua revisão${mine>rev?`, e ${plural(mine-rev,'material já aprovado precisa','materiais já aprovados precisam')} seguir adiante`:''}.`:`${plural(mine,'material já aprovado precisa','materiais já aprovados precisam')} seguir adiante.`;
+  const N={em_analise:['Revisar agora','eye','review','',t=>first(mName(t.assigneeId))+' enviou e espera a sua revisão'],aprovado:['Enviar à gráfica','send','open','print',()=>'Aprovada, pronta para a gráfica'],impresso:['Confirmar entrega','package-check','deliver','',()=>'Voltou da gráfica']}[nx?.status];
+  const desk=nx?deskHtml({cover:taskCover(nx),kick:N[4](nx),title:nx.title,where:whereText(nx,false),btn:N[0],ic:N[1],act:N[2],focus:N[3],id:nx.id,due:dueHtml(nx)}):calmHtml('Tudo em dia','Quando um professor enviar uma atividade, ela aparece aqui.');
+  return helloHtml(sub)+`<div class="deskrow">${desk}${startCards()}</div>
+  <section class="path"><h3 class="sh">Onde está cada material</h3><div class="stages" role="group" aria-label="Etapas">${STAGES.map((g,i)=>{const n=by(g).length;return`<button data-act="stage" data-k="${g.k}" aria-pressed="${g===cur}" class="${n?'':'zero'} ${stageMine(g)&&n?'mine':''}"><span class="sn">${n}</span><span class="sl">${g.l}</span>${stageMine(g)&&n?'<span class="sv">Sua vez</span>':''}</button>`}).join('')}</div>
+  <div class="stagebody"><p class="sub">${mineCur||!cur.dw||canPrint()?cur.d:cur.dw}</p><div class="rows">${lim.map(t=>itemHtml(t,mineCur?cur.btn:null)).join('')||`<p class="empty">${cur.e}</p>`}</div>${list.length>8?`<button class="btn ghost more" data-act="stageAll">${S.stageAll?'Mostrar menos':`Ver mais ${list.length-8}`}</button>`:''}</div></section>`}
+function vInicioProf(){const m=me(),mine=scoped().filter(t=>t.assigneeId===m.id);
+  const todo=mine.filter(t=>['a_fazer','pendente'].includes(t.status)).sort((a,b)=>String(a.dueDate||'9').localeCompare(String(b.dueDate||'9'))||(a.status==='pendente'?-1:1)),wait=sorted(mine.filter(t=>t.status==='em_analise'),'lastSubmissionAt'),doneAll=sortDone(mine.filter(t=>DONE.includes(t.status)),S.apSort),done=S.apAll?doneAll:doneAll.slice(0,4),nx=todo[0];
+  const adj=todo.filter(t=>t.status==='pendente').length;
+  const sub=todo.length?`Você tem ${plural(todo.length,'atividade','atividades')} para enviar${adj?`, ${adj===todo.length?(adj===1?'com ajustes pedidos':'todas com ajustes pedidos'):adj+' com ajustes pedidos'}`:''}.`:'Você está em dia.';
+  const ask=nx&&nx.status==='pendente'?lastAsk(nx.id):null,cut=s=>{s=String(s||'').trim();return s.length>220?s.slice(0,217)+'…':s};
+  const desk=nx?deskHtml({cover:taskCover(nx),kick:nx.status==='pendente'?'Precisa de um ajuste':'Comece por esta',title:nx.title,where:whereText(nx,false),quote:ask?.text?[first(mName(ask.by))+' pediu: ',cut(ask.text)]:nx.instructions?['O que fazer: ',cut(nx.instructions)]:null,btn:nx.status==='pendente'?'Ver o ajuste e enviar de novo':'Abrir e enviar',ic:'file-up',act:'open',focus:'up',id:nx.id,due:dueHtml(nx)}):calmHtml('Nenhuma atividade para enviar','Quando o planejamento pedir uma nova, ela aparece aqui.');
+  const mo=new Date().getMonth()+1,mats=plans().filter(p=>p.year===S.year&&firstFile(p.files)&&p.grade).sort((a,b)=>(a.month?Math.abs(a.month-mo):a.bimester===MBIM[mo]?1.5:9)-(b.month?Math.abs(b.month-mo):b.bimester===MBIM[mo]?1.5:9)).slice(0,5);S.pvList=mats.map(p=>'plan:'+p.id);
+  const sec=(t,s,rows,extra='')=>`<section class="blk"><div class="sh2"><div><h3 class="sh">${t}</h3>${s?`<p class="sub">${s}</p>`:''}</div>${extra}</div><div class="rows">${rows}</div></section>`;
+  return helloHtml(sub)+desk+(todo.length>1?sec('Depois desta','',todo.slice(1).map(t=>itemHtml(t,[t.status==='pendente'?'Ajustar':'Enviar','file-up','','up'])).join('')):'')
+  +(wait.length?sec('Já enviadas','O planejamento está revisando. Você não precisa fazer nada.',wait.map(t=>itemHtml(t)).join('')):'')
+  +(mats.length?`<section class="blk"><div class="sh2"><div><h3 class="sh">Planejamentos das suas turmas</h3><p class="sub">Para consultar enquanto prepara as atividades.</p></div><a class="btn ghost sm" href="#planejamento">Ver todos${I('chevron-right')}</a></div><div class="pgrid">${mats.map(p=>pvCard(planCardItem(p),p.segment)).join('')}</div></section>`:'')
+  +(doneAll.length?sec('Aprovadas','',done.map(t=>itemHtml(t)).join('')+(doneAll.length>4?`<button class="btn ghost more" data-act="apAll">${S.apAll?'Mostrar menos':'Ver todas ('+doneAll.length+')'}</button>`:''),doneAll.length>1?doneSortSel():''):'')}
 function yearSel(){const a=anoAtual();return`<select id="year" class="ysel" aria-label="Ano letivo">${years().map(y=>`<option value="${y}" ${y===S.year?'selected':''}>Ano letivo ${y}${y===a?' (atual)':''}</option>`).join('')}</select>`}
 function cellStats(ts){return{tot:ts.length,done:ts.filter(t=>DONE.includes(t.status)).length,pend:ts.filter(t=>t.status==='pendente').length,an:ts.filter(t=>t.status==='em_analise').length}}
 function vVisao(sw){
@@ -895,8 +1064,8 @@ function thumbHtml(it){const f=it.file,u=thumbOf(f),ic=FOLD[it.folder]?.ic||'fil
   if(f&&isAudio(f))return`<span class="th ph">${I('music')}<small>Áudio${it.nf>1?' · '+it.nf+' faixas':''}</small></span>`;
   return`<span class="th ph" ${can?`data-gen="${esc(it.t)}:${esc(it.id)}"`:''}>${I(f?(f.kind==='link'?'link':ic):'file-x')}<small>${f?(f.kind==='link'?'Link':can?'Gerando prévia…':'Arquivo'):'Sem arquivo'}</small></span>`}
 function pvCard(it,seg){const F=FOLD[it.folder];
-  return`<button class="pcard" data-act="pvopen" data-k="${it.t}" data-id="${esc(it.id)}">${thumbHtml(it)}<span class="pc"><b>${esc(it.title)}</b><span class="pm"><span>${I(F?.ic||'folder')}${esc(fLabel(it.folder,seg))}</span><span>${I('school')}${esc(it.grade||'Todas as turmas')}</span>${it.month?`<span>${I('calendar')}${esc(MONTH[it.month])}</span>`:it.bim?`<span>${I('calendar')}${it.bim}º bim</span>`:''}</span>${it.t==='task'?stPill(it.status):''}</span></button>`}
-function tile(act,val,label,ic,items,sub){const th=items.filter(x=>thumbOf(x.file)).slice(0,3);
+  return`<button class="pcard" data-act="pvopen" data-k="${it.t}" data-id="${esc(it.id)}">${thumbHtml(it)}<span class="pc"><b>${esc(it.title)}</b><span class="pm"><span>${I(F?.ic||'folder')}${esc(fLabel(it.folder,seg))}</span><span>${I('school')}${esc(it.grade||'Todas as turmas')}</span>${it.month?`<span>${I('calendar')}${esc(MONTH[it.month])}</span>`:it.bim?`<span>${I('calendar')}${it.bim}º bim</span>`:''}</span>${it.t==='task'?stDot(it.status):''}</span></button>`}
+function tile(act,val,label,ic,items,sub){if(!items.length){S.pvEmpty.push([act,val,label]);return''}const th=items.filter(x=>thumbOf(x.file)).slice(0,3);
   return`<button class="ptile ${items.length?'':'empty0'}" data-act="pvset" data-d="${act}" data-v="${esc(val)}"><span class="tthumbs">${th.length?th.map(x=>`<img src="${esc(thumbOf(x.file))}" alt="">`).join(''):`<span class="tic">${I(ic)}</span>`}</span><span class="tt"><b>${esc(label)}</b><small>${items.length?items.length+' '+(items.length>1?'arquivos':'arquivo'):'Vazio'}${sub?' · '+sub:''}</small></span></button>`}
 function chipRow(d,cur,opts,label,cnt){const isAll=d==='b'?cur<0:!cur;if(opts.length<2&&isAll)return'';
   const btn=(v,l,on)=>{const n=cnt?cnt(v):null;return`<button data-act="pvset" data-d="${d}" data-v="${esc(v)}" aria-pressed="${on}" ${n===0&&!on?'disabled':''}>${esc(l)}${n!=null?`<span class="n" title="${n} arquivo${n===1?'':'s'}">${n}</span>`:''}</button>`};
@@ -905,7 +1074,7 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
   const all=pvItems(seg),gs=grades(seg),fk=[...SEGFOLD[seg],...(all.some(x=>x.folder==='outros')?['outros']:[])];
   const flt=x=>(!pv.f||x.folder===pv.f)&&(!pv.g||x.grade===pv.g||(!x.grade&&pv.g!=='__'))&&(pv.b<0||x.bim===pv.b);
   const items=all.filter(flt).sort(pvSort(seg));
-  const head=`<div class="bar"><h2>Planejamento ${S.year}</h2>${yearSel()}${isPlan()?`<button class="btn" data-act="newPlan" data-seg="${seg}" data-grade="${esc(pv.g)}" data-level="${esc(FOLD[pv.f]?.plan||'')}">${I('plus')}Adicionar planejamento</button><button class="btn ghost" data-act="newTask" data-seg="${seg}" data-grade="${esc(pv.g)}" data-kind="${esc(FOLD[pv.f]?.kind||'')}">${I('user-plus')}Pedir atividade a um professor</button>`:''}</div>
+  const head=`<div class="bar"><h2>Planejamento ${S.year}</h2>${yearSel()}${isPlan()?`<button class="btn" data-act="newPlan" data-seg="${seg}" data-grade="${esc(pv.g)}" data-level="${esc(FOLD[pv.f]?.plan||'')}">${I('file-plus-2')}Adicionar planejamento</button><button class="btn ghost" data-act="newTask" data-seg="${seg}" data-grade="${esc(pv.g)}" data-kind="${esc(FOLD[pv.f]?.kind||'')}">${I('user-plus')}Pedir atividade</button>`:''}</div>
   ${segs.length>1?`<div class="segtabs" role="tablist">${segs.map(s=>`<button role="tab" data-act="pvset" data-d="seg" data-v="${s}" aria-selected="${s===seg}">${I('school')}${esc(SEG[s])}</button>`).join('')}</div>`:''}
   <div class="pvbar"><div class="seg2" role="group" aria-label="Ver por"><span class="fl">Ver por</span>${Object.entries(PVM).map(([k,[l,ic]])=>`<button data-act="pvmode" data-m="${k}" aria-pressed="${pv.mode===k}">${I(ic)}${l}</button>`).join('')}</div><input type="search" id="pvq" placeholder="Buscar pelo nome" value="${esc(S.pvq||'')}"></div>`;
   const q=(S.pvq||'').trim().toLowerCase();
@@ -914,11 +1083,11 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
   // landing tiles for the main dimension
   const main=pv.mode==='pastas'?'f':pv.mode==='turmas'?'g':'b';
   const mainSet=main==='b'?pv.b>=0:!!pv[main];
-  if(!mainSet){S.pvList=[];let tiles='';
+  if(!mainSet){S.pvList=[];S.pvEmpty=[];let tiles='';
     if(main==='f')tiles=fk.map(k=>tile('f',k,fLabel(k,seg),FOLD[k].ic,all.filter(x=>x.folder===k),'')).join('');
     if(main==='g')tiles=[...gs.map(g=>tile('g',g,g,'users',all.filter(x=>x.grade===g),'')),...(all.some(x=>!x.grade)?[tile('g','__','Documentos de todas as turmas','layers',all.filter(x=>!x.grade),'')]:[])].join('');
     if(main==='b')tiles=[1,2,3,4].map(b=>tile('b',b,b+'º bimestre','calendar',all.filter(x=>x.bim===b),[...new Set(all.filter(x=>x.bim===b&&x.month).map(x=>MONTH[x.month].slice(0,3)))].join(' · '))).join('')+tile('b',0,'Ano todo','map',all.filter(x=>!x.bim),'progressões e guias');
-    return head+`<p class="legend"><span>${I('mouse-pointer-click')}Escolha ${main==='f'?'uma pasta':main==='g'?'uma turma':'um bimestre'} para ver os arquivos com a prévia da primeira página.</span></p><div class="ptiles">${tiles}</div>`}
+    return head+(tiles?`<div class="ptiles">${tiles}</div>`:`<div class="blank">${I('folder-open','big')}<b>Nada em ${S.year} ainda</b><p>${isPlan()?'Adicione o primeiro planejamento deste segmento.':'Quando o planejamento for publicado, ele aparece aqui.'}</p></div>`)+(S.pvEmpty.length?`<p class="vaz">Ainda vazias: ${S.pvEmpty.map(([d,v,l])=>`<button class="linkbtn" data-act="pvset" data-d="${d}" data-v="${esc(v)}">${esc(l)}</button>`).join(', ')}</p>`:'')}
   // crumbs + secondary chips + grouped gallery
   const fLab=pv.f?fLabel(pv.f,seg):'',gLab=pv.g==='__'?'Todas as turmas':pv.g,bLab=pv.b<0?'':pv.b?pv.b+'º bimestre':'Ano todo';
   const crumb=`<nav class="crumbs"><button class="back" data-act="pvset" data-d="${main}" data-v="${main==='b'?-1:''}">${I('arrow-left')}${pv.mode==='pastas'?'Todas as pastas':pv.mode==='turmas'?'Todas as turmas':'Todos os bimestres'}</button>${I('chevron-right')}<b>${esc(main==='f'?fLab:main==='g'?gLab:bLab)}</b></nav>`;
@@ -953,7 +1122,7 @@ async function upThumb(blob){if(!blob||!sb)return null;const path=`thumbs/${Date
 async function thMake(key){const [t,id]=key.split(':');let coll,doc,files;
   if(t==='plan'){coll='plans';doc=S.plans.find(p=>p.id===id);files=doc?.files}else{doc=lastEnvio(id);coll='entries';files=doc?.files}
   if(!doc||!files)return;const i=files.findIndex(f=>f&&f.kind!=='ref'&&(safeUrl(f.url)||String(f.url||'').startsWith('sb:')));if(i<0)return;const f=files[i];if(f.thumb)return;
-  const u=safeUrl(f.url);if(!u)return;const r=await fetch(u);if(!r.ok)return;const blob=await r.blob();
+  const u=safeUrl(f.url);if(!u){thTried.delete(key);return}/* link not signed yet: the next render tries again */const r=await fetch(u);if(!r.ok)return;const blob=await r.blob();
   const th=/image/.test(f.type||'')?await imgThumb(blob):await renderThumb(new Uint8Array(await blob.arrayBuffer()));if(!th)return;
   TH[f.url]=URL.createObjectURL(th);
   for(const el of document.querySelectorAll(`[data-gen="${CSS.escape(key)}"]`)){el.outerHTML=`<span class="th"><img src="${TH[f.url]}" alt=""></span>`}
@@ -984,25 +1153,29 @@ function vTurma(){
   <p class="legend"><span>${I('files')}${c.tot} materiais</span><span>${I('circle-check')}${c.done} aprovados</span><span>${I('eye')}${c.an} em análise</span><span style="${c.pend?'color:var(--red);font-weight:600':''}">${I('triangle-alert')}${c.pend} pendentes</span><span>${I('user')}${esc(teach.join(', ')||'nenhum professor ainda')}</span></p>
   ${gen.length?`<section class="box" style="margin-bottom:18px"><h3 style="margin:0 0 10px;font-size:18px">Plano de curso e documentos do ano</h3><div class="plist">${gen.map(planItem).join('')}</div></section>`:''}<div class="bims">${bims}</div>`;
 }
-function cardHtml(t){const yt=t.year&&t.year!==S.year?`<span class="tag yr">${I('calendar')}${t.year}</span>`:'';const n=S.entries.filter(e=>e.taskId===t.id&&e.type==='comentario').length,le=lastEnvio(t.id);
-  return`<div class="card s-${esc(t.status)}" ${isPlan()?`draggable="true" data-drag="${esc(t.id)}"`:''}><button class="cm" data-act="open" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><div class="meta">${yt}${placeTag(t)}${unitTag(t)}${dueTag(t)}</div><small>${I('user')}${esc(mName(t.assigneeId))}</small><small>${le?I('paperclip')+'Arquivo enviado · versão '+esc(le.version||1):I('file-x')+'Sem arquivo ainda'}${n?' · '+I('message-circle')+n:''}</small></button>${le&&(le.files||[]).some(f=>f.kind!=='ref')?`<button class="cv" data-act="view" data-id="${esc(t.id)}">${I('eye')}Visualizar atividade</button>`:''}</div>`}
 function filterTasks(ts){const m=me();if(S.mine)ts=ts.filter(t=>t.assigneeId===m.id||t.createdBy===m.id);if(S.fgrade)ts=ts.filter(t=>t.grade===S.fgrade);if(S.kind)ts=ts.filter(t=>t.kind===S.kind);
   if(S.q){const q=S.q.toLowerCase();ts=ts.filter(t=>[t.title,planOf(t.planId)?.title,mName(t.assigneeId),t.grade].join(' ').toLowerCase().includes(q))}return ts}
 const gradeFilter=()=>`<select id="fgrade" aria-label="Turma"><option value="">Todas as turmas</option>${segsShown().map(s=>grades(s).map(g=>`<option ${S.fgrade===g?'selected':''}>${esc(g)}</option>`).join('')).join('')}</select>`;
 const kindFilter=()=>`<select id="kind" aria-label="Tipo"><option value="">Todos os tipos</option>${Object.entries(KIND).map(([k,l])=>`<option value="${k}" ${S.kind===k?'selected':''}>${l}</option>`).join('')}</select>`;
-function vQuadro(){
-  const ts=filterTasks(scoped().filter(t=>t.year===S.year||(t.status!=='entregue'&&t.year<S.year)));
-  const by=k=>sorted(ts.filter(t=>t.status===k),'dueDate');
+/* five columns, in the order of the path; the print steps share the last one */
+const BCOLS=[['A fazer',['a_fazer']],['Em revisão',['em_analise']],['Ajustes pedidos',['pendente']],['Aprovadas',['aprovado']],['Gráfica e entrega',['enviado','impresso','entregue']]];
+function vQuadro(){const p=isPlan(),ts=filterTasks(scoped().filter(t=>t.year===S.year||(t.status!=='entregue'&&t.year<S.year)));
+  const by=k=>k==='entregue'?sorted(ts.filter(t=>t.status===k),'updatedAt',-1):sorted(ts.filter(t=>t.status===k),'dueDate').sort((a,b)=>(a.dueDate?0:1)-(b.dueDate?0:1)),CAP=4;
+  const cards=(k,cap)=>{const l=by(k);return(cap?l.slice(0,CAP):l).map(cardHtml).join('')+(cap&&l.length>CAP?`<a class="btn ghost sm more" href="#acervo">Ver todas no Acervo (${l.length})</a>`:'')};
   if(!S.mst||!STK.includes(S.mst))S.mst=STK.find(k=>by(k).length)||'a_fazer';
-  return`<div class="bar"><h2>Tarefas</h2>${yearSel()}<input type="search" id="q" placeholder="Buscar tarefa, turma, professor" value="${esc(S.q)}">${gradeFilter()}<label class="chip"><input type="checkbox" id="mine" ${S.mine?'checked':''}>Só as minhas</label>${isPlan()?`<button class="btn" data-act="newTask">${I('plus')}Nova tarefa</button>`:''}</div>
-  ${isPlan()?`<p class="hint dhint">${I("grab")} Arraste um cartão para outra coluna para mudar a etapa. Se errar, use “Desfazer” no aviso que aparece.</p>`:''}<div class="board ${isPlan()?'dnd':''}">${STK.map(k=>`<div class="col" data-st="${k}"><h3>${I(ST[k].ic)}${ST[k].l}<i>${by(k).length}</i></h3><div class="who2">${ST[k].who?'Com: '+roleChip(ST[k].who):'Concluído'}</div>${by(k).map(cardHtml).join('')||'<p class="empty">Nada aqui.</p>'}</div>`).join('')}</div>
-  <div class="mboard"><div class="stchips">${STK.map(k=>`<button data-act="mst" data-s="${k}" aria-pressed="${S.mst===k}">${I(ST[k].ic)}${ST[k].l} · ${by(k).length}</button>`).join('')}</div><p class="hint" style="margin:0 0 10px">${ST[S.mst].who?'Esta etapa é com: '+roleChip(ST[S.mst].who):''}</p>${by(S.mst).map(cardHtml).join('')||'<p class="empty">Nada nesta etapa.</p>'}</div>`;
-}
-function vAcervo(){
-  const ts=sorted(filterTasks(scoped().filter(t=>DONE.includes(t.status)&&(S.acvAll||t.year===S.year))),'approvedAt',-1);
-  return`<div class="bar"><h2>Acervo aprovado</h2>${yearSel()}<input type="search" id="q" placeholder="Buscar no acervo" value="${esc(S.q)}">${gradeFilter()}${kindFilter()}<label class="chip"><input type="checkbox" id="acvAll" ${S.acvAll?'checked':''}>Todos os anos</label></div><p class="sub">Materiais aprovados ${S.acvAll?'de todos os anos':'de '+S.year}, para visualizar e baixar. Aqui nada é editado.</p>
-  ${ts.length?`<div class="acv">${ts.map(t=>`<article><div>${stPill(t.status)}</div><h3>${esc(t.title)}</h3><div class="meta" style="margin:0"><span class="tag">${I('tag')}${esc(KIND[t.kind]||'')}</span>${placeTag(t)}${unitTag(t)}<span class="tag">${I('user')}${esc(first(mName(t.assigneeId)))}</span></div>${filesHtml(lastEnvio(t.id)?.files)||'<p class="empty">Sem arquivo anexado.</p>'}<div class="btns">${viewBtn(t,'sm',true)}${(lastEnvio(t.id)?.files||[]).some(f=>f.kind==='asset')?`<button class="btn ghost sm" data-act="acvdl" data-id="${esc(t.id)}">${I('download')}Baixar</button>`:''}</div></article>`).join('')}</div>`:'<p class="empty">Quando um material for aprovado, ele aparece aqui.</p>'}`;
-}
+  const any=S.q||S.fgrade||S.mine;
+  return`<div class="bar"><h2>Tarefas</h2>${yearSel()}${p?`<button class="btn" data-act="newTask">${I('user-plus')}Pedir atividade</button>`:''}</div>
+  <div class="tools2"><span class="srch">${I('search')}<input type="search" id="q" aria-label="Buscar" placeholder="${p?'Buscar atividade, turma ou professor':'Buscar atividade ou turma'}" value="${esc(S.q)}"></span>${gradeFilter()}${p?`<label class="chip"><input type="checkbox" id="mine" ${S.mine?'checked':''}>Só as que eu pedi</label>`:''}${any?`<button class="linkbtn" data-act="qclear">Limpar busca</button>`:''}</div>
+  <div class="board ${p?'dnd':''}">${BCOLS.map(([l,ks])=>`<section class="bcol"><h3>${l}<i>${ks.reduce((n,k)=>n+by(k).length,0)}</i></h3>${ks.map(k=>`<div class="col" data-st="${k}">${ks.length>1?`<h4>${esc(ST[k].s||ST[k].l)}<i>${by(k).length}</i></h4>`:''}${cards(k,k==='entregue')||'<p class="empty">Nada aqui</p>'}</div>`).join('')}</section>`).join('')}</div>
+  ${p?'<p class="hint dhint">Para mudar a etapa, arraste o cartão para outra coluna. Dá para desfazer.</p>':''}
+  <div class="mboard"><div class="stchips">${STK.map(k=>`<button data-act="mst" data-s="${k}" aria-pressed="${S.mst===k}">${esc(ST[k].s||ST[k].l)} <b>${by(k).length}</b></button>`).join('')}</div>${by(S.mst).map(cardHtml).join('')||'<p class="empty">Nada nesta etapa.</p>'}</div>`}
+function vAcervo(){const base=scoped().filter(t=>DONE.includes(t.status)&&(S.acvAll||t.year===S.year)),ts=sorted(filterTasks(base),'approvedAt',-1),any=S.q||S.fgrade||S.kind,LIM=60,show=S.acvMore?ts:ts.slice(0,LIM);
+  return`<div class="bar"><h2>Acervo</h2>${yearSel()}</div><p class="sub">Tudo o que já foi aprovado, para ver e baixar.</p>
+  <div class="tools2 big"><span class="srch">${I('search')}<input type="search" id="q" aria-label="Buscar no acervo" placeholder="O que você procura? Ex.: bingo, animals, 2º ano" value="${esc(S.q)}"></span>${gradeFilter()}${kindFilter()}<label class="chip"><input type="checkbox" id="acvAll" ${S.acvAll?'checked':''}>Todos os anos</label></div>
+  ${base.length?`<p class="cnt">${plural(ts.length,'material','materiais')}${any?` <button class="linkbtn" data-act="qclear">Limpar busca</button>`:''}</p>`:''}
+  ${show.length?`<div class="pgrid shelf">${show.map(t=>{const it=taskItem(t),dl=(lastEnvio(t.id)?.files||[]).some(f=>f.kind==='asset');return`<article class="acard"><button class="acm" data-act="view" data-ro="1" data-id="${esc(t.id)}" ${it.file?'':'disabled'}>${thumbHtml(it)}<span class="pc"><small class="ak">${esc(KIND[t.kind]||'')}</small><b>${esc(t.title)}</b><small>${esc(whereText(t,false))}</small></span></button>${dl?`<button class="adl" data-act="acvdl" data-id="${esc(t.id)}">${I('download')}Baixar</button>`:''}</article>`}).join('')}</div>${ts.length>show.length?`<button class="btn ghost more" data-act="acvMore">Mostrar os outros ${ts.length-show.length}</button>`:''}`:`<div class="blank">${I(base.length?'search-x':'library','big')}<b>${base.length?'Nada encontrado com essa busca':'O acervo ainda está vazio'}</b><p>${base.length?'Tente outra palavra ou limpe a busca.':'Quando uma atividade é aprovada, ela é guardada aqui.'}</p></div>`}`}
+function cardHtml(t){const n=S.entries.filter(e=>e.taskId===t.id&&e.type==='comentario').length,le=lastEnvio(t.id),v=le&&(le.files||[]).some(f=>f.kind!=='ref'),rev=isPlan()&&t.status==='em_analise';
+  return`<div class="card" ${isPlan()?`draggable="true" data-drag="${esc(t.id)}"`:''}><button class="cm" data-act="open" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><small>${esc(whereText(t,false))}</small>${isPlan()?`<small>${esc(mName(t.assigneeId))}</small>`:''}${dueHtml(t)}</button>${v||n?`<div class="cf">${v?`<button data-act="${rev?'review':'view'}" data-id="${esc(t.id)}">${I('eye')}${rev?'Revisar':'Visualizar'}</button>`:''}${n?`<span title="${plural(n,'recado','recados')}">${I('message-circle')}${n}</span>`:''}</div>`:''}</div>`}
 /* storage use: lists every file in the bucket (sizes come from Supabase) and splits it by segment */
 const STOR_LIMIT=1024*1024*1024;
 const fmtMB=b=>b>=1024*1024*1024?(b/1024/1024/1024).toFixed(2).replace('.',',')+' GB':Math.round(b/1024/1024)+' MB';
@@ -1074,16 +1247,18 @@ function vEquipe(){
   const ms=sorted(S.members.filter(m=>!m.deleted),'name'),adm=isCoord(),p=adm;
   const acc=m=>m.active===false?`<span class="st s-pendente">${I('ban')}Desativado</span>`:m.authId?`${I('circle-check')} Já entrou`:m.codeAt?`${I('key-round')} Código enviado, ainda não entrou`:`<span class="hint">${I('key-round')} Sem código ainda</span>`;
   const demo=[...S.members,...S.plans,...S.tasks,...S.entries].filter(x=>x.demo).length;
-  return`<div class="bar"><h2>Equipe e acessos</h2>${p?`<button class="btn" data-act="newMember">${I('user-plus')}Adicionar pessoa</button>`:''}</div>
-  ${p?`<div class="note" style="margin-bottom:16px">${I('shield-check')} Só entra quem está nesta lista, com e-mail e código de acesso. Cada função já vem com as permissões certas: <b>Professor(a)</b> vê os materiais das suas turmas e só as próprias atividades; <b>Planejador(a)</b> sobe planejamentos, planos e progressões, pede atividades aos professores, revisa e aprova; <b>Coordenação</b> vê todos os materiais, gerencia a equipe e é quem envia para a gráfica; <b>TI</b> cuida do sistema (armazenamento, pacotes .zip, ver como outra pessoa).</div>`:`<p class="sub">Quem faz parte da equipe de Inglês. Só a coordenação altera esta lista.</p>`}
+  const tabs=[['pessoas','Pessoas','users'],...(adm?[['turmas','Ano e turmas','school']]:[]),...(isTI()?[['sistema','Sistema','server-cog']]:[])],tab=tabs.some(x=>x[0]===S.eqTab)?S.eqTab:'pessoas';
+  return`<div class="bar"><h2>Equipe</h2>${p&&tab==='pessoas'?`<button class="btn" data-act="newMember">${I('user-plus')}Adicionar pessoa</button>`:''}</div>
+  ${tabs.length>1?`<div class="segtabs" role="tablist">${tabs.map(([k,l,ic])=>`<button role="tab" data-act="eqtab" data-k="${k}" aria-selected="${k===tab}">${I(ic)}${l}</button>`).join('')}</div>`:''}
+  ${tab==='pessoas'?`${p?`<details class="alt" style="margin:0 0 16px"><summary>${I('circle-help')}O que cada função pode fazer</summary><ul class="hw"><li><b>Professor(a)</b> vê os materiais das suas turmas e só as próprias atividades.</li><li><b>Planejador(a)</b> sobe planejamentos, pede atividades, revisa e aprova.</li><li><b>Coordenação</b> vê tudo, gerencia a equipe e envia para a gráfica.</li><li><b>TI</b> cuida do sistema e pode ver o portal como outra pessoa.</li></ul></details>`:`<p class="sub">Quem faz parte da equipe de Inglês. Só a coordenação altera esta lista.</p>`}
   <table class="stack"><thead><tr><th>Nome</th><th>Função</th><th>Turmas</th><th>Unidades</th><th>Acesso</th>${p?'<th></th>':''}</tr></thead><tbody>${ms.map(m=>`<tr><td><b>${esc(m.name)}</b>${m.demo?' <span class="tag">teste</span>':''}</td><td><span class="role ${m.role==='professor'?'r-prof':'r-coord'}">${I(ROLE_IC[m.role]||'user')}${esc(ROLE[m.role]||'')}</span></td><td>${esc((m.grades||[]).join(', ')||(m.segments||[]).map(s=>SEG[s]||s).join(', ')||'—')}</td><td>${esc((m.units||[]).map(u=>UNIT[u]).join(', ')||'—')}</td><td>${acc(m)}${m.email&&p?`<br><span class="hint">${esc(m.email)}</span>`:''}</td>${p?`<td>${canManage(m)?`<div class="btns"><button class="btn ghost sm" data-act="editMember" data-id="${esc(m.id)}">${I('pen')}Editar</button><button class="btn ghost sm" data-act="gencode" data-id="${esc(m.id)}">${I('key-round')}${m.codeAt||m.authId?'Novo código':'Gerar código'}</button>${m.id!==realMe()?.id?`<button class="btn ghost sm" data-act="mactive" data-id="${esc(m.id)}">${I(m.active===false?'unlock':'ban')}${m.active===false?'Reativar':'Desativar'}</button>`:''}</div>`:'<span class="hint">Só a TI altera</span>'}</td>`:''}</tr>`).join('')}</tbody></table>
+`:tab==='turmas'?`  ${adm?yearBox():''}
   ${p?`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 12px">Turmas de cada segmento</h3><form class="f" id="fGrades">${Object.entries(SEG).map(([k,l])=>`<label>${l}<input type="text" name="${k}" value="${esc(grades(k).join(', '))}"><span class="hint">Separe por vírgulas, na ordem em que devem aparecer.</span></label>`).join('')}<div><button class="btn ghost">${I('check')}Salvar turmas</button></div></form></section>`:''}
-  ${isTI()&&demo?`<p class="note" style="margin-top:24px">Há ${demo} registros de exemplo (marcados como teste). <button class="btn red sm" data-act="delDemo">${I('trash-2')}Apagar dados de exemplo</button></p>`:''}
-  ${adm?yearBox():''}
+`:`  ${isTI()&&demo?`<p class="note" style="margin-top:24px">Há ${demo} registros de exemplo (marcados como teste). <button class="btn red sm" data-act="delDemo">${I('trash-2')}Apagar dados de exemplo</button></p>`:''}
   ${isTI()?storBox():''}
   ${isTI()?impBox():''}
   ${isTI()?migBox():''}
-  ${isTI()?`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 8px">${I('shield-check')} Cópia de segurança</h3><p style="margin:0 0 12px" class="hint">Os dados já ficam guardados no servidor. Para ter uma cópia sua, baixe de vez em quando o arquivo com tudo: equipe, planejamentos, tarefas, comentários, gráficas e marcações. Os PDFs continuam no portal e no Drive.</p><button class="btn ghost" data-act="backup">${I('download')}Baixar cópia de segurança</button></section>`:''}`;
+  ${isTI()?`<section class="box" style="margin-top:24px;max-width:680px"><h3 style="margin:0 0 8px">${I('shield-check')} Cópia de segurança</h3><p style="margin:0 0 12px" class="hint">Os dados já ficam guardados no servidor. Para ter uma cópia sua, baixe de vez em quando o arquivo com tudo: equipe, planejamentos, tarefas, comentários, gráficas e marcações. Os PDFs continuam no portal e no Drive.</p><button class="btn ghost" data-act="backup">${I('download')}Baixar cópia de segurança</button></section>`:''}`}`;
 }
 
 /* ---------- render ---------- */
@@ -1093,7 +1268,7 @@ function draw(){
   S.owner=isTI();if(!S.year||!S.yearPicked)S.year=Number(sessionStorage.getItem('genebra-year'))||anoAtual();
   if(!S.apInit){S.pmode=LS.get('genebra-pmode')||'pastas';S.apInit=1;const v=LS.get('genebra-apsort');if(['status','data','turma'].includes(v))S.apSort=v}
   $('#segSel').value=S.seg;$('#unitSel').value=S.unit;
-  document.body.classList.toggle('isplan',!!isPlan());document.body.classList.toggle('iscoord',!!canPrint());if((S.view==='graficas'&&!canPrint())||(S.view==='equipe'&&!isPlan()))S.view='inicio';applyTheme();
+  document.body.classList.toggle('isplan',!!isPlan());document.body.classList.toggle('isprof',isProf());document.body.dataset.view=S.view;document.body.classList.toggle('iscoord',!!canPrint());if(me()&&((S.view==='graficas'&&!canPrint())||(S.view==='equipe'&&!isPlan())))S.view='inicio';applyTheme();
   const tab=S.view==='turma'?'planejamento':S.view;
   for(const a of document.querySelectorAll('#tabs a,#bnav a')){if(a.getAttribute('href')==='#'+tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
   const m=me(),rm=realMe();
@@ -1102,14 +1277,16 @@ function draw(){
   const act=document.activeElement,fid=act&&act.id,pos=act&&act.selectionStart;
   let h;
   if(S.recover&&S.uid)h=authLayout(`<div class="gate">${I('key-round','big')}<h2>Crie a sua nova senha</h2><form class="f box gatef" id="fNewPw"><label>Nova senha<input type="password" name="pw" required minlength="8" autocomplete="new-password"></label><label>Repita a senha<input type="password" name="pw2" required minlength="8" autocomplete="new-password"></label><p class="err" id="loginErr" role="alert"></p><button class="btn big">${I('check')}Salvar senha</button></form></div>`);
-  else if(!S.got.members&&!S.err)h=`<p class="empty">${S.stale?'Os dados ainda não responderam. Verifique sua conexão.':'Carregando…'}</p>`;
+  else if(!S.got.members&&!S.err)h=`<p class="empty">${S.stale?'Os dados ainda não responderam. Verifique sua conexão.':'Carregando…'}</p>${S.stale?'':'<div class="skel"><i></i><i></i><i></i></div>'}`;
   else if(S.err)h=`<p class="note">${esc(S.err)}</p>`;
   else if(!m)h=authLayout(vGate());
+  else if(!['plans','tasks','entries'].every(k=>S.got[k])&&!S.stale)h='<p class="sr">Carregando…</p><div class="skel"><i></i><i></i><i></i></div>';
   else h=(S.year!==anoAtual()?`<div class="yearbar">${I('calendar-clock')}<span>Você está vendo o ano letivo <b>${S.year}</b>${S.year<anoAtual()?' (ano anterior)':' (próximo ano)'}. O ano atual é ${anoAtual()}.</span><button class="btn ghost sm" data-act="yearnow">${I('undo-2')}Voltar para ${anoAtual()}</button></div>`:'')+(S.stale?'<p class="note">Os dados podem estar desatualizados; tentando reconectar.</p>':'')+({inicio:vInicio,planejamento:vPlanejamento,turma:vTurma,quadro:vQuadro,acervo:vAcervo,graficas:vGraficas,equipe:vEquipe}[S.view])();
   document.body.classList.toggle('auth',(!m&&!!S.got.members&&!S.err)||!!(S.recover&&S.uid));
   $('#main').innerHTML=h;
   if(fid==='q'||fid==='pvq'){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
-  refreshTask();icons();if(S.view==='planejamento')setTimeout(thumbScan,50);if(S.view==='equipe'&&isTI()&&!S.stor&&!S.storErr)loadStor();
+  if(S.deep&&m&&['plans','tasks','entries'].every(k=>S.got[k])){const d=S.deep;S.deep='';history.replaceState(null,'','#inicio');if(tasks().some(t=>t.id===d))openTask(d,'up');else toast('Esta atividade não está mais disponível para você.')}
+  refreshTask();icons();if(['planejamento','inicio','acervo'].includes(S.view))setTimeout(thumbScan,50);if(S.view==='equipe'&&isTI()&&!S.stor&&!S.storErr)loadStor();
 }
 
 /* ---------- overlays ---------- */
@@ -1130,8 +1307,9 @@ function openView(taskId,files,annot,ro){
   const back=!$('#ov').hidden&&$('#phead')?S.open:null;let t=null,le=null;
   if(taskId){t=tasks().find(x=>x.id===taskId);le=lastEnvio(taskId);files=(le?.files||[]).map((f,i)=>({...f,_fi:i})).filter(f=>f.kind!=='ref')}
   V.files=files||[];V.i=0;V.task=t;V.back=back||null;V.entry=le?.id||null;V.canAnn=!!(t&&isPlan()&&!ro);V.ro=!!ro;V.ann=!!(annot&&V.canAnn);V.tool=V.tool||'pen';V.color=V.color||MC[0];V.hist=[];loadMarks();
-  const o=$('#ov');o.className='ov view';
-  o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Visualizar"><div class="vhead">${V.back?`<button class="btn ghost sm" data-act="vback">${I('arrow-left')}Voltar para a tarefa</button>`:''}<h2>${esc(t?t.title:(V.files[0]?.name||'Arquivo'))}</h2>${t?stPill(t.status):''}<button class="x" data-act="close" aria-label="Fechar">${I('x')}</button></div>${t?`<div class="meta" style="margin:-4px 0 12px">${placeTag(t)}${unitTag(t)}<span class="tag">${I('user')}${esc(mName(t.assigneeId))}</span>${le?.version?`<span class="tag">${I('history')}versão ${esc(le.version)}</span>`:''}</div>`:''}<div id="vbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>`;
+  const side=t&&isPlan()&&!ro&&t.status==='em_analise',pl=side?planOf(t.planId):null;
+  const o=$('#ov');o.className='ov view'+(side?' dv':'');S.open=side?t.id:null;
+  o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="Visualizar"><div class="vhead">${V.back?`<button class="btn ghost sm" data-act="vback">${I('arrow-left')}Voltar para a tarefa</button>`:''}<h2>${esc(t?t.title:(V.files[0]?.name||'Arquivo'))}</h2>${t&&!side?stDot(t.status):''}<button class="x" data-act="close" aria-label="Fechar">${I('x')}</button></div>${t?`<p class="vsub">${esc(whereText(t,true))}${le?.version>1?' · versão '+esc(le.version):''}</p>`:''}${side?`<div class="dvgrid"><div class="dvmain"><div id="vbody" class="vbody"></div></div><aside class="dvside"><h3>O que você decide?</h3>${le?.text?`<blockquote class="dkq"><b>${esc(first(mName(le.by)))}: </b>${esc(le.text)}</blockquote>`:''}${revForm(t)}<details class="alt" ${t.instructions||pl?'':'hidden'}><summary>${I('clipboard-list')}O que foi pedido</summary>${t.instructions?`<p class="instr">${esc(t.instructions)}</p>`:''}${pl?`<p class="hint">Planejamento: ${esc(pl.title)}</p>`:''}</details><button class="linkbtn" data-act="open" data-id="${esc(t.id)}">Ver histórico e detalhes</button></aside></div>`:'<div id="vbody" class="vbody"></div>'}</div>`;
   o.hidden=false;drawView();
 }
 function drawView(){const f=V.files[V.i],el=$('#vbody');if(!el)return;
@@ -1140,7 +1318,7 @@ function drawView(){const f=V.files[V.i],el=$('#vbody');if(!el)return;
   if(!f)inner=`<p class="empty">${I('file-x','big')}<br>Ainda não há arquivo enviado nesta tarefa.</p>`;
   else inner=e&&e.audio?`<div class="audv">${I('music','big')}<b>${esc(f.name||'Áudio')}</b><audio controls preload="metadata" src="${esc(e.audio)}"></audio></div>`:e&&e.xlsx?`<div class="xlsv" id="xlsv"><p class="empty">${I('loader')}<br>Abrindo a planilha…</p></div>`:e&&e.pdf?`<div class="pdfv" id="pdfv"><p class="empty">${I('loader')}<br>Abrindo o PDF…</p></div>`:!e?`<p class="empty">${I('external-link','big')}<br>Este link não pode ser mostrado aqui dentro.<br>Use o botão <b>Abrir em nova aba</b>.</p>`:e.img?`<div class="pdfv" id="pdfv"><div class="pg" data-p="1"><img src="${esc(e.img)}" alt="${esc(f.name||'')}"><svg class="ov2" preserveAspectRatio="none"></svg></div></div>`:`<iframe src="${esc(e.frame)}" title="${esc(f.name||'Arquivo')}" loading="lazy" allow="fullscreen"></iframe>`;
   const u=f&&safeUrl(f.url);
-  el.innerHTML=`${tabs}<div id="annbar"></div><div class="vbox ${V.ann?'annon':''} ${V.tool==='erase'?'erasing':''}">${inner}</div><div id="pins"></div><div class="vfoot"><span class="hint">${f?I('info')+' Se o arquivo não aparecer, abra em nova aba.':''}</span>${u?`<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${I('external-link')}Abrir em nova aba</a>`:''}${V.ro&&u&&f.kind!=='link'?`<button class="btn sm" data-act="pvdl">${I('download')}Baixar</button>`:''}${V.task&&!V.back&&!V.ro?`<button class="btn sm" data-act="open" data-id="${esc(V.task.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div>`;
+  el.innerHTML=`${tabs}<div id="annbar"></div><div class="vbox ${V.ann?'annon':''} ${V.tool==='erase'?'erasing':''}">${inner}</div><div id="pins"></div><div class="vfoot"><span class="hint">${f?I('info')+' Se o arquivo não aparecer, abra em nova aba.':''}</span>${u?`<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${I('external-link')}Abrir em nova aba</a>`:''}${V.ro&&u&&f.kind!=='link'?`<button class="btn sm" data-act="pvdl">${I('download')}Baixar</button>`:''}${V.task&&!V.back&&!V.ro&&!$('.dvside')?`<button class="btn sm" data-act="open" data-id="${esc(V.task.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div>`;
   drawAnnBar();drawPins();icons();
   const im=$('#pdfv img');if(im){const fin=()=>{const s=im.nextElementSibling;s.setAttribute('viewBox','0 0 1 '+((im.naturalHeight/im.naturalWidth)||1));paintMarks()};im.complete&&im.naturalWidth?fin():im.addEventListener('load',fin)}
   if(e&&e.pdf)renderPdf(e.pdf);if(e&&e.xlsx)renderXlsx(e.xlsx,Number(f.sheet)||0)}
@@ -1196,7 +1374,7 @@ function paintPage(p){const s=document.querySelector(`#pdfv .pg[data-p="${p}"] s
 function paintMarks(){for(const g of document.querySelectorAll('#pdfv .pg'))paintPage(Number(g.dataset.p))}
 function drawAnnBar(){const el=$('#annbar');if(!el)return;const f=V.files[V.i],e=f&&embedUrl(f),n=V.items.length;
   if(!markKey()||!e||!(e.pdf||e.img)){el.innerHTML='';return}
-  if(!V.canAnn){el.innerHTML=n?`<p class="annnote">${I('pen-line')} A coordenação fez ${n} ${n>1?'marcações':'marcação'} neste arquivo. Os comentários numerados estão logo abaixo do arquivo.</p>`:'';icons();return}
+  if(!V.canAnn){el.innerHTML=n?`<p class="annnote">${I('pen-line')} O planejamento fez ${n} ${n>1?'marcações':'marcação'} neste arquivo. Os comentários numerados estão logo abaixo do arquivo.</p>`:'';icons();return}
   el.innerHTML=V.ann?`<div class="annbar" role="toolbar" aria-label="Ferramentas de anotação">${Object.entries(MK).map(([k,[l,ic]])=>`<button data-act="atool" data-t="${k}" aria-pressed="${V.tool===k}">${I(ic)}<span>${l}</span></button>`).join('')}<span class="sep"></span>${MC.map(c=>`<button class="sw" data-act="acolor" data-c="${c}" aria-pressed="${V.color===c}" style="--sw:${c}" aria-label="Cor"></button>`).join('')}<span class="sep"></span><button data-act="aundo" ${V.hist.length?'':'disabled'}>${I('undo-2')}<span>Desfazer</span></button><button data-act="aclear" ${n?'':'disabled'}>${I('trash-2')}<span>Limpar tudo</span></button><span class="hint" id="asave">${V.dirty?'Salvando…':n?'Salvo':''}</span><button class="btn sm ok" data-act="aoff">${I('check')}Concluir</button></div><p class="hint" style="margin:0 0 8px">Desenhe direto no arquivo. Com a <b>Borracha</b>, toque ou passe sobre uma marcação para apagar só ela. Com o <b>Comentário numerado</b>, toque no ponto e escreva o que mudar.</p>`
     :`<div class="annbar off"><button class="btn sm" data-act="aon">${I('pen-line')}Anotar no arquivo</button><span class="hint">${n?`${n} ${n>1?'marcações':'marcação'} feitas`:'Marque com caneta, seta, destaque ou comentários numerados.'}</span></div>`;
   icons()}
@@ -1261,7 +1439,7 @@ function printFlow(t){const pr=t.print||{},sh=shops(),qs=pr.quotes||[],asked=new
   const c=ch?`<div class="pstep now"><h4><span class="num">C</span>Enviar para impressão: ${esc(ch.name)}${pr.totalCost!=null?' · '+esc(brl(pr.totalCost)):''}</h4>${mailCard('order',t,ch)}<div class="btns" style="margin-top:12px"><button class="btn red" data-act="st" data-s="enviado">${I('send')}Já enviei: marcar como enviado</button></div></div>`:qs.length?`<p class="hint">${I('info')} Anote os valores e escolha uma gráfica para liberar o envio.</p>`:'';
   return a+b+c+skip}
 function s4Html(t){const p=isPlan(),pr=t.print||{},ch=shopOf(pr.shopId);
-  if(!DONE.includes(t.status))return'<p class="empty">Disponível depois da aprovação.</p>';
+  if(!DONE.includes(t.status))return'<p class="empty">Começa depois da aprovação.</p>';
   const sum=ch?`<div class="okbox"><b>${I('printer')} Gráfica: ${esc(ch.name)}</b>${pr.totalCost!=null?' · '+esc(brl(pr.totalCost)):''}${pr.qty?' · '+esc(pr.qty)+' cópias':''}${pr.sentAt?`<br><span class="hint">Enviado em ${esc(fmtT(pr.sentAt))}</span>`:''}</div>`:'';
   if(canPrint()&&t.status==='aprovado')return printFlow(t);
   if(p&&!canPrint()&&t.status==='aprovado')return`<p style="margin:0 0 10px">${stPill(t.status)}</p><div class="note">${I('printer')} Aprovado. Agora é com a coordenação: ela pede o orçamento e envia para a gráfica.</div>`;
@@ -1276,17 +1454,17 @@ function vGraficas(){if(!canPrint())return'<p class="empty">Esta área é da coo
   const mx=Math.max(1,...byShop.map(x=>x[1])),mm=Math.max(1,...byMonth.map(x=>x[1]));
   const waiting=sorted(all.filter(t=>t.status==='aprovado'),'approvedAt');
   return`<div class="bar"><h2>Gráficas e custos</h2>${yearSel()}<button class="btn" data-act="newShop">${I('plus')}Adicionar gráfica</button></div>
-  <ol class="routine r4"><li><span class="n">1</span><b>Cadastre as gráficas</b><p>Nome, e-mail e telefone. Só uma vez.</p></li><li><span class="n">2</span><b>Peça orçamento</b><p>Na tarefa aprovada, passo 4: escolha as gráficas e a quantidade.</p></li><li><span class="n">3</span><b>Anote os valores</b><p>Registre o que cada uma respondeu e escolha a melhor.</p></li><li><span class="n">4</span><b>Envie para impressão</b><p>Mande o e-mail pronto, com o arquivo, e marque como enviado.</p></li></ol>
-  <section class="segsec" style="margin-top:22px"><h3>${I('printer')}Gráficas cadastradas</h3>${sh.length?`<div class="acv">${sh.map(s=>`<article><h3>${esc(s.name)}</h3>${s.contact?`<p class="hint" style="margin:0">${I('user')} ${esc(s.contact)}</p>`:''}<p style="margin:0">${I('mail')} ${esc(s.email||'sem e-mail')}</p>${s.phone?`<p style="margin:0">${I('phone')} ${esc(s.phone)}</p>`:''}${s.notes?`<p class="hint" style="margin:0;white-space:pre-wrap">${esc(s.notes)}</p>`:''}<div class="btns">${s.email?`<button class="btn ghost sm" data-act="copy" data-v="${esc(s.email)}">${I('copy')}Copiar e-mail</button>`:''}<button class="btn ghost sm" data-act="editShop" data-id="${esc(s.id)}">${I('pen')}Editar</button></div></article>`).join('')}</div>`:'<p class="empty">Nenhuma gráfica ainda. Toque em “Adicionar gráfica”.</p>'}</section>
-  <section class="segsec"><h3>${I('clock')}Aprovados esperando a gráfica (${waiting.length})</h3>${waiting.length?`<div class="items">${waiting.map(t=>itemHtml(t,['Pedir orçamento / enviar','printer','navy','print'])).join('')}</div>`:'<p class="empty">Nada esperando agora.</p>'}</section>
+  ${sh.length?'':`<ol class="routine r4"><li><span class="n">1</span><b>Cadastre as gráficas</b><p>Nome, e-mail e telefone. Só uma vez.</p></li><li><span class="n">2</span><b>Peça orçamento</b><p>Abra um material aprovado, escolha as gráficas e a quantidade.</p></li><li><span class="n">3</span><b>Anote os valores</b><p>Registre o que cada uma respondeu e escolha a melhor.</p></li><li><span class="n">4</span><b>Envie para impressão</b><p>Mande o e-mail pronto, com o arquivo, e marque como enviado.</p></li></ol>`}
+  <section class="segsec"><h3>${I('clock')}Esperando a gráfica (${waiting.length})</h3>${waiting.length?`<div class="rows">${waiting.map(t=>itemHtml(t,['Pedir orçamento','printer','','print'])).join('')}</div>`:'<p class="empty">Nada esperando agora.</p>'}</section>
   <section class="segsec"><h3>${I('wallet')}Custos de impressão em ${yr}</h3><div class="kpi"><b>${esc(brl(tot))}</b><span>em ${jobs.length} ${jobs.length===1?'impressão':'impressões'}${jobs.length?' · média '+esc(brl(tot/jobs.length)):''}</span></div>
   ${jobs.length?`<div class="row2" style="align-items:start"><div class="box"><h4 style="margin:0 0 10px">Por gráfica</h4>${byShop.map(([n,v])=>`<div class="hbar"><span>${esc(n)}</span><i style="width:${(v/mx*100).toFixed(1)}%"></i><b>${esc(brl(v))}</b></div>`).join('')}</div><div class="box"><h4 style="margin:0 0 10px">Por mês</h4>${byMonth.filter(x=>x[1]>0).map(([n,v])=>`<div class="hbar"><span>${n}</span><i style="width:${(v/mm*100).toFixed(1)}%"></i><b>${esc(brl(v))}</b></div>`).join('')}</div></div>
-  <table class="stack" style="margin-top:16px"><thead><tr><th>Material</th><th>Turma</th><th>Gráfica</th><th>Cópias</th><th>Valor</th><th>Situação</th></tr></thead><tbody>${jobs.map(t=>`<tr><td><button class="linkbtn" data-act="open" data-id="${esc(t.id)}" data-focus="print">${esc(t.title)}</button></td><td>${esc(t.grade||'')}</td><td>${esc(shopOf(t.print.shopId)?.name||'')}</td><td>${esc(t.print.qty||'')}</td><td>${esc(brl(t.print.totalCost))}</td><td>${stPill(t.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Quando você escolher uma gráfica com valor, o custo aparece aqui.</p>'}</section>`}
+  <table class="stack" style="margin-top:16px"><thead><tr><th>Material</th><th>Turma</th><th>Gráfica</th><th>Cópias</th><th>Valor</th><th>Situação</th></tr></thead><tbody>${jobs.map(t=>`<tr><td><button class="linkbtn" data-act="open" data-id="${esc(t.id)}" data-focus="print">${esc(t.title)}</button></td><td>${esc(t.grade||'')}</td><td>${esc(shopOf(t.print.shopId)?.name||'')}</td><td>${esc(t.print.qty||'')}</td><td>${esc(brl(t.print.totalCost))}</td><td>${stPill(t.status)}</td></tr>`).join('')}</tbody></table>`:'<p class="empty">Quando você escolher uma gráfica com valor, o custo aparece aqui.</p>'}</section>
+  <section class="segsec" style="margin-top:22px"><h3>${I('printer')}Gráficas cadastradas</h3>${sh.length?`<div class="acv">${sh.map(s=>`<article><h3>${esc(s.name)}</h3>${s.contact?`<p class="hint" style="margin:0">${I('user')} ${esc(s.contact)}</p>`:''}<p style="margin:0">${I('mail')} ${esc(s.email||'sem e-mail')}</p>${s.phone?`<p style="margin:0">${I('phone')} ${esc(s.phone)}</p>`:''}${s.notes?`<p class="hint" style="margin:0;white-space:pre-wrap">${esc(s.notes)}</p>`:''}<div class="btns">${s.email?`<button class="btn ghost sm" data-act="copy" data-v="${esc(s.email)}">${I('copy')}Copiar e-mail</button>`:''}<button class="btn ghost sm" data-act="editShop" data-id="${esc(s.id)}">${I('pen')}Editar</button></div></article>`).join('')}</div>`:'<p class="empty">Nenhuma gráfica ainda. Toque em “Adicionar gráfica”.</p>'}</section>`}
 function shopForm(s){s=s||{};return`<h2>${s.id?'Editar gráfica':'Nova gráfica'}</h2><p class="hint">${roleChip('coord')} Os dados ficam disponíveis para pedir orçamentos nas tarefas.</p><form class="f" id="fShop" data-id="${esc(s.id||'')}"><label>Nome da gráfica<input type="text" name="name" required value="${esc(s.name||'')}" placeholder="Ex.: Gráfica Central"></label><div class="row2"><label>E-mail<input type="text" inputmode="email" name="email" value="${esc(s.email||'')}" placeholder="contato@grafica.com.br"></label><label>Telefone / WhatsApp<input type="text" inputmode="tel" name="phone" value="${esc(s.phone||'')}"></label></div><label>Pessoa de contato (opcional)<input type="text" name="contact" value="${esc(s.contact||'')}"></label><label>Observações (opcional)<textarea name="notes" rows="2" placeholder="Ex.: Faz entrega na unidade Icaraí">${esc(s.notes||'')}</textarea></label><div class="btns"><button class="btn">${I('check')}Salvar gráfica</button>${s.id?`<button type="button" class="btn ghost" data-act="delShop" data-id="${esc(s.id)}">${I('trash-2')}Remover gráfica</button>`:''}</div></form>`}
 async function dlFiles(t){const fs=(lastEnvio(t.id)?.files||[]).filter(f=>f.kind==='asset'&&safeUrl(f.url));
   if(!fs.length){const l=(lastEnvio(t.id)?.files||[]).find(f=>f.kind==='link');toast(l?'Este material está em link (Drive/Canva). Baixe pelo link e anexe no e-mail.':'Não há arquivo anexado nesta tarefa.');return}
   if(!downloads){toast('Seu navegador não permite baixar por aqui. Use “Abrir em nova aba” no arquivo e salve por lá.');return}
-  for(const f of fs){try{const r=await fetch(f.url);const b=await r.blob();await downloads.save({filename:f.name||'arquivo.pdf',data:b})}catch(e){if(e?.code==='declined')return;toast('Não foi possível baixar: '+(f.name||'arquivo'));return}}}
+  for(const f of fs){try{const r=await fetch(safeUrl(f.url));if(!r.ok)throw new Error(String(r.status));const b=await r.blob();await downloads.save({filename:f.name||'arquivo.pdf',data:b})}catch(e){if(e?.code==='declined')return;toast('Não foi possível baixar: '+(f.name||'arquivo'));return}}}
 async function backup(){if(!downloads){toast('Não é possível baixar a cópia neste navegador.');return}
   const data={geradoEm:new Date().toISOString(),members:S.members,plans:S.plans,tasks:S.tasks,entries:S.entries,settings:S.settings,shops:S.shops,marks:S.marks};
   const d=new Date(),n=`planejamento-coram-deo-copia-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
@@ -1296,46 +1474,113 @@ const curTheme=()=>{const v=LS.get('genebra-theme');return THEMES.some(x=>x[0]==
 function applyTheme(){const v=curTheme(),r=document.documentElement;if(v==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',v);
   const dark=v==='dark'||(v==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches),b=$('#themeBtn');if(b){b.innerHTML=I(dark?'sun':'moon');b.title=dark?'Usar modo claro':'Usar modo escuro';b.setAttribute('aria-label',b.title);icons()}}
 function openOv(html,mid=true){const o=$('#ov');o.className='ov'+(mid?' mid':'');o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true"><button class="x" data-act="close" aria-label="Fechar">${I('x')}</button>${html}</div>`;o.hidden=false;icons();if(mid)o.querySelector('input:not(.sr):not([type=radio]):not([type=checkbox]),textarea')?.focus()}
-function closeOv(){flushMarks();V.ann=false;const o=$('#ov');o.hidden=true;o.innerHTML='';S.open=null}
+function tryClose(){const f=$('#ov form.wz');if(f&&S.wzSnap&&wzSnap(f)!==S.wzSnap&&!f.querySelector('.wzq')){f.querySelector('.wzf').insertAdjacentHTML('beforebegin',`<div class="wzq" role="alert"><b>Sair sem salvar?</b><span>O que você preencheu será perdido.</span><button type="button" class="btn ghost sm" data-act="wzstay">Continuar preenchendo</button><button type="button" class="btn ghost sm" data-act="wzout">Sair</button></div>`);f.querySelector('.wzq').scrollIntoView({block:'nearest'});return}closeOv()}
+function closeOv(){S.wzSnap=null;flushMarks();V.ann=false;const o=$('#ov');o.hidden=true;o.innerHTML='';S.open=null}
 function memberOpts(sel){const ms=sorted(S.members.filter(m=>m.active!==false),'name');const o=m=>`<option value="${esc(m.id)}" ${m.id===sel?'selected':''}>${esc(m.name)}</option>`;return`<optgroup label="Professores">${ms.filter(m=>m.role==='professor').map(o).join('')}</optgroup><optgroup label="Coordenação">${ms.filter(m=>m.role!=='professor').map(o).join('')}</optgroup>`}
 /* ---------- cadastro simples ---------- */
+/* ---------- step by step forms: one question per screen ---------- */
+function wizHtml(id,o,steps){const last=steps.length-1;
+  return`<form class="wz" id="${id}" novalidate data-id="${esc(o.id||'')}" data-fk="${esc(o.fk||'')}" data-i="0" data-last="${last}"><header class="wzh"><p class="wzk">${esc(o.title)}</p><ol class="wzt">${steps.map((s,i)=>`<li><button type="button" data-act="wzgo" data-i="${i}" ${i&&!o.id?'disabled':''} ${i?'':'aria-current="step"'}><i></i><span>${s.l}</span></button></li>`).join('')}</ol></header>
+  ${steps.map((s,i)=>`<section class="wzs" data-i="${i}" ${i?'hidden':''}><h2 tabindex="-1">${s.q}</h2>${s.h?`<p class="sub">${s.h}</p>`:''}${s.b}</section>`).join('')}
+  <p class="wze" role="alert" hidden></p>
+  <footer class="wzf"><button type="button" class="btn ghost" data-act="wzback" hidden>${I('arrow-left')}Voltar</button>${o.id?`<button type="button" class="btn ghost" data-act="${o.del}" data-id="${esc(o.id)}">${I('trash-2')}Excluir</button>`:''}<span class="sp"></span><button type="button" class="btn ${o.id?'ghost':'big'}" data-act="wznext">Continuar${I('arrow-right')}</button><button class="btn big" ${o.id?'':'hidden'}>${I('check')}${o.save}</button></footer></form>`}
+const wzErr=(f,t)=>{const e=f.querySelector('.wze');e.textContent=t||'';e.hidden=!t;if(t)e.scrollIntoView({block:'nearest'})};
+const wzVal=(f,n)=>f.querySelector(`[name="${n}"]:checked`)?.value??f.elements[n]?.value??'';
+function wzCheck(f,i){const E=f.elements;
+  if(f.id==='fPlan'){
+    if(i===0){const has=E.files.files.length||E.links.value.trim()||f.querySelector('[name=keep]:checked');if(!has&&!f.dataset.id)return'Escolha o arquivo do planejamento ou cole um link.';if(!E.title.value.trim())return'Dê um nome ao planejamento.'}
+    if(i===1&&!f.querySelector('[name=folder]:checked'))return'Escolha a pasta.';
+    if(i===2){const k=wzVal(f,'folder');if(k==='semanal'&&!f.querySelector('[name=month]:checked')?.value)return'Escolha o mês deste plano.';if(k==='bim'&&!f.querySelector('[name=bimester]:checked'))return'Escolha o bimestre.'}}
+  if(f.id==='fTask'){
+    if(i===0&&!E.title.value.trim())return'Escreva um nome para a atividade.';
+    if(i===1&&!f.querySelector('[name=assigneeId]:checked'))return'Escolha o professor.'}
+  return''}
+function wzGo(f,i){const last=Number(f.dataset.last),ed=!!f.dataset.id;i=Math.max(0,Math.min(last,i));f.dataset.i=i;wzErr(f,'');
+  for(const s of f.querySelectorAll('.wzs'))s.hidden=Number(s.dataset.i)!==i;
+  for(const b of f.querySelectorAll('.wzt button')){const n=Number(b.dataset.i);b.parentElement.classList.toggle('done',n<i);if(n===i){b.setAttribute('aria-current','step');b.disabled=false}else b.removeAttribute('aria-current');if(n<i)b.disabled=false}
+  f.querySelector('[data-act=wzback]').hidden=i===0;f.querySelector('[data-act=wznext]').hidden=i===last;f.querySelector('.wzf button:not([type=button])').hidden=!ed&&i!==last;
+  if(f.id==='fTask'&&i===2)planPick(f);if(i===last)wzReview(f);
+  const sh=f.closest('.sheet');if(sh)sh.scrollTop=0;$('#ov').scrollTop=0;f.querySelector(`.wzs[data-i="${i}"] h2`)?.focus({preventScroll:true});icons()}
+function wzNext(f,to){const cur=Number(f.dataset.i);to=to??cur+1;for(let i=cur;i<to;i++){const e=wzCheck(f,i);if(e){if(i!==cur)wzGo(f,i);wzErr(f,e);return false}}wzGo(f,to);return true}
+function wzReview(f){const box=f.querySelector('.wzr');if(!box)return;const E=f.elements,rows=[],add=(i,l,v)=>rows.push([i,l,v||'—']);const g=wzVal(f,'grade'),seg=wzVal(f,'segment'),b=wzVal(f,'bimester');
+  if(f.id==='fPlan'){const k=wzVal(f,'folder'),mo=Number(f.querySelector('[name=month]:checked')?.value)||0,old=S.plans.find(p=>p.id===f.dataset.id);
+    const fs=[...[...f.querySelectorAll('[name=keep]:checked')].map(x=>old?.files?.[x.value]?.name),...[...E.files.files].map(x=>x.name),...E.links.value.split(/\s+/).filter(Boolean).map(()=>'Link externo')].filter(Boolean);
+    add(0,'Nome',E.title.value.trim());add(0,'Arquivo',fs.join(', ')||'Sem arquivo');add(1,'Pasta',fLabel(k,seg)+' · '+SEG[seg]);add(2,'Turma',g?gradeLabel(g):'Todas as turmas');add(2,'Quando',[k==='bim'?b+'º bimestre':MONTH_FOLDS.includes(k)&&mo?MONTH[mo]:MONTH_FOLDS.includes(k)?'':'Ano todo',wzVal(f,'year')].filter(Boolean).join(' de '))}
+  else{const p=planOf(E.planId.value),d=E.dueDate.value;add(0,'Atividade',E.title.value.trim()+' ('+KIND[wzVal(f,'kind')]+')');add(1,'Professor(a)',mName(wzVal(f,'assigneeId')));add(1,'Turma',(g?gradeLabel(g):'Todas as turmas')+' · '+SEG[seg]+(E.unit.value?' · '+UNIT[E.unit.value]:''));
+    add(2,'Prazo',d?new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}):'Sem prazo');add(2,'Período',[b?b+'º bimestre':'',wzVal(f,'year')].filter(Boolean).join(' de '));add(2,'Orientações',E.instructions.value.trim()||'Nenhuma');add(2,'Planejamento anexado',p?p.title:'Nenhum')}
+  box.innerHTML=rows.map(([i,l,v])=>`<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd><button type="button" class="linkbtn" data-act="wzgo" data-i="${i}" aria-label="Alterar ${esc(l.toLowerCase())}">Alterar</button></div>`).join('')}
+/* reads folder, turma and month from names like "Plano semanal Outubro 1º ano.pdf" */
+function guessName(n){const s=n.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),o={};let m;
+  if(m=s.match(/infantil\s*([2-5])\b|\b([2-5])\s*anos\b/)){o.seg='infantil';o.age=m[1]||m[2]}else if(m=s.match(/\b([1-5])\s*[ºoª°a]?\s*ano\b/)){o.seg='fund1';o.age=m[1]}
+  const i=MONTH.findIndex((x,i)=>i&&s.includes(x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()));if(i>0)o.month=i;
+  if(m=s.match(/\b([1-4])\s*[ºo°]?\s*bim/))o.bim=Number(m[1]);if(m=s.match(/\b(20\d\d)\b/))o.year=Number(m[1]);
+  o.folder=/fonic|phonic/.test(s)?'fonico':/projeto|project/.test(s)?'projetos':/\bguia\b|\bguide\b/.test(s)?'guia':/anual/.test(s)?'anual':/bimestral|plano de curso|\bbim/.test(s)?'bim':/semanal|planejamento|\bplano\b/.test(s)?'semanal':/atividade|activity|worksheet/.test(s)?'atividades':'';
+  return o}
+function setSeg(f,seg,g){const r=f.querySelector(`[name=segment][value="${seg}"]`);if(r)r.checked=true;const gc=f.querySelector('#gradeChips');if(gc)gc.innerHTML=gradeChips(seg,g||'');
+  const fc=f.querySelector('#foldChips');if(fc)fc.innerHTML=foldTiles(seg,wzVal(f,'folder'));if(f.id==='fTask')profList(f);icons()}
+function setFold(f,k){const r=f.querySelector(`[name=folder][value="${k}"]`);if(r)r.checked=true;f.querySelector('.whenm').hidden=!MONTH_FOLDS.includes(k);for(const x of f.querySelectorAll('.mopt'))x.hidden=k==='semanal';f.querySelector('.whenb').hidden=k!=='bim';f.querySelector('.whena').hidden=MONTH_FOLDS.includes(k)||k==='bim'}
+function applyGuess(f,name){const g=guessName(name),got=[];if(f.dataset.id)return;
+  if(g.seg){const gr=gradeForAge(g.seg,g.age);setSeg(f,g.seg,gr);if(gr)got.push(gradeLabel(gr))}
+  const seg=wzVal(f,'segment');if(g.folder&&f.querySelector(`[name=folder][value="${g.folder}"]`)){setFold(f,g.folder);got.unshift(fLabel(g.folder,seg))}
+  const pick=(n,v)=>{const r=v&&f.querySelector(`[name=${n}][value="${v}"]`);if(r){r.checked=true;return true}};
+  if(pick('month',g.month))got.push(MONTH[g.month]);if(pick('bimester',g.bim))got.push(g.bim+'º bimestre');if(pick('year',g.year))got.push(String(g.year));
+  const el=f.querySelector('.wzg');el.hidden=!got.length;el.innerHTML=got.length?`${I('wand-sparkles')}<span>Pelo nome do arquivo, já marcamos: <b>${esc(got.join(', '))}</b>. Você confere nos próximos passos.</span>`:'';icons()}
+
 const PLAN_FOLDS=['semanal','bim','anual','projetos','guia','atividades','fonico','outros'];
 const MONTH_FOLDS=['semanal','projetos','atividades','fonico','outros'];
 const radioChips=(name,opts,cur,req)=>opts.map(([v,l,ic])=>`<label class="ochip"><input type="radio" name="${name}" value="${esc(v)}" ${String(cur)===String(v)?'checked':''} ${req?'required':''}><span>${ic?I(ic):''}${esc(l)}</span></label>`).join('');
-const gradeChips=(seg,cur)=>radioChips('grade',[['','Todas as turmas','layers'],...grades(seg).map(g=>[g,g])],cur||'');
-const segChips=cur=>Object.keys(SEG).length>1?`<div class="ochips">${radioChips('segment',Object.entries(SEG).map(([k,l])=>[k,l,'school']),cur)}</div>`:`<input type="hidden" name="segment" value="${esc(cur)}">`;
-const monthChips=cur=>radioChips('month',[...MONTH.slice(1).map((n,i)=>[i+1,n.slice(0,3)])],cur||'');
-const yearChips=cur=>{const c=Number(cur)||S.year,ys=[...new Set([...years(),c])].sort();return radioChips('year',ys.map(y=>[y,String(y)+(y===anoAtual()?' (atual)':''),'calendar']),c,true)};
+const tiles=(name,opts,cur)=>opts.map(([v,l,ic,d])=>`<label class="otile"><input type="radio" name="${name}" value="${esc(v)}" ${String(cur)===String(v)?'checked':''}><span>${I(ic)}<b>${esc(l)}</b>${d?`<small>${esc(d)}</small>`:''}</span></label>`).join('');
+const foldTiles=(seg,cur)=>tiles('folder',PLAN_FOLDS.filter(k=>(SEGFOLD[seg]||[]).includes(k)||k==='outros'||k===cur).map(k=>[k,fLabel(k,seg),FOLD[k].ic,k==='outros'?'Quando nenhuma outra serve':FOLD[k].d]),cur);
+const gradeChips=(seg,cur)=>radioChips('grade',[['','Todas as turmas'],...grades(seg).map(g=>[g,gradeLabel(g)])],cur||'');
+const segChips=cur=>`<div class="ochips">${radioChips('segment',Object.entries(SEG),cur)}</div>`;
+const monthChips=cur=>radioChips('month',[...MONTH.slice(1).map((n,i)=>[i+1,n])],cur||'');
+const yearChips=cur=>{const c=Number(cur)||S.year,ys=[...new Set([...years(),c])].sort();return radioChips('year',ys.map(y=>[y,String(y)+(y===anoAtual()?' (atual)':'')]),c,true)};
 const bimChips=cur=>radioChips('bimester',[1,2,3,4].map(b=>[b,b+'º bimestre']),cur||'');
-function planForm(p,pre){p=p||{};pre=pre||{};const seg=p.segment||pre.seg||(S.seg!=='todos'?S.seg:'fund1');
-  const fk=p.id?planFolder(P(p)):FOLD[p.folder]?p.folder:(LV2F[pre.level]||'semanal');
-  const fo=k=>[k,fLabel(k,seg),FOLD[k].ic];
-  return`<h2>${p.id?'Editar planejamento':'Adicionar planejamento'}</h2><form class="f simple" id="fPlan" data-id="${esc(p.id||'')}" data-fk="${fk}">
-  <section class="sstep"><h3><span class="num">1</span>Arquivo</h3>
-    ${p.files?.length?`<div class="ochips">${p.files.map((f,i)=>`<label class="chip"><input type="checkbox" name="keep" value="${i}" checked>${I('paperclip')}${esc(f.name)}</label>`).join('')}</div><p class="hint">Desmarque para remover um arquivo.</p>`:''}
-    ${dropZone('upPlan',p.files?.length?'Anexar mais arquivos':'Escolha o PDF do planejamento')}
-    <label>Nome<input type="text" name="title" required value="${esc(p.title)}" placeholder="Preenchido com o nome do arquivo"></label></section>
-  <section class="sstep"><h3><span class="num">2</span>Em qual pasta?</h3>${segChips(seg)}<div class="ochips big" id="foldChips">${radioChips('folder',PLAN_FOLDS.filter(k=>(SEGFOLD[seg]||[]).includes(k)||k==='outros'||k===fk).map(fo),fk,true)}</div></section>
-  <section class="sstep"><h3><span class="num">3</span>Para qual ano, turma e quando?</h3><p class="hint">Ano letivo</p><div class="ochips">${yearChips(p.year)}</div><p class="hint">Turma</p><div class="ochips" id="gradeChips">${gradeChips(seg,p.grade??pre.grade)}</div>
-    <div class="whenm" ${MONTH_FOLDS.includes(fk)?'':'hidden'}><p class="hint">Mês<span class="mopt" ${fk==='semanal'?'hidden':''}> (opcional)</span></p><div class="ochips">${monthChips(p.month)}<label class="ochip mopt" ${fk==='semanal'?'hidden':''}><input type="radio" name="month" value="" ${p.month?'':'checked'}><span>Sem mês</span></label></div></div>
-    <div class="whenb" ${fk==='bim'?'':'hidden'}><p class="hint">Bimestre</p><div class="ochips">${bimChips(p.bimester||pre.bim)}</div></div>
-    <p class="hint whena" ${MONTH_FOLDS.includes(fk)||fk==='bim'?'hidden':''}>Vale para o ano todo.</p>${p.sub?`<input type="hidden" name="sub" value="${esc(p.sub)}">`:''}</section>
-  <details class="alt"><summary>${I('sliders-horizontal')}Mais opções (observações)</summary><label>Observações para os professores<textarea name="description" rows="3" placeholder="Ex.: Unit 7, Formativa 4 no dia 07/10.">${esc(p.description)}</textarea></label></details>
-  <div class="btns"><button class="btn big">${I('check')}Salvar</button>${p.id?`<button class="btn ghost" type="button" data-act="delPlan" data-id="${esc(p.id)}">${I('trash-2')}Excluir</button>`:''}</div></form>`}
+const segDefault=pre=>pre.seg||(S.seg!=='todos'?S.seg:LS.get('genebra-lastseg')||'fund1');
+function planForm(p,pre){p=p||{};pre=pre||{};const seg=p.segment||segDefault(pre);
+  const fk=p.id?planFolder(P(p)):(LV2F[pre.level]||'semanal'),k=PLAN_FOLDS.includes(fk)?fk:'outros';
+  return wizHtml('fPlan',{id:p.id,fk:k,title:p.id?'Editar planejamento':'Adicionar planejamento',save:'Salvar planejamento',del:'delPlan'},[
+  {l:'Arquivo',q:p.id?'Arquivo e nome':'Qual é o arquivo?',h:p.id?'':'O PDF do plano, da progressão ou do projeto.',b:`${p.files?.length?`<div class="keeps">${p.files.map((f,i)=>`<label class="chip"><input type="checkbox" name="keep" value="${i}" checked>${I('paperclip')}${esc(f.name)}</label>`).join('')}<p class="hint">Desmarque para remover um arquivo.</p></div>`:''}
+    ${dropZone('upPlan',p.files?.length?'Anexar mais arquivos':'Escolher arquivo')}<p class="wzg" hidden></p>
+    <label class="fl1">Nome do planejamento<input type="text" name="title" value="${esc(p.title)}" placeholder="Aparece sozinho quando você escolhe o arquivo"></label>`},
+  {l:'Pasta',q:'Em qual pasta ele fica?',b:`${segChips(seg)}<div class="otiles" id="foldChips">${foldTiles(seg,k)}</div>`},
+  {l:'Turma e data',q:'Para qual turma e quando?',b:`<h4>Turma</h4><div class="ochips" id="gradeChips">${gradeChips(seg,p.grade??pre.grade)}</div>
+    <div class="whenm" ${MONTH_FOLDS.includes(k)?'':'hidden'}><h4>Mês<span class="mopt" ${k==='semanal'?'hidden':''}> (opcional)</span></h4><div class="ochips">${monthChips(p.month)}<label class="ochip mopt" ${k==='semanal'?'hidden':''}><input type="radio" name="month" value="" ${p.month?'':'checked'}><span>Sem mês</span></label></div></div>
+    <div class="whenb" ${k==='bim'?'':'hidden'}><h4>Bimestre</h4><div class="ochips">${bimChips(p.bimester||pre.bim)}</div></div>
+    <p class="hint whena" ${MONTH_FOLDS.includes(k)||k==='bim'?'hidden':''}>Este tipo de documento vale para o ano todo.</p>
+    <h4>Ano letivo</h4><div class="ochips">${yearChips(p.year)}</div>${p.sub?`<input type="hidden" name="sub" value="${esc(p.sub)}">`:''}`},
+  {l:'Conferir',q:'Está tudo certo?',b:`<dl class="wzr"></dl><label class="fl1">Recado para os professores (opcional)<textarea name="description" rows="3" placeholder="Ex.: Unit 7, Formativa 4 no dia 07/10.">${esc(p.description)}</textarea></label>`}])}
 const TASK_KINDS=['atividade','homework','jogo','flashcards','formativa','somativa','teste','revisao','fonico','projeto','outro'];
-const KIC={atividade:'pencil-ruler',homework:'house',jogo:'dices',flashcards:'layers',formativa:'clipboard-check',somativa:'file-check-2',teste:'clipboard-list',revisao:'rotate-ccw',fonico:'audio-lines',projeto:'lightbulb',outro:'file'};
-function taskForm(t,pre){t=t||{};pre=pre||{};const pl=planOf(t.planId||pre.plan);const seg=t.segment||pl?.segment||pre.seg||(S.seg!=='todos'?S.seg:'fund1');
-  const profs=sorted(S.members.filter(m=>live(m)&&m.role==='professor'),'name');
-  return`<h2>${t.id?'Editar tarefa':'Pedir uma atividade a um professor'}</h2><form class="f simple" id="fTask" data-id="${esc(t.id||'')}">
-  ${pl?`<p class="note">${I(LEVEL[pl.level][1])} Com base em: <b>${esc(pl.title)}</b></p><input type="hidden" name="planId" value="${esc(pl.id)}">`:''}
-  <section class="sstep"><h3><span class="num">1</span>O que deve ser feito?</h3><label>Título<input type="text" name="title" required value="${esc(t.title)}" placeholder="Ex.: Atividade Long E Sound – 1º ano"></label>
-    <div class="ochips">${radioChips('kind',TASK_KINDS.map(k=>[k,KIND[k],KIC[k]]),t.kind||pre.kind||'atividade')}</div></section>
-  <section class="sstep"><h3><span class="num">2</span>Para quem?</h3>${segChips(seg)}<div class="ochips" id="gradeChips">${gradeChips(seg,t.grade||pl?.grade||pre.grade)}</div>
-    <div class="ochips people">${profs.map(m=>`<label class="ochip"><input type="radio" name="assigneeId" value="${esc(m.id)}" ${t.assigneeId===m.id?'checked':''} required><span>${I('user')}${esc(m.name)}${(m.grades||[]).length?`<small>${esc(m.grades.join(', '))}</small>`:''}</span></label>`).join('')||'<p class="empty">Cadastre professores na aba Equipe.</p>'}</div></section>
-  <section class="sstep"><h3><span class="num">3</span>Quando?</h3><p class="hint">Ano letivo</p><div class="ochips">${yearChips(t.year||pl?.year)}</div><p class="hint">Bimestre</p><div class="ochips">${bimChips(t.bimester||pl?.bimester||pre.bim)}</div><label style="max-width:260px">Prazo para o professor<input type="date" name="dueDate" value="${esc(t.dueDate)}"></label></section>
-  <details class="alt" ${t.instructions?'open':''}><summary>${I('sliders-horizontal')}Mais opções (orientações, unidade, planejamento)</summary><label>Orientações para o professor<textarea name="instructions" rows="4" placeholder="Ex.: Use as páginas 86 e 87 do livro.">${esc(t.instructions)}</textarea></label>
-    <label>Unidade<select name="unit">${unitOpts(t.unit||'')}</select></label>${pl?'':`<label>Baseado em qual planejamento?<select name="planId"><option value="">Nenhum</option>${sorted(plans().filter(p=>p.year===S.year),'title').map(p=>`<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}</select></label>`}</details>
-  <div class="btns"><button class="btn big">${I('check')}${t.id?'Salvar alterações':'Criar tarefa'}</button></div></form>`}
+const KIC={atividade:'pencil-ruler',homework:'house',jogo:'dices',flashcards:'layers',formativa:'clipboard-check',somativa:'file-check-2',teste:'clipboard-list',revisao:'rotate-ccw',fonico:'audio-lines',projeto:'lightbulb',outro:'file',aula:'presentation'};
+/* teachers of the chosen turma come first */
+function profList(f){const box=f.querySelector('#profs');if(!box)return;const seg=wzVal(f,'segment'),g=wzVal(f,'grade'),cur=wzVal(f,'assigneeId')||box.dataset.cur||'';
+  const ps=sorted(S.members.filter(m=>live(m)&&(m.role==='professor'||m.id===cur)),'name'),open=id=>S.tasks.map(T).filter(t=>t.assigneeId===id&&['a_fazer','pendente'].includes(t.status)).length;
+  const fit=m=>g&&(m.grades||[]).length?m.grades.includes(g):!(m.segments||[]).length||m.segments.includes(seg),a=ps.filter(fit),b=ps.filter(m=>!fit(m)),sel=cur||(a.length===1?a[0].id:'');box.dataset.cur=sel;
+  const card=m=>{const n=open(m.id);return`<label class="pcd"><input type="radio" name="assigneeId" value="${esc(m.id)}" ${m.id===sel?'checked':''}><span><i class="ini">${esc(first(m.name).charAt(0).toUpperCase())}</i><span><b>${esc(m.name)}</b><small>${esc((m.grades||[]).map(gradeLabel).join(', ')||(m.segments||[]).map(s=>SEG[s]).join(', ')||'Sem turma definida')}</small><small>${n?plural(n,'atividade em aberto','atividades em aberto'):'Livre agora'}</small></span></span></label>`};
+  box.innerHTML=ps.length?`${a.length?`<h4>${g?'Professores do '+esc(gradeLabel(g)):'Professores do '+esc(SEG[seg])}</h4><div class="pcds">${a.map(card).join('')}</div>`:`<p class="empty">Nenhum professor cadastrado para ${esc(g?gradeLabel(g):SEG[seg])}. Escolha abaixo.</p>`}${b.length?`<details class="alt" ${!a.length||b.some(m=>m.id===sel)?'open':''}><summary>${I('users')}Outros professores (${b.length})</summary><div class="pcds">${b.map(card).join('')}</div></details>`:''}`:`<p class="empty">Ainda não há professores cadastrados. ${isCoord()?'<a href="#equipe" data-act="close">Cadastrar na Equipe</a>':'Peça à coordenação para cadastrar.'}</p>`;icons()}
+function planPick(f){const s=f.elements.planId;if(!s)return;const cur=s.value,seg=wzVal(f,'segment'),g=wzVal(f,'grade'),y=Number(wzVal(f,'year'))||S.year;
+  const ps=plans().filter(p=>p.id===cur||(p.year===y&&p.segment===seg&&(!g||!p.grade||p.grade===g))).sort((a,b)=>(b.month||0)-(a.month||0)||String(a.title).localeCompare(String(b.title),'pt',{numeric:true}));
+  s.innerHTML='<option value="">Nenhum</option>'+ps.map(p=>`<option value="${esc(p.id)}" ${p.id===cur?'selected':''}>${esc(p.title)}</option>`).join('')}
+/* a school day, so a deadline never lands on a weekend */
+const schoolDay=n=>{const d=new Date();d.setDate(d.getDate()+n);while([0,6].includes(d.getDay()))d.setDate(d.getDate()+1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function taskForm(t,pre){t=t||{};pre=pre||{};const pl=planOf(t.planId||pre.plan),seg=t.segment||pl?.segment||segDefault(pre),bim=t.id?t.bimester:pl?.bimester||pre.bim||MBIM[new Date().getMonth()+1];
+  return wizHtml('fTask',{id:t.id,title:t.id?'Editar atividade':'Pedir atividade a um professor',save:t.id?'Salvar alterações':'Enviar pedido',del:'delTask'},[
+  {l:'Atividade',q:'O que você precisa?',b:`${pl?`<p class="wzn">${I('paperclip')}<span>O professor vai receber junto: <b>${esc(pl.title)}</b></span></p>`:''}<div class="otiles sm">${tiles('kind',[...TASK_KINDS,...(t.kind&&!TASK_KINDS.includes(t.kind)?[t.kind]:[])].map(k=>[k,KIND[k],KIC[k]]),t.kind||pre.kind||'atividade')}</div>
+    <label class="fl1">Nome da atividade<input type="text" name="title" value="${esc(t.title)}" placeholder="Ex.: Long E Sound"></label>`},
+  {l:'Professor',q:'Para qual turma e professor?',b:`${segChips(seg)}<div class="ochips" id="gradeChips">${gradeChips(seg,t.grade||pl?.grade||pre.grade)}</div><div id="profs" data-cur="${esc(t.assigneeId||'')}"></div>
+    <label class="fl1 nar">Unidade<select name="unit">${unitOpts(t.unit||'')}</select></label>`},
+  {l:'Prazo',q:'Para quando e como fazer?',b:`<h4>Prazo</h4><div class="ochips">${[['Em 3 dias',3],['Em 1 semana',7],['Em 2 semanas',14]].map(([l,n])=>`<button type="button" class="qd" data-act="qdate" data-v="${schoolDay(n)}">${l}</button>`).join('')}<input type="date" name="dueDate" aria-label="Escolher a data do prazo" value="${esc(t.dueDate)}"></div>
+    <label class="fl1">Orientações para o professor<textarea name="instructions" rows="4" placeholder="Ex.: Use as páginas 86 e 87 do livro. Uma folha, frente e verso.">${esc(t.instructions)}</textarea></label>
+    <label class="fl1">Planejamento para o professor consultar<select name="planId"><option value="">Nenhum</option>${pl?`<option value="${esc(pl.id)}" selected>${esc(pl.title)}</option>`:''}</select></label>
+    <h4>Bimestre</h4><div class="ochips">${bimChips(bim)}</div><h4>Ano letivo</h4><div class="ochips">${yearChips(t.year||pl?.year)}</div>`},
+  {l:'Conferir',q:t.id?'Está tudo certo?':'Podemos enviar o pedido?',b:`<dl class="wzr"></dl>`}])}
+function openWiz(html){openOv(html);const o=$('#ov');o.classList.add('wiz');const f=o.querySelector('form.wz');if(f.id==='fTask')profList(f);S.wzSnap=wzSnap(f);icons()}
+const wzSnap=f=>JSON.stringify([...new FormData(f)].map(([k,v])=>[k,v instanceof File?v.name+v.size:v]));
+/* end of a step of the work: what happened and what comes next */
+function doneOv(title,text,acts,extra=''){openOv(`<div class="fin"><span class="fini">${I('check')}</span><h2>${esc(title)}</h2><p>${text}</p>${extra}<div class="fina">${acts.join('')}</div></div>`);S.open=null}
+const finBtn=(l,ic,act,data='',cls='ghost')=>`<button class="btn ${cls}" data-act="${act}" ${data}>${I(ic)}${l}</button>`;
+const taskUrl=id=>location.origin+location.pathname+'#tarefa-'+id;
+function askMsg(t){return`Olá, ${first(mName(t.assigneeId))}! Pedi uma atividade para você no Planejamento Coram Deo:\n\n${t.title} (${t.grade?gradeLabel(t.grade):SEG[t.segment]})${t.dueDate?'\nPrazo: '+fmtD(t.dueDate):''}\n\nPara ver e enviar: ${taskUrl(t.id)}`}
 function memberForm(m){m=m||{};const sg=m.segments||[],gs=m.grades||[],us=m.units||[];return`<h2>${m.id?'Editar pessoa':'Adicionar pessoa'}</h2><form class="f" id="fMember" data-id="${esc(m.id||'')}"><label>Nome<input type="text" name="name" required value="${esc(m.name)}"></label><label>E-mail (usado para entrar)<input type="email" name="email" required value="${esc(m.email)}" placeholder="nome@exemplo.com"></label>
   <fieldset><legend>Função</legend><div class="rcards">${Object.entries(ROLE).filter(([k])=>k!=='ti'||isTI()||m.role==='ti'||!hasTI()).map(([k,l])=>`<label><input type="radio" name="role" value="${k}" ${(m.role||'professor')===k?'checked':''}>${I(ROLE_IC[k])}${l}</label>`).join('')}</div><span class="hint">Professor(a) vê os materiais das suas turmas e envia as próprias atividades. Planejador(a) sobe planejamentos, planos e progressões, pede atividades, métodos fônicos, provas e testes, revisa e aprova. Coordenação vê todos os materiais, gerencia a equipe e envia para a gráfica. TI cuida do sistema e pode ver o portal como outra pessoa.</span></fieldset>
   <fieldset><legend>Segmentos</legend><div class="btns">${Object.entries(SEG).map(([k,l])=>`<label class="chip"><input type="checkbox" name="segments" value="${k}" ${sg.includes(k)?'checked':''}>${l}</label>`).join('')}</div></fieldset>
@@ -1344,33 +1589,38 @@ function memberForm(m){m=m||{};const sg=m.segments||[],gs=m.grades||[],us=m.unit
   <p class="hint">${m.id?'Para trocar a senha de alguém, use “Novo código” na lista da equipe.':'Ao salvar, o portal gera o código de acesso desta pessoa para você enviar a ela.'}</p><div class="btns"><button class="btn">${I('check')}Salvar</button>${m.id?`<button class="btn ghost" type="button" data-act="delMember" data-id="${esc(m.id)}">${I('trash-2')}Remover da equipe</button>`:''}</div></form>`}
 function confirmOv(text,act,id){openOv(`<h2>Tem certeza?</h2><p>${esc(text)}</p><div class="btns"><button class="btn red" data-act="${act}" data-id="${esc(id||'')}">${I('trash-2')}Sim, excluir</button><button class="btn ghost" data-act="close">Cancelar</button></div>`)}
 function planView(id){const p=planOf(id);if(!p)return;openOv(`<span class="hint">${I(LEVEL[p.level][1])} ${esc(LEVEL[p.level][0])} · ${esc(SEG[p.segment]||'')} · ${esc(p.grade||'Todas as turmas')} · ${p.year}</span><h2>${esc(p.title)}</h2>${p.description?`<p style="white-space:pre-wrap">${esc(p.description)}</p>`:''}${filesHtml(p.files)||'<p class="empty">Sem arquivos anexados.</p>'}${isPlan()?`<div class="btns" style="margin-top:16px"><button class="btn ghost" data-act="editPlan" data-id="${esc(p.id)}">${I('pen')}Editar</button></div>`:''}`)}
-function howto(){openOv(`<h2>Como funciona</h2><p class="hint">Cada etapa tem um responsável. A cor mostra de quem é a vez.</p>${routineHtml()}<div class="box" style="margin-top:14px"><p style="margin:0 0 8px">${roleChip('prof')} <b>Se você é professor(a):</b></p><p style="margin:0">Na tela <b>Início</b> aparece <b>“Sua vez”</b> com as atividades que você precisa enviar. Toque em <b>Enviar atividade</b>, leia as orientações, anexe o arquivo na área tracejada e toque em <b>Enviar para a coordenação</b>. Se a coordenação pedir ajustes, a tarefa volta para a sua lista, com o pedido em vermelho.</p><p style="margin:16px 0 8px">${roleChip('coord')} <b>Se você é da coordenação:</b></p><p style="margin:0">Suba os planejamentos em <b>Planejamento</b> e crie tarefas. Em <b>Início</b> aparece o que espera a sua revisão. Abra o arquivo, depois <b>Aprove</b> ou <b>Peça ajustes</b> explicando o que mudar.</p></div><div class="btns" style="margin-top:16px"><button class="btn" data-act="close">Entendi</button></div>`)}
+function howto(){const p=isPlan();openOv(`<h2>Como funciona</h2>${routineHtml()}<h3 class="sh">${p?'O seu papel':'O que você faz'}</h3><ol class="hw">${(p?['Em <b>Início</b>, use <b>Adicionar planejamento</b> para subir o PDF da turma.','Toque em <b>Pedir atividade</b> e escolha o professor e o prazo.','Quando o professor enviar, a atividade aparece no seu <b>Início</b>. Abra, anote no arquivo se precisar e aprove ou peça ajustes.',canPrint()?'Depois de aprovada, envie para a gráfica e confirme a entrega.':'Depois de aprovada, a coordenação envia para a gráfica.']:['Abra o <b>Início</b>. A primeira atividade da tela é a que você deve fazer agora.','Leia o que foi pedido, escolha o arquivo e toque em <b>Enviar para revisão</b>.','Se pedirem um ajuste, a atividade volta para o Início com a explicação.','Depois de aprovada, ela fica guardada no <b>Acervo</b>.']).map(x=>`<li>${x}</li>`).join('')}</ol><div class="btns"><button class="btn" data-act="close">Entendi</button></div>`);$('#ov').classList.add('wide')}
 
 /* ---------- task panel ---------- */
-function openTask(id,focus){const t=tasks().find(t=>t.id===id);if(!t)return;S.open=id;const m=me(),pl=planOf(t.planId),p=isPlan();const canSend=m&&(t.assigneeId===m.id||p);
-  openOv(`<div id="phead" class="ph"></div>
-  <section class="step" id="st1"><header><h3><span class="num">1</span>Orientações da coordenação</h3>${roleChip('coord')}</header>${t.instructions?`<p style="white-space:pre-wrap;margin:0 0 8px">${esc(t.instructions)}</p>`:'<p class="empty">Sem orientações extras.</p>'}${pl?`<p class="hint" style="margin:10px 0 0">${I(LEVEL[pl.level][1])} Planejamento: <b>${esc(pl.title)}</b></p>${pl.description?`<p style="white-space:pre-wrap;margin:4px 0;color:var(--mut);font-size:15px">${esc(pl.description)}</p>`:''}${filesHtml(pl.files)}`:''}</section>
-  <section class="step" id="st2"><header><h3><span class="num">2</span>Atividade do professor</h3>${roleChip('prof')}</header><div id="s2files"></div>
-    ${canSend?`<form class="f" id="fEnvio" style="margin-top:14px"><h4 id="s2h" style="margin:0;font-size:16px"></h4>${dropZone('upEnvio','Anexe aqui a atividade pronta')}<label>Recado para a coordenação (opcional)<textarea name="note" rows="2" placeholder="Ex.: Ajustei a questão 3 como pedido."></textarea></label><div><button class="btn red">${I('send')}Enviar para a coordenação</button></div></form>`:''}</section>
-  <section class="step" id="st3"><header><h3><span class="num">3</span>Revisão da coordenação</h3>${roleChip('coord')}</header><div id="s3info"></div>
-    ${p?`<form class="f" id="fRev" style="margin-top:10px"><label>Se precisar de ajustes, escreva o que mudar<textarea id="revTxt" name="text" rows="3" placeholder="Ex.: Aumentar a fonte das instruções e trocar a imagem da questão 2."></textarea></label><div class="btns"><button class="btn ok" type="button" data-act="st" data-s="aprovado">${I('circle-check')}Aprovar</button><button class="btn red" type="button" data-act="pend">${I('triangle-alert')}Pedir ajustes ao professor</button></div></form>`:''}</section>
-  <section class="step" id="st4"><header><h3><span class="num">4</span>Impressão e entrega</h3>${roleChip('coord')}${roleChip('graf')}</header><div id="s4"></div></section>
-  <section class="step"><header><h3>${I('message-circle')}Conversa e histórico</h3></header><div class="feed" id="tl"></div><form class="f" id="fCom" style="margin-top:12px"><label>Escrever um comentário<textarea name="text" rows="2" placeholder="Dúvidas ou recados sobre esta tarefa"></textarea></label><div><button class="btn ghost">${I('send')}Enviar comentário</button></div></form></section>
-  ${p?`<div class="btns" style="margin-top:16px"><button class="btn ghost" data-act="editTask" data-id="${esc(t.id)}">${I('pen')}Editar tarefa</button><button class="btn ghost" data-act="delTask" data-id="${esc(t.id)}">${I('trash-2')}Excluir tarefa</button></div>`:''}`,false);
+/* ---------- task panel: the current step first, the rest folded ---------- */
+const taskTurn=t=>{const m=me(),mine=m&&t.assigneeId===m.id,p=isPlan();return(mine&&['a_fazer','pendente'].includes(t.status))?'send':(p&&t.status==='em_analise')?'review':(canPrint()&&['aprovado','enviado','impresso'].includes(t.status))?'print':''};
+function openTask(id,focus){const t=tasks().find(t=>t.id===id);if(!t)return;S.open=id;const m=me(),pl=planOf(t.planId),p=isPlan(),turn=taskTurn(t),sent=!!lastEnvio(t.id),done=DONE.includes(t.status),es=entriesOf(t.id),talk=es.some(e=>e.type==='comentario');
+  const canSend=m&&(t.assigneeId===m.id||p)&&!done;
+  const sec=(sid,title,body,open)=>`<details class="step" id="${sid}" ${open?'open':''}><summary><h3>${title}</h3>${I('chevron-down','gchev')}</summary><div class="stepb">${body}</div></details>`;
+  const has=t.instructions||pl,ask=sec('st1','O que foi pedido',`${t.instructions?`<p class="instr">${esc(t.instructions)}</p>`:''}${pl?`<p class="hint">Planejamento para consultar</p>${pl.description?`<p class="instr sm">${esc(pl.description)}</p>`:''}${filesHtml(pl.files)||`<p>${esc(pl.title)}</p>`}`:''}${has?'':'<p class="empty">Sem orientações extras.</p>'}`,has&&turn==='send'||has&&!sent);
+  const send=sec('st2',sent?'Arquivo enviado':'Enviar a atividade',`<div id="s2files"></div>${canSend?`<form class="f" id="fEnvio">${turn==='send'?'':`<h4 id="s2h">${sent?'Enviar uma nova versão':'Enviar no lugar do professor'}</h4>`}${dropZone('upEnvio',sent?'Escolher a nova versão':'Escolher o arquivo da atividade')}<label>Recado para quem vai revisar (opcional)<textarea name="note" rows="2" placeholder="Ex.: Ajustei a questão 3 como pedido."></textarea></label><div><button class="btn big">${I('send')}Enviar para revisão</button></div></form>`:''}`,turn==='send'||turn==='review'||(sent&&!turn));
+  const rev=sent||t.status==='pendente'?sec('st3','Revisão',`<div id="s3info"></div>${p&&t.status==='pendente'?revForm(t):''}`,t.status==='pendente'&&!turn):'';
+  const prt=done?sec('st4','Impressão e entrega','<div id="s4"></div>',turn==='print'||!p):'';
+  const order=turn==='send'?[ask,send,rev]:turn==='print'?[prt,send,rev,ask]:done?[prt,send,rev,ask]:sent?[send,rev,ask]:[ask,send,rev];
+  openOv(`<div id="phead" class="ph" data-st="${esc(t.status)}"></div>${order.join('')}
+  ${sec('st5','Conversa e histórico',`<div class="feed" id="tl"></div><form class="f" id="fCom"><label>Escrever um recado<textarea name="text" rows="2" placeholder="Dúvidas ou recados sobre esta atividade"></textarea></label><div><button class="btn ghost">${I('send')}Enviar recado</button></div></form>`,talk&&turn!=='print')}
+  ${p?`<details class="step quiet" id="mng" ${t.assigneeId?'':'open'}><summary><h3>Trocar responsável, etapa ou dados</h3>${I('chevron-down','gchev')}</summary><div class="stepb"><div id="mbar"></div><div class="btns"><button class="btn ghost sm" data-act="editTask" data-id="${esc(t.id)}">${I('pen')}Editar os dados</button><button class="btn ghost sm" data-act="delTask" data-id="${esc(t.id)}">${I('trash-2')}Excluir atividade</button></div></div></details>`:''}`,false);
   refreshTask();
-  const target={up:'st2',rev:'st2',print:'st4'}[focus];if(target)setTimeout(()=>document.getElementById(target)?.scrollIntoView({block:'start',behavior:'smooth'}),80);}
-function annRow(t,last){const fs=(last.files||[]).filter(f=>f.kind!=='ref'&&embedUrl(f));if(!fs.length)return'';const n=marksCount(last.id),p=isPlan();
-  return`<div class="annrow">${p?`<button class="btn ${t.status==='em_analise'?'red':''}" data-act="view" data-id="${esc(t.id)}" data-annot="1">${I('pen-line')}Abrir e anotar no arquivo</button>`:`<button class="btn ${n?'red':'ghost'}" data-act="view" data-id="${esc(t.id)}">${I('eye')}${n?'Ver o arquivo com as marcações':'Ver o arquivo'}</button>`}${n?`<span class="tag">${I('pen-line')}${n} ${n>1?'marcações':'marcação'} da coordenação</span>`:''}</div>`}
-function turnText(t){const m=me(),mine=m&&t.assigneeId===m.id,p=isPlan(),prof=first(mName(t.assigneeId));
-  const tx={a_fazer:mine?['Sua vez!','Leia as orientações (passo 1) e anexe a atividade pronta no passo 2.']:['Com '+prof,'Esperando o professor anexar a atividade.'],
-    pendente:mine?['Sua vez: ajustes pedidos','Veja o pedido em vermelho no passo 3 e as marcações no arquivo, corrija e envie a nova versão no passo 2.']:['Com '+prof,'Ajustes pedidos. Esperando a nova versão.'],
-    em_analise:p?['Sua vez: revisar','No passo 2, abra o arquivo e anote o que mudar. No passo 3, aprove ou peça ajustes.']:['Com a coordenação','A atividade foi enviada e está sendo revisada.'],
-    aprovado:p?['Sua vez: mandar para a gráfica','No passo 4, peça orçamento às gráficas, escolha uma e envie o arquivo.']:['Aprovada!','A coordenação vai mandar para a gráfica.'],
-    enviado:['Na gráfica','Quando o material voltar impresso, a coordenação marca no passo 4.'],
-    impresso:p?['Sua vez: entregar','Material impresso. Marque como entregue quando chegar às turmas.']:['Impresso','Falta entregar às turmas.'],
-    entregue:['Tudo pronto','Material entregue e guardado no acervo.']}[t.status];
-  const myTurn=(mine&&['a_fazer','pendente'].includes(t.status))||(p&&['em_analise','aprovado','impresso'].includes(t.status));
-  return`<div class="turn ${myTurn?'mine':'other'}">${I(myTurn?'hand':ST[t.status].ic)}<div><b>${esc(tx[0])}</b>${esc(tx[1])}</div></div>`}
+  const target={up:'st2',rev:'st2',print:'st4'}[focus],el=target&&document.getElementById(target);if(el){el.open=true;if(turn!=='send')setTimeout(()=>el.scrollIntoView({block:'nearest'}),80)}}
+/* the decision, used beside the file and in the task */
+const revForm=t=>`<form class="f" id="fRev">${t.status==='em_analise'?`<button class="btn ok big" type="button" data-act="st" data-s="aprovado">${I('circle-check')}Aprovar</button><p class="or">ou peça uma mudança</p>`:''}<label>O que o professor precisa mudar?<textarea id="revTxt" name="text" rows="4" placeholder="Ex.: Aumentar a fonte das instruções e trocar a imagem da questão 2."></textarea></label><p class="hint">O que você marcar no arquivo vai junto.</p><button class="btn ghost" type="button" data-act="pend">${I('undo-2')}${t.status==='em_analise'?'Pedir ajustes':'Atualizar o pedido de ajustes'}</button></form>`;
+function annRow(t,last){const n=marksCount(last.id),can=(last.files||[]).some(f=>f.kind!=='ref'&&embedUrl(f));if(!can)return'';const p=isPlan();
+  if(p&&t.status==='em_analise')return`<div class="annrow"><button class="btn big" data-act="review" data-id="${esc(t.id)}">${I('eye')}Abrir e revisar</button></div>`;
+  return n?`<div class="annrow"><button class="btn" data-act="view" data-id="${esc(t.id)}">${I('pen-line')}Ver ${plural(n,'marcação','marcações')} no arquivo</button></div>`:''}
+function turnText(t){const mine=me()&&t.assigneeId===me().id,p=isPlan(),cp=canPrint(),prof=t.assigneeId?first(mName(t.assigneeId)):'o professor',turn=taskTurn(t),ask=t.status==='pendente'?lastAsk(t.id):null;
+  const tx={a_fazer:mine?['Agora é com você','Leia o que foi pedido, anexe o arquivo pronto e envie para revisão.']:['Agora é com '+prof,'Quando a atividade for enviada, ela aparece aqui para revisão.'],
+    pendente:mine?['Falta um ajuste','Corrija o que foi pedido e envie a nova versão.']:['Agora é com '+prof,'Os ajustes foram pedidos. Falta chegar a nova versão.'],
+    em_analise:p?['Agora é com você','Abra o arquivo, anote se precisar e aprove ou peça ajustes.']:['Em revisão','Você já enviou. Se precisar de algum ajuste, a atividade volta para o seu Início.'],
+    aprovado:cp?['Agora é com você','Peça o orçamento, escolha a gráfica e envie o arquivo.']:['Aprovada','Agora a coordenação envia para a gráfica.'],
+    enviado:cp?['Na gráfica','Quando o material voltar, marque como impresso.']:['Na gráfica','O material está sendo impresso.'],
+    impresso:cp?['Falta entregar','Confirme quando o material chegar às turmas.']:['Impresso','Falta entregar às turmas.'],
+    entregue:['Concluído','Entregue às turmas e guardado no acervo.']}[t.status];
+  return`<div class="turn ${turn?'mine':'other'}">${I(turn?'hand':ST[t.status].ic)}<div><b>${esc(tx[0])}</b>${esc(tx[1])}${ask?.text?`<blockquote class="dkq"><b>${esc(first(mName(ask.by)))} pediu: </b>${esc(ask.text)}</blockquote>`:''}</div></div>`}
 const NEXT={aprovado:[['enviado','Marcar como enviado à gráfica','navy','send']],enviado:[['impresso','Marcar como impresso','navy','printer'],['aprovado','Desfazer','ghost','undo-2']],impresso:[['entregue','Marcar como entregue','ok','package-check'],['enviado','Desfazer','ghost','undo-2']],entregue:[['impresso','Desfazer','ghost','undo-2']]};
 function manageBar(t){const profs=sorted(S.members.filter(m=>!m.deleted&&m.active!==false&&(m.role==='professor'||m.id===t.assigneeId)),'name');
   const segOk=m=>!(m.segments||[]).length||(m.segments||[]).includes(t.segment);
@@ -1380,24 +1630,23 @@ function manageBar(t){const profs=sorted(S.members.filter(m=>!m.deleted&&m.activ
   ${can?`<button type="button" class="btn ghost sm" data-act="undost" data-id="${esc(t.id)}" title="Desfazer a última mudança de etapa">${I('undo-2')}Desfazer: voltar para ${esc(ST[e.from].l)}</button>`:''}</div>
   ${!t.assigneeId?`<p class="noresp">${I('user-x')}Esta tarefa está sem professor responsável. Escolha acima para poder pedir ajustes.</p>`:''}`}
 function refreshTask(){if(!S.open)return;const t=tasks().find(t=>t.id===S.open);if(!t){closeOv();return}const h=$('#phead');if(!h)return;const p=isPlan(),n=STEPN[t.status];
-  h.innerHTML=`${stPill(t.status)}<h2>${esc(t.title)}</h2><div class="meta"><span class="tag">${I('tag')}${esc(KIND[t.kind]||'')}</span>${placeTag(t)}${unitTag(t)}<span class="tag">${I('user')}${esc(mName(t.assigneeId))}</span>${dueTag(t)}</div>
-  ${p?manageBar(t):''}<ol class="track">${STEPS.map((s,i)=>`<li class="${i<n||t.status==='entregue'?'done':i===n?'now':''}">${s}</li>`).join('')}</ol>${turnText(t)}`;
+  if(h.dataset.st!==t.status&&![...document.querySelectorAll('#ov textarea')].some(x=>x.value.trim())){openTask(t.id);return}
+  h.innerHTML=`<p class="kick">${esc(KIND[t.kind]||'')} · ${esc(whereText(t,false))}</p><h2>${esc(t.title)}</h2><p class="phs">${stDot(t.status)}<span>${I('user')}${esc(mName(t.assigneeId))}</span>${dueHtml(t)}</p>
+  <ol class="track">${STEPS.map((s,i)=>`<li class="${i<n||t.status==='entregue'?'done':i===n?'now':''}">${s}</li>`).join('')}</ol>${turnText(t)}`;
+  {const mb=$('#mbar');if(mb&&!mb.contains(document.activeElement))mb.innerHTML=manageBar(t)}
   const vs=envios(t.id),last=vs[vs.length-1];
-  $('#s2files').innerHTML=last?`<div class="okbox"><b>${I('paperclip')} Versão ${esc(last.version||vs.length)} enviada</b> por ${esc(first(mName(last.by)))} em ${esc(fmtT(last.at))}${last.text?`<p style="margin:6px 0 0">“${esc(last.text)}”</p>`:''}</div>${filesHtml(last.files)}${annRow(t,last)}${vs.length>1?`<details class="alt"><summary>${I('history')}Ver versões anteriores (${vs.length-1})</summary>${vs.slice(0,-1).reverse().map(v=>`<p class="hint" style="margin:10px 0 0">Versão ${esc(v.version)} · ${esc(fmtT(v.at))}</p>${filesHtml(v.files)}`).join('')}</details>`:''}`:`<p class="empty" style="display:flex;gap:8px;align-items:center">${I('file-x')}Nenhum arquivo enviado ainda.</p>`;
-  const fe=$('#fEnvio');if(fe){fe.hidden=!['a_fazer','pendente','em_analise'].includes(t.status);$('#s2h').textContent=last?'Enviar uma nova versão':'Enviar a atividade';}
-  const ask=lastAsk(t.id);
-  $('#s3info').innerHTML=t.status==='pendente'&&ask?`<div class="ask"><b>${I('triangle-alert')} Ajustes pedidos por ${esc(first(mName(ask.by)))}</b><p style="margin:6px 0 0;white-space:pre-wrap">${esc(ask.text)}</p></div>`
-    :t.status==='em_analise'?`<p style="margin:0;display:flex;gap:8px;align-items:center">${I('eye')}${p?'Esperando a sua revisão.':'A coordenação está revisando.'}</p>`
-    :DONE.includes(t.status)?`<div class="okbox"><b>${I('circle-check')} Aprovado</b>${t.approvedAt?' em '+esc(fmtT(t.approvedAt)):''}${t.approvedBy?' por '+esc(first(mName(t.approvedBy))):''}</div>`
-    :`<p class="empty">A revisão acontece depois que o professor enviar.</p>`;
-  const fr=$('#fRev');if(fr)fr.hidden=!['em_analise','pendente'].includes(t.status);
+  $('#s2files').innerHTML=last?`<p class="sentby">Versão ${esc(last.version||vs.length)}, enviada por <b>${esc(first(mName(last.by)))}</b> em ${esc(fmtT(last.at))}</p>${last.text?`<blockquote class="dkq">${esc(last.text)}</blockquote>`:''}${filesHtml(last.files)}${annRow(t,last)}${vs.length>1?`<details class="alt"><summary>${I('history')}Ver versões anteriores (${vs.length-1})</summary>${vs.slice(0,-1).reverse().map(v=>`<p class="hint" style="margin:10px 0 0">Versão ${esc(v.version)} · ${esc(fmtT(v.at))}</p>${filesHtml(v.files)}`).join('')}</details>`:''}`:`<p class="empty" style="display:flex;gap:8px;align-items:center">${I('file-x')}Nenhum arquivo enviado ainda.</p>`;
+  const fe=$('#fEnvio');if(fe){fe.hidden=!['a_fazer','pendente','em_analise'].includes(t.status);}
+  const ask=lastAsk(t.id),s3=$('#s3info');
+  if(s3)s3.innerHTML=t.status==='pendente'&&ask?`<div class="ask"><b>Ajustes pedidos por ${esc(first(mName(ask.by)))}</b><p>${esc(ask.text)}</p></div>`
+    :t.status==='em_analise'?`<p>${p?'Esperando a sua revisão.':'O planejamento está revisando.'}</p>`
+    :DONE.includes(t.status)?`<div class="okbox"><b>${I('circle-check')} Aprovada</b>${t.approvedAt?' em '+esc(fmtT(t.approvedAt)):''}${t.approvedBy?' por '+esc(first(mName(t.approvedBy))):''}</div>`:'';
   {const s4=$('#s4'),ae=document.activeElement;if(s4&&!(ae&&s4.contains(ae)&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)))s4.innerHTML=s4Html(t);}
-  for(const [id,on] of [['st2',['a_fazer','pendente'].includes(t.status)],['st3',t.status==='em_analise'],['st4',['aprovado','enviado','impresso'].includes(t.status)]])$('#'+id)?.classList.toggle('active',on);
   const es=entriesOf(t.id);
   $('#tl').innerHTML=es.map(e=>e.type==='status'?`<div class="ent"><header><span><b>${esc(mName(e.by))}</b> mudou para ${stPill(e.status==='impressao'?'aprovado':e.status)}</span><span>${esc(fmtT(e.at))}</span></header>${e.text?`<p>${esc(e.text)}</p>`:''}</div>`:e.type==='envio'?`<div class="ent"><header><span>${I('paperclip')} <b>${esc(mName(e.by))}</b> enviou a versão ${esc(e.version||'')}</span><span>${esc(fmtT(e.at))}</span></header>${e.text?`<p>${esc(e.text)}</p>`:''}</div>`:`<div class="ent"><header><span>${I('message-circle')} <b>${esc(mName(e.by))}</b></span><span>${esc(fmtT(e.at))}</span></header><p>${esc(e.text)}</p></div>`).join('')||'<p class="empty">Nada por aqui ainda.</p>';
   icons();}
 async function setStatus(t,st,text,quiet){if(!canPrint()&&st!==t.status&&(PRINT_ST.includes(st)||PRINT_ST.includes(t.status))){toast('Só a coordenação envia para a gráfica e muda as etapas de impressão.');return false}const m=me(),now=Date.now(),from=t.status,patch={status:st,updatedAt:now};if(st==='aprovado'&&!['enviado','impresso','entregue'].includes(t.status)){patch.approvedAt=now;patch.approvedBy=m.id}if(st==='enviado')patch.print={...(t.print||{}),sentAt:now,sentBy:m.id};if(st==='impresso')patch.printedAt=now;if(st==='entregue')patch.deliveredAt=now;
-  if(!await save('tasks/'+t.id,patch,'update'))return false;await save('entries/'+nid('e'),{taskId:t.id,type:'status',status:st,from:from||null,text:text||'',by:m.id,at:now});if(!quiet)toast('Pronto: '+ST[st].l,from&&from!==st&&isPlan()?()=>undoStatus(t.id):null);return true}
+  if(!await save('tasks/'+t.id,patch,'update'))return false;await save('entries/'+nid('e'),{taskId:t.id,type:'status',status:st,from:from||null,text:text||'',by:m.id,at:now});if(!quiet)toast(ST[st].l,from&&from!==st&&isPlan()?()=>undoStatus(t.id):null);return true}
 /* undo = go back to the status the last change came from */
 const lastStatusEntry=id=>entriesOf(id).filter(e=>e.type==='status').pop();
 async function undoStatus(id){const t=tasks().find(x=>x.id===id),e=lastStatusEntry(id);if(!t||!e||!e.from||!ST[e.from]){toast('Não há o que desfazer.');return}if(await setStatus(t,e.from,'Desfeito: voltou de “'+ST[t.status].l+'”.',true))toast('Desfeito: voltou para '+ST[e.from].l)}
@@ -1405,14 +1654,29 @@ async function setAssignee(t,mid,silent){const old=t.assigneeId||'';if(old===mid
   await save('entries/'+nid('e'),{taskId:t.id,type:'comentario',text:mid?'Responsável: '+mName(mid)+(old?' (antes: '+mName(old)+')':''):'Tarefa ficou sem responsável.',by:m.id,at:now});
   if(!silent)toast(mid?'Responsável: '+first(mName(mid)):'Sem responsável',()=>setAssignee(tasks().find(x=>x.id===t.id)||t,old,true))}
 async function delDemo(){const groups=[['entries',S.entries],['tasks',S.tasks],['plans',S.plans],['members',S.members]];let n=0;const keep=[realMe()?.id];for(const[c,list]of groups)for(const x of list.filter(x=>x.demo&&!keep.includes(x.id))){if(await save(c+'/'+x.id,null,'delete'))n++}LS.set('genebra-as',null);toast(n+' registros de exemplo apagados')}
-function showPicked(drop){const inp=drop.querySelector('input[type=file]'),ul=drop.querySelector('.picked'),fs=[...inp.files];drop.classList.toggle('has',fs.length>0);ul.innerHTML=fs.map(f=>`<li>${I('circle-check')}${esc(f.name)} <span class="hint">pronto para enviar</span></li>`).join('');icons()}
+function showPicked(drop){const inp=drop.querySelector('input[type=file]'),ul=drop.querySelector('.picked'),fs=[...inp.files];drop.classList.toggle('has',fs.length>0);ul.innerHTML=fs.map(f=>`<li>${I('circle-check')}${esc(f.name)} <span class="hint">${esc(fmtSize(f.size))}</span></li>`).join('');
+  const lb=drop.querySelector('label b');if(lb){lb.dataset.t=lb.dataset.t||lb.textContent;lb.textContent=fs.length?'Trocar o arquivo':lb.dataset.t}
+  const w=inp.form;if(w?.id==='fPlan'){wzErr(w,'');if(fs[0]&&!w.elements.title.value.trim()){w.elements.title.value=fs[0].name.replace(/\.[^.]+$/,'').replace(/_+/g,' ');applyGuess(w,fs[0].name)}}icons()}
+const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB';
 
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
   for(const d of document.querySelectorAll('details.umenu[open]'))if(!d.contains(e.target))d.open=false;
-  if(e.target.id==='ov'){closeOv();return}
+  if(e.target.id==='ov'){tryClose();return}
   const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id,m=me(),pre={seg:b.dataset.seg,grade:b.dataset.grade,bim:Number(b.dataset.bim)||null,plan:b.dataset.plan,level:b.dataset.level,kind:b.dataset.kind};
-  if(a==='close')closeOv();
+  if(a==='close')tryClose();
+  else if(a==='wzout')closeOv();
+  else if(a==='wzstay')b.closest('.wzq').remove();
+  else if(a==='wznext')wzNext(b.form);
+  else if(a==='wzback')wzGo(b.form,Number(b.form.dataset.i)-1);
+  else if(a==='wzgo'){const f=b.closest('form'),to=Number(b.dataset.i);if(to<=Number(f.dataset.i))wzGo(f,to);else wzNext(f,to)}
+  else if(a==='qdate'){b.form.elements.dueDate.value=b.dataset.v;markDate(b.form)}
+  else if(a==='stage'){S.stage=b.dataset.k;S.stageAll=false;render()}
+  else if(a==='stageAll'){S.stageAll=!S.stageAll;render()}
+  else if(a==='qclear'){S.q='';S.fgrade='';S.kind='';S.mine=false;render()}
+  else if(a==='acvMore'){S.acvMore=true;render()}
+  else if(a==='eqtab'){S.eqTab=b.dataset.k;render()}
+  else if(a==='review')openView(id,null,false);
   else if(a==='tundo'){const f=undoFn;undoFn=null;$('#toast').classList.remove('on');if(f)await f()}
   else if(a==='undost')await undoStatus(id);
   else if(a==='gtog'){S.gClosed=S.gClosed||new Set();const k=b.dataset.k;S.gClosed.has(k)?S.gClosed.delete(k):S.gClosed.add(k);render()}
@@ -1466,12 +1730,12 @@ document.addEventListener('click',async e=>{
   else if(a==='stor'){S.stor=null;S.storErr='';render();loadStor(true)}
   else if(a==='gate'){S.gate=b.dataset.m;render()}
   else if(a==='logout'){await sb.auth.signOut();S.gate=b.dataset.m||'login';LS.set('genebra-as',null);render()}
-  else if(a==='newPlan')openOv(planForm(null,pre));
-  else if(a==='editPlan')openOv(planForm(planOf(id)));
+  else if(a==='newPlan')openWiz(planForm(null,pre));
+  else if(a==='editPlan')openWiz(planForm(planOf(id)));
   else if(a==='delPlan')confirmOv('O planejamento será excluído. As tarefas ligadas a ele continuam.','delPlanOk',id);
   else if(a==='delPlanOk'){if(await save('plans/'+id,null,'delete')){closeOv();toast('Planejamento excluído')}}
-  else if(a==='newTask')openOv(taskForm(null,pre));
-  else if(a==='editTask')openOv(taskForm(tasks().find(t=>t.id===id)));
+  else if(a==='newTask')openWiz(taskForm(null,pre));
+  else if(a==='editTask')openWiz(taskForm(tasks().find(t=>t.id===id)));
   else if(a==='delTask')confirmOv('A tarefa e o histórico dela serão apagados.','delTaskOk',id);
   else if(a==='delTaskOk'){if(await save('tasks/'+id,null,'delete')){closeOv();toast('Tarefa excluída')}}
   else if(a==='newMember')openOv(memberForm());
@@ -1481,12 +1745,14 @@ document.addEventListener('click',async e=>{
   else if(a==='mactive'){const x=S.members.find(x=>x.id===id);if(!x||!canManage(x))return;const on=x.active===false;if(on){if(await save('members/'+id,{active:true},'update'))toast('Acesso reativado. Gere um novo código para a pessoa.')}else{const {error}=await sb.rpc('unlink_member',{p_member:id});if(error){toast(error.message);return}if(await save('members/'+id,{active:false},'update'))toast('Acesso desativado.')}}
   else if(a==='delDemo')confirmOv('Todos os registros marcados como teste (pessoas, planos, tarefas e histórico) serão apagados. Os seus ficam.','delDemoOk');
   else if(a==='delDemoOk'){if(!isTI())return;b.disabled=true;await delDemo();closeOv()}
-  else if(a==='st'){const t=tasks().find(t=>t.id===S.open);if(t){b.disabled=true;const el=$('#revTxt');await setStatus(t,b.dataset.s,b.dataset.s==='aprovado'?(el?.value.trim()||''):'');if(el&&b.dataset.s==='aprovado')el.value='';b.disabled=false}}
-  else if(a==='pend'&&!tasks().find(t=>t.id===S.open)?.assigneeId){toast('Antes, escolha o professor responsável no alto da tarefa.');const s=$('#mAssign');if(s){s.scrollIntoView({block:'center'});s.focus();s.classList.add('flash');setTimeout(()=>s.classList.remove('flash'),1500)}}
-  else if(a==='pend'){const t=tasks().find(t=>t.id===S.open),el=$('#revTxt'),le=t&&lastEnvio(t.id),pt=le?pinsText(le.id):'',n=le?marksCount(le.id):0,txt=[el.value.trim(),pt].filter(Boolean).join('\n\n')||(n?'Veja as marcações que fiz no arquivo.':'');if(!txt){toast('Escreva o que o professor precisa mudar, ou marque no arquivo.');el.focus();return}b.disabled=true;if(t&&await setStatus(t,'pendente',txt))el.value='';b.disabled=false}
+  else if(a==='st'){const t=tasks().find(t=>t.id===S.open);if(t){b.disabled=true;const el=$('#revTxt');const ap=b.dataset.s==='aprovado'&&['em_analise','pendente'].includes(t.status);flushMarks();const txt=ap?(el?.value.trim()||''):'';if(el&&ap)el.value='';const ok=await setStatus(t,b.dataset.s,txt);if(!ok&&el)el.value=txt;b.disabled=false;if(ok&&ap)reviewDone(t,true)}}
+  else if(a==='pend'&&!tasks().find(t=>t.id===S.open)?.assigneeId){toast('Antes, escolha o professor responsável.');if(!$('#mAssign'))openTask(S.open);const mg=$('#mng');if(mg)mg.open=true;const s=$('#mAssign');if(s){s.scrollIntoView({block:'center'});s.focus();s.classList.add('flash');setTimeout(()=>s.classList.remove('flash'),1500)}}
+  else if(a==='pend'){if(V.saveT)await saveMarks();const t=tasks().find(t=>t.id===S.open),el=$('#revTxt'),le=t&&lastEnvio(t.id),pt=le?pinsText(le.id):'',n=le?marksCount(le.id):0,txt=[el.value.trim(),pt].filter(Boolean).join('\n\n')||(n?'Veja as marcações que fiz no arquivo.':'');if(!txt){toast('Escreva o que o professor precisa mudar, ou marque no arquivo.');el.focus();return}b.disabled=true;const keep=el.value;el.value='';if(t&&await setStatus(t,'pendente',txt))reviewDone(t,false);else el.value=keep;b.disabled=false}
 });
-document.addEventListener('toggle',e=>{if(e.target.id==='howDet'&&!e.target.open)LS.set('genebra-howto','1')},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)closeOv()});
+function reviewDone(t,ok){const nx=sorted(scoped().filter(x=>x.status==='em_analise'&&x.id!==t.id),'dueDate')[0],prof=first(mName(t.assigneeId));
+  const acts=[nx?finBtn('Revisar a próxima','eye','review',`data-id="${esc(nx.id)}"`,'big'):'',ok&&canPrint()?finBtn('Enviar esta à gráfica','printer','open',`data-id="${esc(t.id)}" data-focus="print"`,nx?'ghost':'big'):'',finBtn('Voltar','arrow-left','close')];
+  doneOv(ok?'Aprovada':'Ajustes pedidos',ok?`<b>${esc(t.title)}</b> já está no acervo${canPrint()?'.':'. A coordenação envia para a gráfica.'}`:`<b>${esc(t.title)}</b> voltou para ${esc(prof)}, com o seu pedido.`,acts,nx?`<p class="hint">Próxima: ${esc(nx.title)}, de ${esc(first(mName(nx.assigneeId)))}</p>`:'')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ov').hidden)tryClose()});
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render()}if(e.target.id==='pvq'){S.pvq=e.target.value;render()}});
 document.addEventListener('dragover',e=>{const d=e.target.closest?.('[data-drop]');if(d){e.preventDefault();d.classList.add('over')}});
 document.addEventListener('dragleave',e=>{const d=e.target.closest?.('[data-drop]');if(d)d.classList.remove('over')});
@@ -1504,10 +1770,13 @@ document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='year'||el.id==='yearTop'){S.year=Number(el.value);S.yearPicked=true;try{sessionStorage.setItem('genebra-year',S.year)}catch(x){}render()}
   if(el.id==='as'){if(!isTI())return;LS.set('genebra-as',el.value||null);closeOv();if(location.hash!=='#inicio')location.hash='inicio';else render()}
   const f=el.form;if(!f)return;const E=f.elements;
-  if(el.name==='segment'&&(f.id==='fTask'||f.id==='fPlan')){const gc=f.querySelector('#gradeChips');if(gc)gc.innerHTML=gradeChips(el.value,'');const fc=f.querySelector('#foldChips');if(fc){const cur=E.folder.value;fc.innerHTML=radioChips('folder',PLAN_FOLDS.filter(k=>(SEGFOLD[el.value]||[]).includes(k)||k==='outros').map(k=>[k,fLabel(k,el.value),FOLD[k].ic]),cur,true)}icons()}
-  if(el.name==='folder'&&f.id==='fPlan'){const k=el.value;f.querySelector('.whenm').hidden=!MONTH_FOLDS.includes(k);for(const x of f.querySelectorAll('.mopt'))x.hidden=k==='semanal';f.querySelector('.whenb').hidden=k!=='bim';f.querySelector('.whena').hidden=MONTH_FOLDS.includes(k)||k==='bim'}
-  if(el.type==='file'&&f.id==='fPlan'&&!E.title.value.trim()&&el.files[0])E.title.value=el.files[0].name.replace(/\.[^.]+$/,'').replace(/[_]+/g,' ');
-  if(el.name==='planId'&&f.id==='fTask'){const p=planOf(el.value);if(p){const sg=f.querySelector(`input[name=segment][value="${p.segment}"]`);if(sg)sg.checked=true;const gc=f.querySelector('#gradeChips');if(gc)gc.innerHTML=gradeChips(p.segment,p.grade);if(p.bimester){const b=f.querySelector(`input[name=bimester][value="${p.bimester}"]`);if(b)b.checked=true}icons()}}});
+  if(el.name==='segment'&&(f.id==='fTask'||f.id==='fPlan')){LS.set('genebra-lastseg',el.value);const fo=f.id==='fPlan'?wzVal(f,'folder'):'';setSeg(f,el.value);if(fo&&!f.querySelector('[name=folder]:checked')){setFold(f,'semanal')}}
+  if(el.name==='grade'&&f.id==='fTask')profList(f);
+  if(el.name==='assigneeId')f.querySelector('#profs').dataset.cur=el.value;
+  if(el.name==='dueDate')markDate(f);
+  if(el.name==='folder'&&f.id==='fPlan')setFold(f,el.value);
+  if(f.classList.contains('wz'))wzErr(f,'')});
+function markDate(f){for(const b of f.querySelectorAll('.qd'))b.setAttribute('aria-pressed',b.dataset.v===f.elements.dueDate.value)}
 /* drag a task card to another column (planners, desktop board) */
 let dragId=null;
 document.addEventListener('dragstart',e=>{const c=e.target.closest?.('[data-drag]');if(!c||!isPlan())return;dragId=c.dataset.drag;c.classList.add('dragging');try{e.dataTransfer.setData('text/plain',dragId);e.dataTransfer.effectAllowed='move'}catch(x){}document.body.classList.add('isdrag')});
@@ -1519,6 +1788,7 @@ document.addEventListener('drop',async e=>{const col=e.target.closest?.('.board.
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,fd=new FormData(f),m=me(),now=Date.now(),btn=f.querySelector('button:not([type=button])');
   const run=async fn=>{const old=btn?.innerHTML;if(btn){btn.disabled=true;btn.textContent='Salvando…'}try{await fn()}catch(err){toast(err.message||String(err))}if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=old;icons()}};
+  if(f.classList.contains('wz')){const i=Number(f.dataset.i),last=Number(f.dataset.last);if(!f.dataset.id&&i<last){wzNext(f);return}for(let k=0;k<=last;k++){const er=wzCheck(f,k);if(er){wzGo(f,k);wzErr(f,er);return}}}
   if(f.id==='fImp'){if(!isTI())return;const file=f.elements.pkg.files[0];if(!file){toast('Escolha o pacote .zip.');return}const st=$('#impStatus'),say=t=>{if(st)st.textContent=t};
     await run(async()=>{say('Abrindo o pacote…');const r=await importPackage(file,say);const msg=`Pronto: ${r.docs} itens e ${r.files} arquivos importados${r.skipped?`; ${r.skipped} arquivos não entraram`:''}${r.already&&!r.docs?' (tudo já estava no portal)':''}.`;say(msg);await reloadAll();setTimeout(()=>toast(msg),400)});return}
   if(f.id==='fMig'){if(!isTI())return;const d=S.mig;if(!d){toast('Selecione a cópia de segurança.');return}const st=$('#migStatus'),say=t=>{if(st)st.textContent=t};
@@ -1563,13 +1833,17 @@ document.addEventListener('submit',async e=>{
   if(f.id==='fGrades')await run(async()=>{const g={};for(const k of Object.keys(SEG))g[k]=String(fd.get(k)||'').split(',').map(x=>x.trim()).filter(Boolean);if(await save('settings/school',{grades:g,updatedAt:now}))toast('Turmas salvas')});
   if(f.id==='fPlan')await run(async()=>{const id=f.dataset.id,old=id?S.plans.find(p=>p.id===id):null,keep=fd.getAll('keep').map(Number);const files=[...(old?.files||[]).filter((x,i)=>keep.includes(i)),...await collectFiles(f)];
     const fk=fd.get('folder')||'outros',mo=MONTH_FOLDS.includes(fk)?Number(fd.get('month'))||null:null,d={folder:fk,level:FOLD[fk]?.plan||'outro',sub:fk===old?.folder?String(fd.get('sub')||old?.sub||''):'',title:fd.get('title').trim(),segment:fd.get('segment'),grade:fd.get('grade')||'',year:Number(fd.get('year'))||S.year,month:mo,bimester:fk==='bim'?Number(fd.get('bimester'))||null:mo?MBIM[mo]:null,description:(fd.get('description')||'').trim(),files,updatedAt:now};if(fk==='semanal'&&!mo){toast('Escolha o mês do plano semanal.');return}if(fk==='bim'&&!d.bimester){toast('Escolha o bimestre.');return}
-    if(id?await save('plans/'+id,d,'update'):await save('plans/'+nid('p'),{...d,createdBy:m.id,createdAt:now})){closeOv();toast('Planejamento salvo')}});
+    const pid=id||nid('p');if(id?await save('plans/'+id,d,'update'):await save('plans/'+pid,{...d,createdBy:m.id,createdAt:now})){queueSign();if(id){closeOv();toast('Planejamento salvo');return}
+      doneOv('Planejamento salvo',`<b>${esc(d.title)}</b> já aparece para os professores${d.grade?' do '+esc(gradeLabel(d.grade)):''}. O próximo passo é pedir a atividade.`,[finBtn('Pedir atividade com base nele','user-plus','newTask',`data-plan="${pid}"`,'big'),finBtn('Adicionar outro planejamento','file-plus-2','newPlan',`data-seg="${d.segment}" data-grade="${esc(d.grade)}" data-level="${esc(d.level)}"`),finBtn('Concluir por agora','check','close')])}});
   if(f.id==='fTask')await run(async()=>{const id=f.dataset.id,pl=planOf(fd.get('planId'));const d={folder:K2F[fd.get('kind')]||'atividades',title:fd.get('title').trim(),kind:fd.get('kind'),planId:fd.get('planId')||null,segment:fd.get('segment'),grade:fd.get('grade')||'',bimester:Number(fd.get('bimester'))||null,unit:fd.get('unit')||'',year:Number(fd.get('year'))||pl?.year||S.year,assigneeId:fd.get('assigneeId'),dueDate:fd.get('dueDate')||'',instructions:(fd.get('instructions')||'').trim(),updatedAt:now};if(!d.assigneeId){toast('Escolha o professor.');return}
     if(id){if(await save('tasks/'+id,d,'update')){closeOv();openTask(id);toast('Tarefa atualizada')}}
-    else{const tid=nid('t');if(await save('tasks/'+tid,{...d,status:'a_fazer',createdBy:m.id,createdAt:now,approvedAt:null,approvedBy:null,print:{shopId:null,quantity:null,unitCost:null,totalCost:null,currency:'BRL',emailDraft:'',sentAt:null,sentBy:null}})){closeOv();toast('Tarefa criada para '+first(mName(d.assigneeId)))}}});
-  if(f.id==='fEnvio')await run(async()=>{const t=tasks().find(t=>t.id===S.open);if(!t)return;const files=await collectFiles(f),note=fd.get('note').trim();if(!files.length){toast('Anexe o arquivo na área tracejada ou cole um link.');return}
+    else{const tid=nid('t');if(await save('tasks/'+tid,{...d,status:'a_fazer',createdBy:m.id,createdAt:now,approvedAt:null,approvedBy:null,print:{shopId:null,quantity:null,unitCost:null,totalCost:null,currency:'BRL',emailDraft:'',sentAt:null,sentBy:null}})){const nt={...d,id:tid},msg=askMsg(nt),pn=esc(first(mName(d.assigneeId)));doneOv('Pedido enviado para '+first(mName(d.assigneeId)),`<b>${esc(d.title)}</b> já está no Início de ${pn}. O portal não manda aviso, então vale mandar uma mensagem.`,[`<a class="btn big" target="_blank" rel="noopener" href="https://wa.me/?text=${esc(encodeURIComponent(msg))}">${I('message-circle')}Avisar pelo WhatsApp</a>`,finBtn('Copiar a mensagem','copy','copy',`data-v="${esc(msg)}"`),finBtn('Pedir outra atividade','user-plus','newTask',`data-seg="${d.segment}" data-grade="${esc(d.grade)}"${d.planId?` data-plan="${esc(d.planId)}"`:''}`),finBtn('Concluir','check','close')])}}});
+  if(f.id==='fEnvio')await run(async()=>{const t=tasks().find(t=>t.id===S.open);if(!t)return;const files=await collectFiles(f),note=fd.get('note').trim();if(!files.length){toast('Escolha o arquivo ou cole um link antes de enviar.');return}
     const v=envios(t.id).length+1;if(!await save('entries/'+nid('e'),{taskId:t.id,type:'envio',version:v,text:note,files,by:m.id,at:now}))return;
-    await save('tasks/'+t.id,{status:'em_analise',lastSubmissionAt:now,updatedAt:now},'update');f.reset();const d=f.querySelector('[data-drop]');if(d)showPicked(d);toast('Enviado! A coordenação já pode revisar.')});
+    f.reset();const d=f.querySelector('[data-drop]');if(d)showPicked(d);queueSign();
+    if(!await save('tasks/'+t.id,{status:'em_analise',lastSubmissionAt:now,updatedAt:now},'update'))return;
+    const nx=sorted(scoped().filter(x=>x.assigneeId===m.id&&x.id!==t.id&&['a_fazer','pendente'].includes(x.status)),'dueDate')[0];
+    doneOv('Atividade enviada',`<b>${esc(t.title)}</b> está com o planejamento. Se pedirem algum ajuste, ela volta para o seu Início.`,[nx?finBtn('Fazer a próxima','arrow-right','open',`data-id="${esc(nx.id)}" data-focus="up"`,'big'):'',finBtn('Voltar ao Início','house','close','',nx?'ghost':'big')],nx?`<p class="hint">Próxima: ${esc(nx.title)}</p>`:'')});
   if(f.id==='fShop')await run(async()=>{const d={name:fd.get('name').trim().slice(0,120),email:fd.get('email').trim().slice(0,200),phone:fd.get('phone').trim().slice(0,60),contact:fd.get('contact').trim().slice(0,120),notes:fd.get('notes').trim().slice(0,1000),updatedAt:now};if(!d.name){toast('Escreva o nome da gráfica.');return}
     if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){toast('Confira o e-mail da gráfica.');return}
     const sid=f.dataset.id||nid('g');if(await save('shops/'+sid,f.dataset.id?d:{...d,createdAt:now,createdBy:m.id},f.dataset.id?'update':undefined)){closeOv();toast('Gráfica salva')}});
@@ -1578,7 +1852,7 @@ document.addEventListener('submit',async e=>{
     if(!n&&!pr.quotes.length){toast('Marque pelo menos uma gráfica.');return}if(await savePrint(t,pr))toast(n?'Pedido pronto: envie o e-mail de cada gráfica (passo B).':'Dados salvos')});
   if(f.id==='fCom')await run(async()=>{const t=S.tasks.find(t=>t.id===S.open),txt=fd.get('text').trim();if(!t||!txt)return;if(await save('entries/'+nid('e'),{taskId:t.id,type:'comentario',text:txt,by:m.id,at:now}))f.reset()});
 });
-function route(){const h=location.hash.slice(1);if(h!=='planejamento')S.folder=null;S.view=VIEWS.includes(h)?h:'inicio';if(S.view==='turma'&&!S.tseg)S.view='planejamento';window.scrollTo(0,0);render()}
+function route(){let h=location.hash.slice(1);if(h.startsWith('tarefa-')){S.deep=h.slice(7);h='inicio'}if(h!=='planejamento')S.folder=null;S.view=VIEWS.includes(h)?h:'inicio';if(S.view==='turma'&&!S.tseg)S.view='planejamento';window.scrollTo(0,0);render()}
 window.addEventListener('hashchange',route);route();
 
 
