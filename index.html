@@ -978,7 +978,8 @@ const STAGES=[
 const stageMine=g=>g.k==='rev'||(!!g.coord&&canPrint());
 const hojeText=()=>{const s=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)};
 const helloHtml=sub=>`<header class="hello"><p class="hday">${esc(hojeText())}</p><h2>Olá, ${esc(first(me().name))}.</h2><p class="hsub">${sub}</p></header>`;
-function startCards(pre=''){return`<div class="starts"><button class="start" data-act="newPlan" ${pre}><span class="si">${I('file-plus-2')}</span><span><b>Adicionar planejamento</b><small>Suba o PDF e diga a turma</small></span>${I('chevron-right')}</button>
+function startCards(pre=''){return`<div class="starts"><button class="start" data-act="pewrite" ${pre}><span class="si">${I('notebook-pen')}</span><span><b>Escrever plano semanal</b><small>Dia a dia, e o PDF sai pronto</small></span>${I('chevron-right')}</button>
+  <button class="start" data-act="newPlan" ${pre}><span class="si">${I('file-plus-2')}</span><span><b>Adicionar planejamento</b><small>Suba o PDF e diga a turma</small></span>${I('chevron-right')}</button>
   <button class="start" data-act="newTask" ${pre}><span class="si">${I('user-plus')}</span><span><b>Pedir atividade</b><small>Escolha o professor e o prazo</small></span>${I('chevron-right')}</button></div>`}
 function deskHtml(o){return`<section class="desk ${o.cls||''}"><div class="dkc">${o.cover}</div><div class="dkt"><p class="kick">${o.kick}</p><h3>${esc(o.title)}</h3><p class="dkw">${esc(o.where)}</p>${o.quote?`<blockquote class="dkq"><b>${esc(o.quote[0])}</b>${esc(o.quote[1])}</blockquote>`:''}<div class="dka"><button class="btn big" data-act="${o.act}" data-id="${esc(o.id)}" data-focus="${o.focus||''}">${I(o.ic)}${o.btn}</button>${o.due||''}</div></div></section>`}
 const calmHtml=(t,s)=>`<section class="desk calm"><span class="calmi">${I('circle-check')}</span><div><h3>${t}</h3><p class="dkw">${s}</p></div></section>`;
@@ -1066,7 +1067,7 @@ function vFolder(){const {seg,k}=S.folder;if(!FOLD[k]||!SEGFOLD[seg])return S.fo
   const srtT=a=>[...a].sort((x,y)=>(x.bimester||9)-(y.bimester||9)||String(x.title).localeCompare(String(y.title),'pt',{numeric:true}));
   if(k==='semanal'){const ms=[...new Set(fp.map(p=>p.month||0))].sort((a,b)=>(a||99)-(b||99));for(const m of ms)push(m?MONTH[m]:'Sem mês definido',srtP(fp.filter(p=>(p.month||0)===m)),[]);byG([],ft)}
   else byG(srtP(fp),srtT(ft));
-  const add=isPlan()?(F.kind?`<button class="btn" data-act="newTask" data-seg="${seg}" data-grade="${esc(gsel)}" data-kind="${F.kind}">${I('plus')}Nova tarefa nesta pasta</button>`:`<button class="btn" data-act="newPlan" data-seg="${seg}" data-grade="${esc(gsel)}" data-level="${F.plan}">${I('plus')}Novo documento nesta pasta</button>`):'';
+  const add=isPlan()?(F.kind?`<button class="btn" data-act="newTask" data-seg="${seg}" data-grade="${esc(gsel)}" data-kind="${F.kind}">${I('plus')}Nova tarefa nesta pasta</button>`:`<button class="btn" data-act="newPlan" data-seg="${seg}" data-grade="${esc(gsel)}" data-level="${F.plan}">${I('plus')}Novo documento nesta pasta</button>${F.plan==='mensal'?`<button class="btn ghost" data-act="pewrite" data-seg="${seg}" data-grade="${esc(gsel)}">${I('notebook-pen')}Escrever plano semanal</button>`:''}`):'';
   return`<nav class="crumbs"><button class="back" data-act="folders">${I('arrow-left')}Planejamento</button><span>${esc(SEG[seg])}</span>${I('chevron-right')}<b>${esc(fLabel(k,seg))}</b></nav>
   <div class="bar"><h2>${I(F.ic)} ${esc(fLabel(k,seg))}</h2>${yearSel()}${add}</div><p class="sub">${esc(F.d)} · ${esc(SEG[seg])} · ${S.year}</p>
   ${gl.filter(Boolean).length>1?`<div class="gchips" role="group" aria-label="Filtrar por turma"><button data-act="fgr" data-grade="" aria-pressed="${!gsel}">Todas as turmas</button>${gl.filter(Boolean).map(g=>`<button data-act="fgr" data-grade="${esc(g)}" aria-pressed="${gsel===g}">${esc(g)}</button>`).join('')}</div>`:''}
@@ -1099,7 +1100,7 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
   const all=pvItems(seg),gs=grades(seg),fk=[...SEGFOLD[seg],...(all.some(x=>x.folder==='outros')?['outros']:[])];
   const flt=x=>(!pv.f||x.folder===pv.f)&&(!pv.g||x.grade===pv.g||(!x.grade&&pv.g!=='__'))&&(pv.b<0||x.bim===pv.b);
   const items=all.filter(flt).sort(pvSort(seg));
-  const head=`<div class="bar"><h2>Planejamento ${S.year}</h2>${yearSel()}${isPlan()?`<button class="btn" data-act="newPlan" data-seg="${seg}" data-grade="${esc(pv.g)}" data-level="${esc(FOLD[pv.f]?.plan||'')}">${I('file-plus-2')}Adicionar planejamento</button><button class="btn ghost" data-act="newTask" data-seg="${seg}" data-grade="${esc(pv.g)}" data-kind="${esc(FOLD[pv.f]?.kind||'')}">${I('user-plus')}Pedir atividade</button>`:''}</div>
+  const head=`<div class="bar"><h2>Planejamento ${S.year}</h2>${yearSel()}${isPlan()?`<button class="btn" data-act="newPlan" data-seg="${seg}" data-grade="${esc(pv.g)}" data-level="${esc(FOLD[pv.f]?.plan||'')}">${I('file-plus-2')}Adicionar planejamento</button><button class="btn ghost" data-act="pewrite" data-seg="${seg}" data-grade="${esc(pv.g)}">${I('notebook-pen')}Escrever plano semanal</button><button class="btn ghost" data-act="newTask" data-seg="${seg}" data-grade="${esc(pv.g)}" data-kind="${esc(FOLD[pv.f]?.kind||'')}">${I('user-plus')}Pedir atividade</button>`:''}</div>
   ${segs.length>1?`<div class="segtabs" role="tablist">${segs.map(s=>`<button role="tab" data-act="pvset" data-d="seg" data-v="${s}" aria-selected="${s===seg}">${I('school')}${esc(SEG[s])}</button>`).join('')}</div>`:''}
   <div class="pvbar"><div class="seg2" role="group" aria-label="Ver por"><span class="fl">Ver por</span>${Object.entries(PVM).filter(([k])=>k!=='feito'||isPlan()).map(([k,[l,ic]])=>`<button data-act="pvmode" data-m="${k}" aria-pressed="${pv.mode===k}">${I(ic)}${l}</button>`).join('')}</div><input type="search" id="pvq" placeholder="Buscar pelo nome" value="${esc(S.pvq||'')}"></div>`;
   const q=(S.pvq||'').trim().toLowerCase();
@@ -1168,7 +1169,7 @@ function pvOpen(k,id){let it,seg;const p=k==='plan'?planOf(id):null,t=k==='task'
   <aside class="dvside">${t?`<div style="margin-bottom:10px">${stPill(t.status)}</div>`:''}${rq?`<div id="rqBox">${rqPanel(p)}</div><details class="alt"><summary>${I('info')}Dados do planejamento</summary>${infoHtml}</details>`:infoHtml}
   ${desc?`<div class="dvdesc"><h4>${t?'Orientações':'Observações'}</h4><p>${esc(desc)}</p></div>`:''}
   ${own.length?(l=>rq?`<details class="alt"><summary>${I('files')}Arquivos e tarefas ligados a este plano (${own.length})</summary>${l}</details>`:`<div class="dvdesc"><h4>Atividades deste planejamento</h4>${l}</div>`)(`<ul class="dvt">${own.map(x=>`<li><button data-act="open" data-id="${esc(x.id)}"><span>${esc(x.title)}<br><small class="hint">${esc(mName(x.assigneeId))}</small></span>${stPill(x.status)}</button></li>`).join('')}</ul>`):''}
-  <div class="dvact">${files.length?`<button class="btn ${rq?'ghost':''}" data-act="pvdl">${I('download')}Baixar arquivo</button>`:''}${p&&isPlan()?`${rq&&rqs(p).length?`<button class="btn ghost" data-act="ptplan" data-id="${esc(p.id)}" data-add="1">${I('plus')}Pedir algo que não está na lista</button>`:rq&&!rqRead(p)?'':`<button class="btn ghost" data-act="ptplan" data-id="${esc(p.id)}">${I('list-plus')}Definir atividades</button>`}<button class="btn ghost" data-act="editPlan" data-id="${esc(p.id)}">${I('pen')}Editar</button>`:''}${t?`<button class="btn ghost" data-act="open" data-id="${esc(t.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div></aside></div></div>`;
+  <div class="dvact">${files.length?`<button class="btn ${rq?'ghost':''}" data-act="pvdl">${I('download')}Baixar arquivo</button>`:''}${p&&isPlan()?`${rq&&rqs(p).length?`<button class="btn ghost" data-act="ptplan" data-id="${esc(p.id)}" data-add="1">${I('plus')}Pedir algo que não está na lista</button>`:rq&&!rqRead(p)?'':`<button class="btn ghost" data-act="ptplan" data-id="${esc(p.id)}">${I('list-plus')}Definir atividades</button>`}${p.doc?`<button class="btn ghost" data-act="peedit" data-id="${esc(p.id)}">${I('notebook-pen')}Editar o texto do plano</button>`:''}<button class="btn ghost" data-act="editPlan" data-id="${esc(p.id)}">${I('pen')}${p.doc?'Turma, nome e arquivos':'Editar'}</button>`:''}${t?`<button class="btn ghost" data-act="open" data-id="${esc(t.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div></aside></div></div>`;
   o.hidden=false;drawView();icons()}
 function planItem(p){return`<div class="pitem"><div class="t"><span><span class="hint">${I(LEVEL[p.level][1])} ${esc(LEVEL[p.level][0])}${p.month?' · '+esc(MONTH[p.month]):''}</span><br><b>${esc(p.title)}</b></span>${isPlan()?`<span class="btns"><button class="btn ghost sm" data-act="newTask" data-plan="${esc(p.id)}">${I('plus')}Tarefa</button><button class="btn ghost sm" data-act="editPlan" data-id="${esc(p.id)}">${I('pen')}Editar</button></span>`:''}</div>${p.description?`<p>${esc(p.description)}</p>`:''}${filesHtml(p.files)}</div>`}
 function vTurma(){
@@ -1213,7 +1214,7 @@ async function storageUsage(){const size={};let n=0;
       if(!data||data.length<1000)break}}
   await walk('');
   const seg={},owner={};const tag=(f,sg)=>{for(const u of [f?.url,f?.thumb])if(typeof u==='string'&&u.startsWith('sb:'))owner[u.slice(3)]=sg};
-  for(const p of S.plans)for(const f of p.files||[])tag(f,p.segment);
+  for(const p of S.plans){for(const f of p.files||[])tag(f,p.segment);if(p.doc)tag({url:'sb:'+p.doc.path},p.segment)}
   for(const e of S.entries){const t=S.tasks.find(x=>x.id===e.taskId);for(const f of e.files||[])tag(f,t?.segment||'')}
   let total=0;for(const [p,b] of Object.entries(size)){total+=b;const k=owner[p]!=null?(SEG[owner[p]]?owner[p]:'outros'):'soltos';seg[k]=(seg[k]||0)+b}
   return{total,n,seg,at:Date.now()}}
@@ -1741,6 +1742,43 @@ function ptOpen(pl,left,only){if(!left&&rqs(pl).length){left=rqItems(pl,only);S.
   ptRead(f,pdfsOf(pl).map(x=>()=>fetchFile(x)))}
 function ptEdit(el){const x=S.pt?.items.find(x=>x.k===el.closest('.ptr')?.dataset.k);if(!x)return;const k=el.dataset.pt;if(k==='on'){x.on=el.checked;ptDraw(el.form||$('#ov form'));$(`.ptr[data-k="${x.k}"] input`)?.focus();return}x[k]=el.value;if(k==='who')x.whoSet=true;if(k==='due')x.dueSet=true}
 
+/* ---------- weekly plan written in the portal (editor/), saved as a normal plan with its PDF ---------- */
+let peLib=null,peNow=null;
+function loadEditor(){if(peLib)return peLib;const v='?v=1',css=document.createElement('link');css.rel='stylesheet';css.href='editor/plano-editor.css'+v;document.head.appendChild(css);
+  const js=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='editor/'+f+v;s.onload=ok;s.onerror=()=>no(new Error('Não foi possível abrir o editor. Verifique a conexão e tente de novo.'));document.head.appendChild(s)});
+  return peLib=Promise.all([loadPdfLib(),js('plano-pdf.js'),js('plano-ler.js'),js('plano-editor.js')]).catch(e=>{peLib=null;css.remove();throw e})}
+function peKit(){let cur=null;return{read:async data=>window.PlanoLer.read(data,{pdfjs:await loadPdfLib(),lines:ptLines}),detect:(seq,con)=>ptBody(seq,con),
+  home:text=>ptHome([{s:'ATIVIDADE DE CASA',y:0,h:1},...String(text||'').split('\n').filter(x=>x.trim()).map((s,i)=>({s:s.trim(),y:(i+1)*9,h:1}))]).map(s=>ptTitle(s.replace(/[.;]\s*(enviar|envie)\b.*$/i,''))),
+  /* one open document at a time; the previous one closes once its last page is drawn */
+  async canvas(bytes,n,w){const lib=await loadPdfLib();if(cur?.bytes!==bytes){const old=cur;cur={bytes,use:0,doc:lib.getDocument({data:bytes.slice()}).promise};if(old&&!old.use)old.doc.then(d=>d.destroy()).catch(()=>{})}
+    const me=cur;me.use++;try{const p=await(await me.doc).getPage(n),v=p.getViewport({scale:w/p.getViewport({scale:1}).width}),c=document.createElement('canvas');c.width=v.width;c.height=v.height;await p.render({canvasContext:c.getContext('2d',{willReadFrequently:true}),viewport:v}).promise;return c}
+    finally{if(!--me.use&&me!==cur)me.doc.then(d=>d.destroy()).catch(()=>{})}}}}
+const peDoc=async p=>{const {data,error}=await sb.storage.from('arquivos').createSignedUrls([p.doc.path],600);const u=!error&&data?.[0]?.signedUrl;if(!u)throw new Error('Não consegui abrir o texto deste plano.');const r=await fetch(u);if(!r.ok)throw new Error('Não consegui abrir o texto deste plano.');return r.json()};
+const peGrade=g=>/^Infantil\s*\d/i.test(g)?g.replace(/\D+/g,'')+' anos':g;
+function peClose(){peNow?.close();peNow=null;$('.pehost')?.remove()}
+async function peOpen(plan,b){if(!isPlan()||peNow||$('.pehost'))return;const old=b?.innerHTML;if(b){b.disabled=true;b.innerHTML=I('loader')+'Abrindo…';icons()}
+  const host=document.createElement('div');try{await loadEditor();const doc=plan?await peDoc(plan):null;if(doc&&plan.grade&&plan.grade!==doc.grade){doc.grade=plan.grade;doc.gradeName=peGrade(plan.grade);doc.seg=plan.segment}
+    closeOv();host.className='pehost';document.body.appendChild(host);const n=new Date(),late=n.getMonth()>9&&S.year===n.getFullYear(),seg=b?.dataset.seg||segDefault({}),gs=Object.keys(SEG).flatMap(s=>grades(s).map(g=>[g,peGrade(g),s]));
+    const src=plans().filter(p=>planFolder(p)==='semanal'&&p.month&&p.grade&&p.id!==plan?.id&&(p.doc||pdfsOf(p).length)).map(p=>({title:`${peGrade(p.grade)}, ${MONTH[p.month].toLowerCase()} de ${p.year}`,grade:p.grade,month:p.month,year:p.year,load:async()=>p.doc?peDoc(p):new Uint8Array(await fetchFile(pdfsOf(p)[0]).catch(()=>{throw new Error('Não consegui abrir o PDF deste plano. Escolha outro ou comece em branco.')}))}));
+    const g0=gs.find(g=>g[0]===b?.dataset.grade)||gs.find(g=>g[2]===seg)||gs[0];
+    peNow=window.PlanoEditor.open(host,{kit:peKit(),scroller:host,sources:src,grades:gs,seg:g0[2],grade:g0[0],month:Math.max(2,(n.getMonth()+1)%12+1),year:S.year+(late?1:0),store:`${S.uid||''}:${plan?.id||'novo'}`,plan:doc,
+      exists:(g,y,m)=>S.plans.some(p=>p.grade===g&&p.year===y&&p.month===m&&planFolder(p)==='semanal'),exit:()=>{peClose();if(plan)pvOpen('plan',plan.id)},done:(d,out)=>peSave(d,out,plan)})}
+  catch(e){host.remove();toast(e.message||String(e))}finally{if(b?.isConnected){b.disabled=false;b.innerHTML=old;icons()}}}
+/* activities already asked, matched or added by hand keep their state when the plan is edited */
+function peReqs(rows,old){const left=[...old],out=rows.map(r=>{const k=ptKey(r.t),i=left.findIndex(q=>q.src==='doc'&&!!q.home===r.home&&ptKey(q.dt||q.t)===k&&q.d===r.d),j=i>=0?i:left.findIndex(q=>q.src==='doc'&&!!q.home===r.home&&ptKey(q.dt||q.t)===k);
+    return j>=0?{...left.splice(j,1)[0],d:r.d}:{id:nid('q'),t:r.t,d:r.d,home:r.home,st:'falta',refs:[],note:'',src:'doc'}});
+  return[...out,...left.filter(q=>q.src!=='doc'||q.taskId||q.st!=='falta'||(q.refs||[]).length)].sort((a,b)=>String(a.d).localeCompare(String(b.d)))}
+async function peSave(d,out,plan){const m=me();if(!m||!isPlan())throw new Error('Você não tem permissão para salvar planejamentos.');const now=Date.now(),old=plan?S.plans.find(p=>p.id===plan.id):null;if(plan&&!old)throw new Error('Este plano foi apagado por outra pessoa.');
+  const id=old?.id||nid('p'),name=`Plano Semanal - ${peGrade(d.grade)} - ${MONTH[d.m]} ${d.y}.pdf`,rnd=now.toString(36)+'-'+Math.random().toString(36).slice(2,8),dir=`u/${d.y}/`,up=async(path,body,type)=>{const {error}=await sb.storage.from('arquivos').upload(path,body,{contentType:type,upsert:false});if(error)throw new Error('O envio falhou: '+(error.message||'sem conexão')+'.')};
+  const pdf=dir+rnd+'-plano-semanal.pdf',txt=dir+rnd+'-plano-semanal.json';await up(pdf,new Blob([out.bytes],{type:'application/pdf'}),'application/pdf');await up(txt,new Blob([JSON.stringify(d)],{type:'application/json'}),'application/json');
+  let th=null;try{th=await upThumb(await renderThumb(out.bytes.slice()))}catch(e){}
+  const file={kind:'asset',name,path:pdf,url:'sb:'+pdf,type:'application/pdf',size:out.bytes.length,...(th?{thumb:th}:{})},files=old?[file,...(old.files||[]).filter(f=>f.path!==old.doc?.pdf)]:[file];
+  const data={files,doc:{path:txt,pdf,v:1},reqs:peReqs(out.rows,rqs(old)),reqsRead:true,updatedAt:now,...(old?{}:{folder:'semanal',level:'mensal',sub:'',title:`Plano Semanal – ${peGrade(d.grade)} – ${MONTH[d.m]}`,segment:d.seg,grade:d.grade,year:d.y,month:d.m,bimester:MBIM[d.m],description:'',createdBy:m.id,createdAt:now})};
+  if(!await save('plans/'+id,data,old?'update':undefined))throw new Error('O plano não foi salvo.');
+  queueSign();if(S.year!==d.y){S.year=d.y;S.yearPicked=true;try{sessionStorage.setItem('genebra-year',d.y)}catch(e){}render()}
+  const n=rqItems({...old,...data,id}).length,t=old?old.title:data.title;setTimeout(()=>{peClose();doneOv(old?'Mudanças salvas':'Plano salvo no portal',`<b>${esc(t)}</b> já está em Planejamento, com o PDF pronto${old?'':` para os professores de ${esc(peGrade(d.grade))}`}. ${n?`Falta pedir <b>${plural(n,'atividade','atividades')}</b> aos professores.`:'Ele não tem atividade nova para pedir.'}`,
+    [n?finBtn('Escolher os professores','user-plus','ptplan',`data-id="${id}"`,'big'):'',finBtn('Ver o plano','file-text','pvopen',`data-k="plan" data-id="${id}"`),finBtn('Concluir por agora','check','close')])},0)}
+
 /* ---------- what each plan asks for: done, partial, with a teacher, missing ---------- */
 const RQ={falta:['Falta fazer','circle-dashed','faltam'],parcial:['Parcial','circle-dot','parciais'],prof:['Com o professor','user','com o professor'],ok:['Feito','circle-check','feitos']};
 const RQK=Object.keys(RQ);
@@ -1959,6 +1997,7 @@ document.addEventListener('click',async e=>{
   else if(/^rq/.test(a))await rqAct(a,b,id)
   else if(a==='ptadd'){(S.pt=S.pt||{items:[],read:''}).items.push(ptNew());const f=b.form;ptDraw(f);const l=[...f.querySelectorAll('.ptr.on [data-pt=title]')].find(x=>!x.value);l?.focus()}
   else if(a==='ptdel'){const f=b.form;S.pt.items=S.pt.items.filter(x=>x.k!==id&&x.k!==b.dataset.k);ptDraw(f)}
+  else if(a==='pewrite')peOpen(null,b);else if(a==='peedit')peOpen(planOf(id),b)
   else if(a==='editPlan')openWiz(planForm(planOf(id)));
   else if(a==='delPlan')confirmOv('O planejamento será excluído. As tarefas ligadas a ele continuam.','delPlanOk',id);
   else if(a==='delPlanOk'){if(await save('plans/'+id,null,'delete')){closeOv();toast('Planejamento excluído')}}
