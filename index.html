@@ -721,6 +721,24 @@ details.step .gchev{width:20px;height:20px;color:var(--mut);transition:transform
   .file div{flex-basis:calc(100% - 60px)}.file .btns{width:100%;padding-left:52px}.file .btns .btn{flex:1}.row2{grid-template-columns:1fr}.segtabs{overflow-x:auto;scrollbar-width:none}.segtabs button{white-space:nowrap;padding:10px}
   #toast{width:max-content;max-width:calc(100vw - 28px)}
 }
+#ptBox{display:grid;gap:12px}.ptw{display:grid;gap:8px}.ptw h4{margin:8px 0 0}.ptr{border:1px solid light-dark(#cfd5df,#34405e);border-radius:10px;background:var(--paper)}.ptr.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pth{display:flex;gap:12px;align-items:center;min-height:48px;padding:10px 14px;margin:0;font-weight:400}label.pth{cursor:pointer}.pth>span{min-width:0;flex:1}.pth b{display:block;font-weight:600;overflow-wrap:anywhere}.pth>b{display:flex;gap:8px;align-items:center;flex:1}.pth small{color:var(--mut);font-size:14px}.pth input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--accent)}
+.ptb,.ptall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ptb{padding:4px 14px 14px}.ptb label,.ptall label{display:grid;gap:5px;font-size:14px;font-weight:600;margin:0}.ptb label>*,.ptall label>*{font-weight:400;width:100%;min-width:0;min-height:44px}.ptb .w{grid-column:1/-1}
+.ptall{padding:12px 14px;border-radius:8px;background:var(--tint);align-items:end}.ptall>b{align-self:center;font-weight:600}.ptadd{justify-self:start}
+.ptw8{list-style:none;margin:18px 0;padding:0;display:grid;gap:8px;text-align:left}.ptw8 li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:10px}.ptw8 li>span{flex:1;min-width:140px}.ptw8 b,.ptw8 small{display:block}.ptw8 small{color:var(--mut)}
+.dvt{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.dvt button{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;width:100%;min-height:44px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:none;color:inherit;font:inherit}
+@media(max-width:640px){.ptb,.ptall{grid-template-columns:1fr 1fr}.ptall>b,.ptb label:nth-of-type(4){grid-column:1/-1}}
+.q-falta{--q:light-dark(#c4302b,#ff8a80)}.q-parcial{--q:light-dark(#b57400,#ffc247)}.q-prof{--q:light-dark(#1c55a6,#8fb4ff)}.q-ok{--q:light-dark(#1f7a4d,#63d297)}
+.rqbar{display:flex;gap:2px;height:8px;border-radius:99px;overflow:hidden;background:var(--line)}.rqbar i{background:var(--q);min-width:3px}
+.dvgrid.rqw{grid-template-columns:minmax(0,1fr) minmax(360px,440px)}.dvside h4.q-falta,.dvside h4.q-parcial,.dvside h4.q-prof,.dvside h4.q-ok{margin:18px 0 8px;font-size:15px;color:var(--q)}
+.rqs{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin:0 0 8px}.rqs b{font-size:17px}.rqs span{color:var(--mut);font-size:15px}.rqgo{width:100%;margin:14px 0 0}.rqc{margin:14px 0 0;border:0;gap:6px;overflow:visible;background:none}.rqc button,.rqc button:last-child{border:1px solid var(--line);border-radius:8px;background:var(--paper);min-height:40px}.dvside .rq0{margin:0 0 14px;font-size:15px}
+.dvside h4 .count{margin-left:8px}.rql{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rq{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:12px;border:1px solid var(--line);border-left:4px solid var(--q);border-radius:8px;background:var(--paper)}.rq>svg.lucide{color:var(--q);width:20px;height:20px;margin-top:2px}.rq b{font-weight:600;overflow-wrap:anywhere}.rq small{display:block;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.rqa{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:8px}.rqa .btn{max-width:100%;white-space:normal;text-align:left}.rqa .linkbtn{min-height:40px}.rqf{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}.rqf label{display:grid;gap:6px;font-size:14px;font-weight:600}.rqf select{width:100%;min-width:0;min-height:44px}
+.rqtop{padding:18px 20px;margin-bottom:26px}.rqleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14px;color:var(--mut)}.rqleg i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--q);margin-right:7px}
+.rqg{margin:0 0 26px}.rqg h3{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:0 0 10px}.rqg h3 span{font:400 15px/1.3 "Source Sans 3",sans-serif;color:var(--mut)}.rqm{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.rqm button{display:grid;gap:5px;align-content:start;text-align:left;min-height:96px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:inherit;font:inherit;cursor:pointer}.rqm button:hover,.rqstrip:hover{border-color:var(--accent)}.rqm small{color:var(--mut);font-size:14px}
+.rqstrip{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(120px,1fr) auto;gap:8px 22px;align-items:center;width:100%;margin:0 0 20px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:inherit;font:inherit;text-align:left;cursor:pointer}.rqstrip small{display:block;color:var(--mut);font-size:15px}.rqstrip .go{display:flex;gap:4px;align-items:center;color:var(--accent);font-weight:600}
+.pcard .rqbar{margin-top:8px}.pcard .rqn{display:block;margin-top:5px;font-size:14px;color:var(--mut)}
+@media(max-width:1000px){.dvgrid.rqw{grid-template-columns:minmax(0,1fr) 340px}}@media(max-width:860px){.dvgrid.rqw{grid-template-columns:1fr}.dvgrid.rqw .vbox{max-height:52dvh}.rqstrip{grid-template-columns:1fr}.rqm{grid-template-columns:1fr 1fr}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <header class="top">
@@ -1047,8 +1065,8 @@ function vFolder(){const {seg,k}=S.folder;if(!FOLD[k]||!SEGFOLD[seg])return S.fo
   ${gl.filter(Boolean).length>1?`<div class="gchips" role="group" aria-label="Filtrar por turma"><button data-act="fgr" data-grade="" aria-pressed="${!gsel}">Todas as turmas</button>${gl.filter(Boolean).map(g=>`<button data-act="fgr" data-grade="${esc(g)}" aria-pressed="${gsel===g}">${esc(g)}</button>`).join('')}</div>`:''}
   ${groups.length?groups.map(g=>`<section class="fgroup"><h3>${esc(g.title)}<span class="count">${g.ps.length+g.ts.length}</span></h3><div class="items">${g.ps.map(planRow).join('')}${g.ts.map(t=>itemHtml(t)).join('')}</div></section>`).join(''):`<p class="empty">${I('folder-open','big')}<br>Esta pasta ainda está vazia${gsel?' para '+esc(gsel):''}.${add?'<br>Use o botão acima para adicionar.':''}</p>`}`}
 /* ---------- Planejamento visual: galeria com miniaturas, filtros e visualização ---------- */
-const PVM={pastas:['Pastas','folder'],turmas:['Turmas','users'],bimestres:['Bimestres','calendar-range']};
-const PV=()=>{if(!S.pv)S.pv={mode:LS.get('genebra-pvmode')||'pastas',seg:'',f:'',g:'',b:-1};if(!PVM[S.pv.mode])S.pv.mode='pastas';return S.pv};
+const PVM={pastas:['Pastas','folder'],turmas:['Turmas','users'],bimestres:['Bimestres','calendar-range'],feito:['Feito e falta','list-checks']};
+const PV=()=>{if(!S.pv)S.pv={mode:LS.get('genebra-pvmode')||'pastas',seg:'',f:'',g:'',b:-1};if(!PVM[S.pv.mode]||(S.pv.mode==='feito'&&!isPlan()))S.pv.mode='pastas';return S.pv};
 const firstFile=fs=>(fs||[]).find(f=>f&&f.kind!=='ref'&&(safeUrl(f.url)||String(f.url||'').startsWith('sb:')))||null;
 function pvItems(seg){const out=[];
   for(const p of plans().filter(p=>p.year===S.year&&p.segment===seg))out.push({t:'plan',id:p.id,title:p.title,sub:p.sub||'',grade:p.grade||'',bim:p.bimester||(p.month?MBIM[p.month]:0)||0,month:p.month||0,folder:planFolder(p),file:firstFile(p.files),nf:(p.files||[]).length,o:p});
@@ -1064,7 +1082,7 @@ function thumbHtml(it){const f=it.file,u=thumbOf(f),ic=FOLD[it.folder]?.ic||'fil
   if(f&&isAudio(f))return`<span class="th ph">${I('music')}<small>Áudio${it.nf>1?' · '+it.nf+' faixas':''}</small></span>`;
   return`<span class="th ph" ${can?`data-gen="${esc(it.t)}:${esc(it.id)}"`:''}>${I(f?(f.kind==='link'?'link':ic):'file-x')}<small>${f?(f.kind==='link'?'Link':can?'Gerando prévia…':'Arquivo'):'Sem arquivo'}</small></span>`}
 function pvCard(it,seg){const F=FOLD[it.folder];
-  return`<button class="pcard" data-act="pvopen" data-k="${it.t}" data-id="${esc(it.id)}">${thumbHtml(it)}<span class="pc"><b>${esc(it.title)}</b><span class="pm"><span>${I(F?.ic||'folder')}${esc(fLabel(it.folder,seg))}</span><span>${I('school')}${esc(it.grade||'Todas as turmas')}</span>${it.month?`<span>${I('calendar')}${esc(MONTH[it.month])}</span>`:it.bim?`<span>${I('calendar')}${it.bim}º bim</span>`:''}</span>${it.t==='task'?stDot(it.status):''}</span></button>`}
+  return`<button class="pcard" data-act="pvopen" data-k="${it.t}" data-id="${esc(it.id)}">${thumbHtml(it)}<span class="pc"><b>${esc(it.title)}</b><span class="pm"><span>${I(F?.ic||'folder')}${esc(fLabel(it.folder,seg))}</span><span>${I('school')}${esc(it.grade||'Todas as turmas')}</span>${it.month?`<span>${I('calendar')}${esc(MONTH[it.month])}</span>`:it.bim?`<span>${I('calendar')}${it.bim}º bim</span>`:''}</span>${it.t==='task'?stDot(it.status):isPlan()&&rqs(it.o).length?(c=>rqBar(c)+`<span class="rqn">${c.ok} de ${c.n} feitos</span>`)(rqCount([it.o])):''}</span></button>`}
 function tile(act,val,label,ic,items,sub){if(!items.length){S.pvEmpty.push([act,val,label]);return''}const th=items.filter(x=>thumbOf(x.file)).slice(0,3);
   return`<button class="ptile ${items.length?'':'empty0'}" data-act="pvset" data-d="${act}" data-v="${esc(val)}"><span class="tthumbs">${th.length?th.map(x=>`<img src="${esc(thumbOf(x.file))}" alt="">`).join(''):`<span class="tic">${I(ic)}</span>`}</span><span class="tt"><b>${esc(label)}</b><small>${items.length?items.length+' '+(items.length>1?'arquivos':'arquivo'):'Vazio'}${sub?' · '+sub:''}</small></span></button>`}
 function chipRow(d,cur,opts,label,cnt){const isAll=d==='b'?cur<0:!cur;if(opts.length<2&&isAll)return'';
@@ -1076,10 +1094,11 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
   const items=all.filter(flt).sort(pvSort(seg));
   const head=`<div class="bar"><h2>Planejamento ${S.year}</h2>${yearSel()}${isPlan()?`<button class="btn" data-act="newPlan" data-seg="${seg}" data-grade="${esc(pv.g)}" data-level="${esc(FOLD[pv.f]?.plan||'')}">${I('file-plus-2')}Adicionar planejamento</button><button class="btn ghost" data-act="newTask" data-seg="${seg}" data-grade="${esc(pv.g)}" data-kind="${esc(FOLD[pv.f]?.kind||'')}">${I('user-plus')}Pedir atividade</button>`:''}</div>
   ${segs.length>1?`<div class="segtabs" role="tablist">${segs.map(s=>`<button role="tab" data-act="pvset" data-d="seg" data-v="${s}" aria-selected="${s===seg}">${I('school')}${esc(SEG[s])}</button>`).join('')}</div>`:''}
-  <div class="pvbar"><div class="seg2" role="group" aria-label="Ver por"><span class="fl">Ver por</span>${Object.entries(PVM).map(([k,[l,ic]])=>`<button data-act="pvmode" data-m="${k}" aria-pressed="${pv.mode===k}">${I(ic)}${l}</button>`).join('')}</div><input type="search" id="pvq" placeholder="Buscar pelo nome" value="${esc(S.pvq||'')}"></div>`;
+  <div class="pvbar"><div class="seg2" role="group" aria-label="Ver por"><span class="fl">Ver por</span>${Object.entries(PVM).filter(([k])=>k!=='feito'||isPlan()).map(([k,[l,ic]])=>`<button data-act="pvmode" data-m="${k}" aria-pressed="${pv.mode===k}">${I(ic)}${l}</button>`).join('')}</div><input type="search" id="pvq" placeholder="Buscar pelo nome" value="${esc(S.pvq||'')}"></div>`;
   const q=(S.pvq||'').trim().toLowerCase();
   if(q){const hit=all.filter(x=>x.title.toLowerCase().includes(q)).sort(pvSort(seg));S.pvList=hit.map(x=>x.t+':'+x.id);
     return head+`<p class="sub">${hit.length} resultado${hit.length===1?'':'s'} para “${esc(S.pvq)}”</p><div class="pgrid">${hit.map(x=>pvCard(x,seg)).join('')||'<p class="empty">Nada encontrado.</p>'}</div>`}
+  if(pv.mode==='feito')return head+rqYear(seg);
   // landing tiles for the main dimension
   const main=pv.mode==='pastas'?'f':pv.mode==='turmas'?'g':'b';
   const mainSet=main==='b'?pv.b>=0:!!pv[main];
@@ -1087,7 +1106,7 @@ function vPlanejamento(){const pv=PV(),segs=segsShown();if(!segs.includes(pv.seg
     if(main==='f')tiles=fk.map(k=>tile('f',k,fLabel(k,seg),FOLD[k].ic,all.filter(x=>x.folder===k),'')).join('');
     if(main==='g')tiles=[...gs.map(g=>tile('g',g,g,'users',all.filter(x=>x.grade===g),'')),...(all.some(x=>!x.grade)?[tile('g','__','Documentos de todas as turmas','layers',all.filter(x=>!x.grade),'')]:[])].join('');
     if(main==='b')tiles=[1,2,3,4].map(b=>tile('b',b,b+'º bimestre','calendar',all.filter(x=>x.bim===b),[...new Set(all.filter(x=>x.bim===b&&x.month).map(x=>MONTH[x.month].slice(0,3)))].join(' · '))).join('')+tile('b',0,'Ano todo','map',all.filter(x=>!x.bim),'progressões e guias');
-    return head+(tiles?`<div class="ptiles">${tiles}</div>`:`<div class="blank">${I('folder-open','big')}<b>Nada em ${S.year} ainda</b><p>${isPlan()?'Adicione o primeiro planejamento deste segmento.':'Quando o planejamento for publicado, ele aparece aqui.'}</p></div>`)+(S.pvEmpty.length?`<p class="vaz">Ainda vazias: ${S.pvEmpty.map(([d,v,l])=>`<button class="linkbtn" data-act="pvset" data-d="${d}" data-v="${esc(v)}">${esc(l)}</button>`).join(', ')}</p>`:'')}
+    return head+rqStrip(seg)+(tiles?`<div class="ptiles">${tiles}</div>`:`<div class="blank">${I('folder-open','big')}<b>Nada em ${S.year} ainda</b><p>${isPlan()?'Adicione o primeiro planejamento deste segmento.':'Quando o planejamento for publicado, ele aparece aqui.'}</p></div>`)+(S.pvEmpty.length?`<p class="vaz">Ainda vazias: ${S.pvEmpty.map(([d,v,l])=>`<button class="linkbtn" data-act="pvset" data-d="${d}" data-v="${esc(v)}">${esc(l)}</button>`).join(', ')}</p>`:'')}
   // crumbs + secondary chips + grouped gallery
   const fLab=pv.f?fLabel(pv.f,seg):'',gLab=pv.g==='__'?'Todas as turmas':pv.g,bLab=pv.b<0?'':pv.b?pv.b+'º bimestre':'Ano todo';
   const crumb=`<nav class="crumbs"><button class="back" data-act="pvset" data-d="${main}" data-v="${main==='b'?-1:''}">${I('arrow-left')}${pv.mode==='pastas'?'Todas as pastas':pv.mode==='turmas'?'Todas as turmas':'Todos os bimestres'}</button>${I('chevron-right')}<b>${esc(main==='f'?fLab:main==='g'?gLab:bLab)}</b></nav>`;
@@ -1135,12 +1154,14 @@ function pvOpen(k,id){let it,seg;const p=k==='plan'?planOf(id):null,t=k==='task'
   const list=S.pvList||[],pos=list.indexOf(S.pvCur),prev=pos>0?list[pos-1]:'',next=pos>=0&&pos<list.length-1?list[pos+1]:'';
   const o=$('#ov');o.className='ov view dv';
   const info=[[FOLD[it.folder]?.ic||'folder','Pasta',fLabel(it.folder,seg)],['school','Turma',it.grade||'Todas as turmas'],it.month?['calendar','Mês',MONTH[it.month]]:null,it.bim?['calendar-range','Bimestre',it.bim+'º bimestre']:['map','Período','Ano todo'],['layers','Segmento',SEG[seg]],t?['user','Professor(a)',mName(t.assigneeId)]:null].filter(Boolean);
-  const desc=p?p.description:t.instructions;
+  const desc=p?p.description:t.instructions,rq=!!p&&isPlan()&&(it.folder==='semanal'||rqs(p).length>0);S.rqOpen=null;S.rqF='';
+  const infoHtml=`<dl class="dvinfo">${info.map(([ic,l,v])=>`<div><dt>${I(ic)}${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`,own=p&&isPlan()?sorted(tasks().filter(x=>x.planId===p.id),'dueDate'):[];
   o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(it.title)}"><div class="vhead">${prev?`<button class="btn ghost sm" data-act="pvnav" data-to="${esc(prev)}" aria-label="Anterior">${I('chevron-left')}</button>`:''}<h2>${esc(it.title)}</h2>${next?`<button class="btn ghost sm" data-act="pvnav" data-to="${esc(next)}" aria-label="Próximo">${I('chevron-right')}</button>`:''}${pos>=0?`<span class="hint">${pos+1} de ${list.length}</span>`:''}<button class="x" data-act="close" aria-label="Fechar">${I('x')}</button></div>
-  <div class="dvgrid"><div class="dvmain"><div id="vbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
-  <aside class="dvside">${t?`<div style="margin-bottom:10px">${stPill(t.status)}</div>`:''}<dl class="dvinfo">${info.map(([ic,l,v])=>`<div><dt>${I(ic)}${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+  <div class="dvgrid ${rq?'rqw':''}"><div class="dvmain"><div id="vbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
+  <aside class="dvside">${t?`<div style="margin-bottom:10px">${stPill(t.status)}</div>`:''}${rq?`<div id="rqBox">${rqPanel(p)}</div><details class="alt"><summary>${I('info')}Dados do planejamento</summary>${infoHtml}</details>`:infoHtml}
   ${desc?`<div class="dvdesc"><h4>${t?'Orientações':'Observações'}</h4><p>${esc(desc)}</p></div>`:''}
-  <div class="dvact">${files.length?`<button class="btn" data-act="pvdl">${I('download')}Baixar arquivo</button>`:''}${p&&isPlan()?`<button class="btn ghost" data-act="newTask" data-plan="${esc(p.id)}">${I('user-plus')}Pedir atividade com base neste</button><button class="btn ghost" data-act="editPlan" data-id="${esc(p.id)}">${I('pen')}Editar</button>`:''}${t?`<button class="btn ghost" data-act="open" data-id="${esc(t.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div></aside></div></div>`;
+  ${own.length?(l=>rq?`<details class="alt"><summary>${I('files')}Arquivos e tarefas ligados a este plano (${own.length})</summary>${l}</details>`:`<div class="dvdesc"><h4>Atividades deste planejamento</h4>${l}</div>`)(`<ul class="dvt">${own.map(x=>`<li><button data-act="open" data-id="${esc(x.id)}"><span>${esc(x.title)}<br><small class="hint">${esc(mName(x.assigneeId))}</small></span>${stPill(x.status)}</button></li>`).join('')}</ul>`):''}
+  <div class="dvact">${files.length?`<button class="btn ${rq?'ghost':''}" data-act="pvdl">${I('download')}Baixar arquivo</button>`:''}${p&&isPlan()?`${rq&&rqs(p).length?`<button class="btn ghost" data-act="ptplan" data-id="${esc(p.id)}" data-add="1">${I('plus')}Pedir algo que não está na lista</button>`:rq&&!rqRead(p)?'':`<button class="btn ghost" data-act="ptplan" data-id="${esc(p.id)}">${I('list-plus')}Definir atividades</button>`}<button class="btn ghost" data-act="editPlan" data-id="${esc(p.id)}">${I('pen')}Editar</button>`:''}${t?`<button class="btn ghost" data-act="open" data-id="${esc(t.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:''}</div></aside></div></div>`;
   o.hidden=false;drawView();icons()}
 function planItem(p){return`<div class="pitem"><div class="t"><span><span class="hint">${I(LEVEL[p.level][1])} ${esc(LEVEL[p.level][0])}${p.month?' · '+esc(MONTH[p.month]):''}</span><br><b>${esc(p.title)}</b></span>${isPlan()?`<span class="btns"><button class="btn ghost sm" data-act="newTask" data-plan="${esc(p.id)}">${I('plus')}Tarefa</button><button class="btn ghost sm" data-act="editPlan" data-id="${esc(p.id)}">${I('pen')}Editar</button></span>`:''}</div>${p.description?`<p>${esc(p.description)}</p>`:''}${filesHtml(p.files)}</div>`}
 function vTurma(){
@@ -1490,7 +1511,9 @@ function wzCheck(f,i){const E=f.elements;
   if(f.id==='fPlan'){
     if(i===0){const has=E.files.files.length||E.links.value.trim()||f.querySelector('[name=keep]:checked');if(!has&&!f.dataset.id)return'Escolha o arquivo do planejamento ou cole um link.';if(!E.title.value.trim())return'Dê um nome ao planejamento.'}
     if(i===1&&!f.querySelector('[name=folder]:checked'))return'Escolha a pasta.';
-    if(i===2){const k=wzVal(f,'folder');if(k==='semanal'&&!f.querySelector('[name=month]:checked')?.value)return'Escolha o mês deste plano.';if(k==='bim'&&!f.querySelector('[name=bimester]:checked'))return'Escolha o bimestre.'}}
+    if(i===2){const k=wzVal(f,'folder');if(k==='semanal'&&!f.querySelector('[name=month]:checked')?.value)return'Escolha o mês deste plano.';if(k==='bim'&&!f.querySelector('[name=bimester]:checked'))return'Escolha o bimestre.'}
+    if(i===3&&!f.dataset.id)return ptBad()}
+  if(f.id==='fPT'&&i===0)return ptOn().length?ptBad():'Marque ou acrescente pelo menos uma atividade.';
   if(f.id==='fTask'){
     if(i===0&&!E.title.value.trim())return'Escreva um nome para a atividade.';
     if(i===1&&!f.querySelector('[name=assigneeId]:checked'))return'Escolha o professor.'}
@@ -1499,13 +1522,14 @@ function wzGo(f,i){const last=Number(f.dataset.last),ed=!!f.dataset.id;i=Math.ma
   for(const s of f.querySelectorAll('.wzs'))s.hidden=Number(s.dataset.i)!==i;
   for(const b of f.querySelectorAll('.wzt button')){const n=Number(b.dataset.i);b.parentElement.classList.toggle('done',n<i);if(n===i){b.setAttribute('aria-current','step');b.disabled=false}else b.removeAttribute('aria-current');if(n<i)b.disabled=false}
   f.querySelector('[data-act=wzback]').hidden=i===0;f.querySelector('[data-act=wznext]').hidden=i===last;f.querySelector('.wzf button:not([type=button])').hidden=!ed&&i!==last;
-  if(f.id==='fTask'&&i===2)planPick(f);if(i===last)wzReview(f);
+  if(f.id==='fTask'&&i===2)planPick(f);if(f.id==='fPlan'&&i===3&&i!==last)ptDraw(f);if(i===last)wzReview(f);
   const sh=f.closest('.sheet');if(sh)sh.scrollTop=0;$('#ov').scrollTop=0;f.querySelector(`.wzs[data-i="${i}"] h2`)?.focus({preventScroll:true});icons()}
 function wzNext(f,to){const cur=Number(f.dataset.i);to=to??cur+1;for(let i=cur;i<to;i++){const e=wzCheck(f,i);if(e){if(i!==cur)wzGo(f,i);wzErr(f,e);return false}}wzGo(f,to);return true}
-function wzReview(f){const box=f.querySelector('.wzr');if(!box)return;const E=f.elements,rows=[],add=(i,l,v)=>rows.push([i,l,v||'—']);const g=wzVal(f,'grade'),seg=wzVal(f,'segment'),b=wzVal(f,'bimester');
+function wzReview(f){const box=f.querySelector('.wzr');if(!box)return;const E=f.elements,rows=[],add=(i,l,v)=>rows.push([i,l,v||'—']),acts=i=>ptOn().forEach((x,n,a)=>add(i,'Atividade'+(a.length>1?' '+(n+1):''),x.title.trim()+' ('+ptWhat(x)+')'));const g=wzVal(f,'grade'),seg=wzVal(f,'segment'),b=wzVal(f,'bimester');
   if(f.id==='fPlan'){const k=wzVal(f,'folder'),mo=Number(f.querySelector('[name=month]:checked')?.value)||0,old=S.plans.find(p=>p.id===f.dataset.id);
     const fs=[...[...f.querySelectorAll('[name=keep]:checked')].map(x=>old?.files?.[x.value]?.name),...[...E.files.files].map(x=>x.name),...E.links.value.split(/\s+/).filter(Boolean).map(()=>'Link externo')].filter(Boolean);
-    add(0,'Nome',E.title.value.trim());add(0,'Arquivo',fs.join(', ')||'Sem arquivo');add(1,'Pasta',fLabel(k,seg)+' · '+SEG[seg]);add(2,'Turma',g?gradeLabel(g):'Todas as turmas');add(2,'Quando',[k==='bim'?b+'º bimestre':MONTH_FOLDS.includes(k)&&mo?MONTH[mo]:MONTH_FOLDS.includes(k)?'':'Ano todo',wzVal(f,'year')].filter(Boolean).join(' de '))}
+    add(0,'Nome',E.title.value.trim());add(0,'Arquivo',fs.join(', ')||'Sem arquivo');add(1,'Pasta',fLabel(k,seg)+' · '+SEG[seg]);add(2,'Turma',g?gradeLabel(g):'Todas as turmas');add(2,'Quando',[k==='bim'?b+'º bimestre':MONTH_FOLDS.includes(k)&&mo?MONTH[mo]:MONTH_FOLDS.includes(k)?'':'Ano todo',wzVal(f,'year')].filter(Boolean).join(' de '));if(!f.dataset.id){ptFill(f);ptOn().length?acts(3):add(3,'Atividades','Nenhuma por enquanto')}}
+  else if(f.id==='fPT')acts(0);
   else{const p=planOf(E.planId.value),d=E.dueDate.value;add(0,'Atividade',E.title.value.trim()+' ('+KIND[wzVal(f,'kind')]+')');add(1,'Professor(a)',mName(wzVal(f,'assigneeId')));add(1,'Turma',(g?gradeLabel(g):'Todas as turmas')+' · '+SEG[seg]+(E.unit.value?' · '+UNIT[E.unit.value]:''));
     add(2,'Prazo',d?new Date(d+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}):'Sem prazo');add(2,'Período',[b?b+'º bimestre':'',wzVal(f,'year')].filter(Boolean).join(' de '));add(2,'Orientações',E.instructions.value.trim()||'Nenhuma');add(2,'Planejamento anexado',p?p.title:'Nenhum')}
   box.innerHTML=rows.map(([i,l,v])=>`<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd><button type="button" class="linkbtn" data-act="wzgo" data-i="${i}" aria-label="Alterar ${esc(l.toLowerCase())}">Alterar</button></div>`).join('')}
@@ -1549,6 +1573,7 @@ function planForm(p,pre){p=p||{};pre=pre||{};const seg=p.segment||segDefault(pre
     <div class="whenb" ${k==='bim'?'':'hidden'}><h4>Bimestre</h4><div class="ochips">${bimChips(p.bimester||pre.bim)}</div></div>
     <p class="hint whena" ${MONTH_FOLDS.includes(k)||k==='bim'?'hidden':''}>Este tipo de documento vale para o ano todo.</p>
     <h4>Ano letivo</h4><div class="ochips">${yearChips(p.year)}</div>${p.sub?`<input type="hidden" name="sub" value="${esc(p.sub)}">`:''}`},
+  ...(p.id?[]:[{l:'Atividades',q:'Quais atividades os professores vão criar?',h:'Opcional. Cada uma vira uma tarefa para o professor que você escolher.',b:'<div id="ptBox"></div>'}]),
   {l:'Conferir',q:'Está tudo certo?',b:`<dl class="wzr"></dl><label class="fl1">Recado para os professores (opcional)<textarea name="description" rows="3" placeholder="Ex.: Unit 7, Formativa 4 no dia 07/10.">${esc(p.description)}</textarea></label>`}])}
 const TASK_KINDS=['atividade','homework','jogo','flashcards','formativa','somativa','teste','revisao','fonico','projeto','outro'];
 const KIC={atividade:'pencil-ruler',homework:'house',jogo:'dices',flashcards:'layers',formativa:'clipboard-check',somativa:'file-check-2',teste:'clipboard-list',revisao:'rotate-ccw',fonico:'audio-lines',projeto:'lightbulb',outro:'file',aula:'presentation'};
@@ -1574,6 +1599,155 @@ function taskForm(t,pre){t=t||{};pre=pre||{};const pl=planOf(t.planId||pre.plan)
     <label class="fl1">Planejamento para o professor consultar<select name="planId"><option value="">Nenhum</option>${pl?`<option value="${esc(pl.id)}" selected>${esc(pl.title)}</option>`:''}</select></label>
     <h4>Bimestre</h4><div class="ochips">${bimChips(bim)}</div><h4>Ano letivo</h4><div class="ochips">${yearChips(t.year||pl?.year)}</div>`},
   {l:'Conferir',q:t.id?'Está tudo certo?':'Podemos enviar o pedido?',b:`<dl class="wzr"></dl>`}])}
+/* ---------- reads the plan PDF and lists the materials it asks for ---------- */
+const PT_KIND=[[/\bbingo\b|\bjogo\b/i,'jogo'],[/\bflash ?cards?\b/i,'flashcards'],[/\bformativa\b/i,'formativa'],[/\bsomativa\b|\bprova\b/i,'somativa'],[/\breview sheet\b|\brevis[aã]o\b/i,'revisao'],[/\btest\b|\bteste\b/i,'teste'],[/\bproject\b|\bprojeto\b/i,'projeto'],[/special sounds?|vowel|\bcvc\b|\bblends?\b|phonics|rhym|\brima|beginning sounds?/i,'fonico']];
+const ptKind=(s,d)=>PT_KIND.find(([r])=>r.test(s))?.[1]||d;
+const ptKey=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\b(goal|worksheets?|activity|atividade|about|on|the|a|an|for|de|do|da)\b/g,' ').replace(/[^a-z0-9]+/g,' ').trim();
+/* text pieces of one zone, as lines from top to bottom */
+function ptLines(its){const ls=[];for(const t of [...its].sort((a,b)=>a.y-b.y||a.x-b.x)){const l=ls.find(l=>Math.abs(l.y-t.y)<t.h*.45);l?l.t.push(t):ls.push({y:t.y,h:t.h,t:[t]})}
+  return ls.sort((a,b)=>a.y-b.y).map(l=>{let s='',end=null;for(const t of l.t.sort((a,b)=>a.x-b.x)){s+=(end!=null&&t.x-end>t.h*.12&&!/\s$/.test(s)?' ':'')+t.s;end=t.x+t.w}return{y:l.y,h:l.h,s:s.replace(/\s+/g,' ').trim()}}).filter(l=>l.s)}
+const PT_HEAD=/^(ATIVIDADES? DE CASA|HOMEWORK$|COMO AVALIAR|APLICA[ÇC][ÃA]O|OBSERVA[ÇC][ÕO]ES|ROTINA|INSPIRE|DATAS? IMPORTANTES?|LEMBRETES?)/i;
+/* the homework box also carries reminders and book pages, which nobody has to make */
+const PT_SKIP=/^no homework|^n[aã]o h[aá]|^sem (tarefa|atividade)|storytime|^(sf|ic) ?[i\d]*\s*:|^\(?(mon|tues|wednes|thurs|fri)day\)?$|avalia[çc][õo]es diagn|enviar mensagem|mural|feriado|^\d\d\/\d\d\b|^little book|^i (learn|do|can) (to )?read/i;
+function ptHome(lines){const out=[];let on=false,cur=null,last=null;const flush=()=>{if(cur)out.push(cur.trim());cur=null};
+  for(const l of lines){if(PT_HEAD.test(l.s)){flush();on=/CASA|HOMEWORK/i.test(l.s);last=null;continue}if(!on)continue;
+    const bullet=/^[-•–*]\s*|^\d[).]\s/.test(l.s),gap=last&&l.y-last.y>l.h*2;
+    if(bullet||gap||/^(storytime|sf ?\d* ?:|ic ?\d* ?:)/i.test(l.s))flush();cur=(cur?cur+' ':'')+l.s.replace(/^[-•–*]\s*/,'');last=l}
+  flush();return out.filter(s=>s.length>3&&!PT_SKIP.test(s)&&(!/\bpages?\b|\bp[aá]ginas?\b/i.test(s)||/worksheet|goal|prepar/i.test(s)))}
+const ptTitle=s=>{s=s.replace(/\s+I (learn to|do|can) read\b.*$/i,'').replace(/\s+(para ser enviad\w*|para enviar|e (envie|enviar|peça)|to apply as|in which|according to|with the students|and teach|and place|and use|to review|Begin the)\b.*$/i,'').replace(/\s*\((mon|tue|wed|thu|fri)[a-z]*\.?\)/ig,'').replace(/^(prepare|preparar|produzir|fazer|faça|make|create)\s+(an?|uma?|the|o|a)?\s*/i,'').replace(/\s+/g,' ').replace(/[\s.;,:–-]+$/,'').trim();s=s.charAt(0).toUpperCase()+s.slice(1);return s.length>90?s.slice(0,88).replace(/\s\S*$/,'')+'…':s};
+/* materials named in the lesson steps */
+const PT_AREA={Math:/number|count|shape|quant|more|less|pattern|size|math|graph|add|subtract/i,Phonics:/letter|sound|vowel|phon|cvc|blend|rhym|allit|syllab|word/i};
+/* "a worksheet about it": the subject is in the Conteúdos cell of the same day */
+const ptAbout=(cont,cls)=>{const l=cont.split(/[;.]/).map(x=>x.trim()).filter(x=>x.length>2&&!/project$/i.test(x)),a=PT_AREA[cls]?l.filter(x=>PT_AREA[cls].test(x)):[];const r=(a.length?a:l).slice(0,2),j=r.join('; ');return j.length>50?r[0].split(/,\s/).slice(0,2).join(', '):j};
+function ptBody(text,cont){const out=[];let cls='';for(const s0 of text.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú“"])/)){const s=s0.trim(),c=s.match(/\b(?:begin|start)\s+(?:the\s+)?([A-Z][\w.&]*(?:\s(?:&|and)\s\w+)?)\s+class\b/i);if(c&&!/^the$/i.test(c[1]))cls=c[1].replace(/\.$/,'');let m;
+    if(m=s.match(/\bformativa\s*\d+/i))out.push({title:m[0].charAt(0).toUpperCase()+m[0].slice(1),kind:'formativa',src:s});
+    else if(m=s.match(/\b((?:[A-Z][\w’'.]*\s+){1,4})project\b/)){const n=m[1].trim().replace(/^(The|Begin|Start|Work|Follow|Working|On|Art|Project)\s+/,'');if(!/^(The|Art|Project|Begin|Class|Follow)$/.test(n))out.push({title:n+' Project',kind:'projeto',src:s})}
+    else if(m=s.match(/\bbingo\b/i)){const n=ptAbout(cont,cls);out.push({title:'Bingo'+(n?': '+n:cls?' ('+cls+')':''),kind:'jogo',src:s})}
+    else if(!/workbook/i.test(s)&&(m=s.match(/\b(?:(?:GOAL|extra|printed)\s+(?:\w+\s+)?(?:worksheets?|activit(?:y|ies)|crafts?)|worksheets?|(?:work(?:ing)? on|prepar(?:e|ing)|do(?:ing)?|complet(?:e|ing)|hand out|give (?:them|students|each \w+)) (?:an?|the) (?:[\w’'-]+\s){0,5}(?:activity|craft|word search)|mini-?books?)\b(?:\s+(?:about|on|for|of|with|to review)\s+((?:[^.;,(]|,(?=\s*\d))+))?/i))){
+      const pre=s.match(/\b(?:an?|the)\s+((?:[\w’'-]+\s+){1,5})(?:GOAL\s+)?worksheets?\b/i)?.[1]?.replace(/\b(GOAL|short|simple|new|printed)\b\s*/ig,'').trim(),of=m[1]&&!/^(it|them|this|that|these|those)\b/i.test(m[1])?m[1].trim():'';
+      const nice=x=>x&&!/\b(a|an|to|with|on|and|or|through|use|do|days?|students?|teacher|continue|activity|part|proposed)\b/i.test(x)?x:'',t=(of||nice(pre)||'').replace(/^(the\s+)?(contents?|topic)\s+(of\s+)?/i,'').replace(/^the\s+/i,'').replace(/^(contents?|students?|story|worksheet|each student|the class)$/i,'').replace(/\s+worksheet$/i,'')||ptAbout(cont,cls);
+      const w=/mini-?book/i.test(m[0])?'Mini-book':/word search/i.test(m[0])?'Word search':/craft/i.test(m[0])?'Craft':/worksheet/i.test(m[0])?'Worksheet':'Activity';if(/^pages?\s*\d/i.test(t))continue;out.push({title:t?ptTitle(w+': '+t):w+(cls?' ('+cls+')':''),kind:ptKind(t||s,'atividade'),src:s})}}
+  return out}
+function ptPage(its,W){const ls=ptLines(its),side=its.filter(t=>PT_HEAD.test(t.s.trim())&&t.x>W*.55).map(t=>t.x),sx=side.length?Math.min(...side)-W*.012:W*.8;
+  const head=its.find(t=>/^Sequ[êe]ncia/i.test(t.s.trim())),right=head?its.filter(t=>/^(Sequ[êe]ncia|Did[áa]tica)/i.test(t.s.trim())&&Math.abs(t.y-head.y)<4).reduce((a,t)=>Math.max(a,t.x+t.w),0):0,left=head?Math.max(W*.2,head.x+right-(sx-W*.004))-W*.012:W*.38;
+  /* one row per day: the text is centred in each cell, so rows split at the widest gap between two dates */
+  const dates=ptLines(its.filter(t=>t.x<W*.2)).map(l=>({y:l.y,m:l.s.match(/^(\d{1,2})\/(\d{1,2})\b/)})).filter(x=>x.m).map(x=>({y:x.y,d:[Number(x.m[1]),Number(x.m[2])]})).filter(x=>x.d[0]>0&&x.d[0]<32&&x.d[1]>0&&x.d[1]<13);
+  const wk=dates.length?dates.map(x=>x.d).reduce((a,b)=>b[1]*100+b[0]<a[1]*100+a[0]?b:a):null;
+  const cut=ls=>{const b=[];for(let i=0;i+1<dates.length;i++){let best=0,at=(dates[i].y+dates[i+1].y)/2;for(let k=0;k+1<ls.length;k++)if(ls[k+1].y>dates[i].y&&ls[k].y<dates[i+1].y&&ls[k+1].y-ls[k].y>best+.5){best=ls[k+1].y-ls[k].y;at=(ls[k].y+ls[k+1].y)/2}b.push(at)}
+    return(dates.length?dates:[{d:null}]).map((_,i)=>ls.filter(l=>(i===0||l.y>b[i-1])&&(i>=b.length||l.y<=b[i])).map(l=>l.s).join(' '))};
+  const top=head?head.y+head.h:0,ch=its.find(t=>/^Conte[úu]dos/i.test(t.s.trim())),oh=its.find(t=>/^(Objetivos|Aprendizagem)/i.test(t.s.trim())&&t.x<left),th=its.find(t=>/^Tema/i.test(t.s.trim()));
+  const cx=ch?ch.x+ch.w/2:0,half=ch&&oh?Math.min(oh.x+oh.w/2-cx,cx-(th?th.x+th.w/2:0))/2:0,below=its.filter(t=>t.y>top);
+  const seq=head?cut(ptLines(below.filter(t=>t.x>=left&&t.x+t.w*.5<sx))):[],con=half?cut(ptLines(below.filter(t=>Math.abs(t.x+t.w/2-cx)<half))):[];
+  return{wk,plan:!!head||side.length>0,home:ptHome(ptLines(its.filter(t=>t.x>=sx))),body:seq.flatMap((t,i)=>ptBody(t,con[i]||'').map(x=>({...x,day:dates[i]?.d||null})))}}
+async function readPlanPdf(data){const lib=await loadPdfLib(),doc=await lib.getDocument({data}).promise,out=[],seen=new Map();let chars=0;
+  for(let i=1;i<=Math.min(doc.numPages,60);i++){const pg=await doc.getPage(i),v=pg.getViewport({scale:1}),tc=await pg.getTextContent();
+    const its=tc.items.filter(t=>t.str&&t.str.trim()).map(t=>{const[x,y]=v.convertToViewportPoint(t.transform[4],t.transform[5]);return{x,y,w:t.width,h:t.height||Math.hypot(t.transform[2],t.transform[3])||8,s:t.str}});chars+=its.length;
+    const r=ptPage(its,v.width);if(!r.plan)continue;
+    for(const x of [...r.home.map(s=>({title:ptTitle(s),kind:ptKind(s,'homework'),src:s,home:true})),...r.body]){
+      const k=x.kind+'|'+ptKey(x.title),o=seen.get(k);if(!x.title)continue;if(o&&(x.kind==='projeto'||x.kind==='formativa'||o.pg===i))continue;const it={...x,wk:r.wk,pg:i};seen.set(k,it);out.push(it)}}
+  try{doc.destroy()}catch(e){}return{items:out,empty:!chars}}
+/* ---------- activities defined together with the plan ---------- */
+const ptNew=o=>({k:nid('x'),title:'',kind:'atividade',who:'',due:'',src:'',wk:null,on:true,own:true,...o});
+const ptOn=()=>(S.pt?.items||[]).filter(x=>x.on);
+const ptPlan=f=>f.id==='fPT'?planOf(f.dataset.fk):{segment:wzVal(f,'segment'),grade:wzVal(f,'grade'),year:Number(wzVal(f,'year'))||S.year,title:f.elements.title.value.trim()};
+const ptProfs=(seg,g)=>{const ps=sorted(S.members.filter(m=>live(m)&&m.role==='professor'),'name'),fit=m=>g&&(m.grades||[]).length?m.grades.includes(g):!(m.segments||[]).length||m.segments.includes(seg);return[ps.filter(fit),ps.filter(m=>!fit(m))]};
+function ptWho(seg,g,cur,first){const[a,b]=ptProfs(seg,g),o=m=>`<option value="${esc(m.id)}" ${m.id===cur?'selected':''}>${esc(m.name)}</option>`;
+  return`<option value="">${first}</option>${a.length?`<optgroup label="${esc('Professores do '+(g?gradeLabel(g):SEG[seg]))}">${a.map(o).join('')}</optgroup>`:''}${b.length?`<optgroup label="Outros professores">${b.map(o).join('')}</optgroup>`:''}`}
+/* one week before the lesson, only while that is still ahead */
+function ptDue(wk,y){if(!wk)return'';const d=new Date(y,wk[1]-1,wk[0]-7,12);while([0,6].includes(d.getDay()))d.setDate(d.getDate()-1);const s=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return s>today()?s:''}
+const ptDM=wk=>String(wk[0]).padStart(2,'0')+'/'+String(wk[1]).padStart(2,'0');
+async function ptRead(f,srcs){const P=S.pt={items:[],read:srcs.length?'lendo':'',tok:nid('r')};ptDraw(f);if(!srcs.length)return;let bad=0,n=0;
+  for(const get of srcs){try{const r=await readPlanPdf(new Uint8Array(await get()));if(r.empty)bad++;if(S.pt!==P)return;
+    for(const x of r.items){n++;P.items.push(ptNew({...x,src:x.home&&ptTitle(x.src)===x.title?'':x.src,on:false,own:false}))}}catch(e){bad++}}
+  if(S.pt!==P||!f.isConnected)return;P.read=n?'ok':bad?'erro':'nada';
+  const pl=ptPlan(f);if(f.id==='fPT'&&pl){const had=new Set(tasks().filter(t=>t.planId===pl.id).map(t=>ptKey(t.title)));P.items=P.items.filter(x=>x.own||!ptKey(x.title)||!had.has(ptKey(x.title)))}
+  ptDraw(f);if(f.id==='fPT'&&!ptOn().length)S.wzSnap=wzSnap(f)}
+/* fills what is still empty from the class and the week of the plan */
+function ptFill(f){const pl=ptPlan(f),[a]=ptProfs(pl.segment,pl.grade);for(const x of S.pt?.items||[]){if(!x.whoSet)x.who=a.length===1?a[0].id:'';if(!x.dueSet)x.due=ptDue(x.day||x.wk,pl.year)}}
+function ptRow(x,pl){return`<div class="ptr ${x.on?'on':''}" data-k="${x.k}">${x.own?`<div class="pth"><b>${I('pencil-ruler')}Atividade nova</b><button type="button" class="linkbtn" data-act="ptdel" data-k="${x.k}">Remover</button></div>`:`<label class="pth"><input type="checkbox" data-pt="on" ${x.on?'checked':''}><span><b>${esc(x.title)}</b><small>${esc(KIND[x.kind])} · ${x.home?'atividade de casa':x.day?'aula de '+ptDM(x.day):'usada em aula'}</small></span></label>`}
+  ${x.on?`<div class="ptb"><label class="w">Nome<input type="text" name="pt_title" data-pt="title" value="${esc(x.title)}" placeholder="Ex.: Worksheet about beginning sounds"></label>
+  <label>Tipo<select name="pt_kind" data-pt="kind">${TASK_KINDS.map(k=>`<option value="${k}" ${k===x.kind?'selected':''}>${KIND[k]}</option>`).join('')}</select></label><label>Professor(a)<select name="pt_who" data-pt="who">${ptWho(pl.segment,pl.grade,x.who,'Escolher depois')}</select></label><label>Prazo<input type="date" name="pt_due" data-pt="due" value="${esc(x.due)}"></label>
+  <label class="w">Orientações para o professor<textarea name="pt_src" data-pt="src" rows="2" placeholder="Ex.: Uma folha, frente e verso.">${esc(x.src)}</textarea></label></div>`:''}</div>`}
+function ptDraw(f){const box=f.querySelector('#ptBox');if(!box)return;const P=S.pt||(S.pt={items:[],read:''}),pl=ptPlan(f);ptFill(f);const found=P.items.filter(x=>!x.own),own=P.items.filter(x=>x.own),on=ptOn();
+  const wks=[...new Set(found.map(x=>x.wk?x.wk.join('/'):''))],msg={lendo:['loader-circle','Lendo o arquivo para achar as atividades…'],plano:['list-checks',found.length?`${plural(found.length,'atividade ainda não está pronta','atividades ainda não estão prontas')} neste plano. Marque as que você quer pedir.`:'Tudo o que este plano pede já está feito ou pedido. Você pode acrescentar outra.'],nada:['info','Não achamos atividades citadas neste arquivo. Escreva abaixo as que você quer pedir.'],erro:['info','Não foi possível ler o texto deste arquivo. Escreva abaixo as atividades que você quer pedir.'],ok:['wand-sparkles',`O arquivo cita <b>${plural(found.length,'atividade','atividades')}</b>. Marque as que os professores precisam criar e confira, porque a leitura é automática.`]}[P.read];
+  box.innerHTML=`${msg?`<p class="wzn" role="status">${I(msg[0])}<span>${msg[1]}</span></p>`:''}
+  ${on.length>1?`<div class="ptall"><b>Para as ${on.length} marcadas</b><label>Professor(a)<select data-ptall="who">${ptWho(pl.segment,pl.grade,'','Escolher para todas')}</select></label><label>Prazo<input type="date" data-ptall="due"></label></div>`:''}
+  ${own.map(x=>ptRow(x,pl)).join('')}
+  ${wks.map(w=>{const l=found.filter(x=>(x.wk?x.wk.join('/'):'')===w);return`<section class="ptw">${w?`<h4>Semana de ${ptDM(l[0].wk)}</h4>`:found.length&&wks.length>1?'<h4>Sem data</h4>':''}${l.map(x=>ptRow(x,pl)).join('')}</section>`}).join('')}
+  <button type="button" class="btn ghost ptadd" data-act="ptadd">${I('plus')}Acrescentar ${found.length||own.length?'outra atividade':'uma atividade'}</button>`;icons()}
+const ptWhat=x=>[KIND[x.kind],x.who?mName(x.who):'Professor a escolher',x.due?'até '+fmtD(x.due):'sem prazo'].join(' · ');
+const ptBad=()=>ptOn().some(x=>!x.title.trim())?'Dê um nome a cada atividade marcada.':'';
+async function ptSave(pl,m,now){const ok=[],fail=[],made=new Map();for(const x of ptOn()){const id=nid('t'),d={folder:K2F[x.kind]||'atividades',title:x.title.trim(),kind:x.kind,planId:pl.id,segment:pl.segment,grade:pl.grade||'',bimester:pl.bimester||(x.wk?MBIM[x.wk[1]]:null)||null,unit:'',year:pl.year||S.year,assigneeId:x.who||null,dueDate:x.due||'',instructions:x.src.trim(),updatedAt:now,status:'a_fazer',createdBy:m.id,createdAt:now,approvedAt:null,approvedBy:null,print:{shopId:null,quantity:null,unitCost:null,totalCost:null,currency:'BRL',emailDraft:'',sentAt:null,sentBy:null}};
+    if(await save('tasks/'+id,d)){ok.push({...d,id});made.set(x.k,id)}else fail.push(x)}await rqLink(pl,S.pt?.items||[],made);return{ok,fail}}
+function ptDone(pl,r,isNew){const by=[...new Set(r.ok.filter(t=>t.assigneeId).map(t=>t.assigneeId))],free=r.ok.filter(t=>!t.assigneeId).length;S.ptLeft=r.fail;
+  const line=(t,i)=>`${i+1}. ${t.title}${t.dueDate?' (até '+fmtD(t.dueDate)+')':''}`;
+  const rows=by.map(w=>{const ts=r.ok.filter(t=>t.assigneeId===w),msg=ts.length===1?askMsg(ts[0]):`Olá, ${first(mName(w))}! Pedi ${ts.length} atividades para você no Planejamento Coram Deo, com base em “${pl.title}”:\n\n${ts.map(line).join('\n')}\n\nPara ver e enviar: ${location.origin+location.pathname}`;
+    return`<li><span><b>${esc(mName(w))}</b><small>${plural(ts.length,'atividade','atividades')}</small></span><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/?text=${esc(encodeURIComponent(msg))}">${I('message-circle')}Avisar pelo WhatsApp</a><button class="btn ghost sm" data-act="copy" data-v="${esc(msg)}">${I('copy')}Copiar</button></li>`}).join('');
+  doneOv(r.fail.length?'Parte das atividades foi salva':isNew?'Planejamento e atividades salvos':'Atividades salvas',`${isNew?`<b>${esc(pl.title)}</b> já aparece para os professores. `:''}${r.ok.length?`${plural(r.ok.length,'atividade criada','atividades criadas')}. `:''}${r.fail.length?`<b>${plural(r.fail.length,'não foi salva','não foram salvas')}</b>: ${esc(r.fail.map(x=>x.title).join(', '))}. `:''}${by.length?'O portal não manda aviso, então vale mandar uma mensagem.':''}`,
+    [r.fail.length?finBtn('Tentar de novo as que faltaram','rotate-ccw','ptplan',`data-id="${esc(pl.id)}" data-left="1"`,'big'):'',free?`<a class="btn ghost" href="#quadro" data-act="close">${I('user-x')}Escolher o professor de ${plural(free,'atividade','atividades')}</a>`:'',finBtn('Ver o planejamento','file-text','pvopen',`data-k="plan" data-id="${esc(pl.id)}"`),isNew?finBtn('Adicionar outro planejamento','file-plus-2','newPlan',`data-seg="${pl.segment}" data-grade="${esc(pl.grade)}" data-level="${esc(pl.level)}"`):'',finBtn('Concluir','check','close')].filter(Boolean),rows?`<ul class="ptw8">${rows}</ul>`:'')}
+/* same step for a plan that is already in the portal */
+function ptOpen(pl,left,only){if(!left&&rqs(pl).length){left=rqItems(pl,only);S.pt={items:left,read:only?'':'plano'}}else S.pt={items:left||[],read:''};const ts=tasks().filter(t=>t.planId===pl.id);
+  openWiz(wizHtml('fPT',{fk:pl.id,title:'Definir atividades',save:'Criar atividades'},[{l:'Atividades',q:'Quais atividades os professores vão criar?',h:esc('Com base em: '+pl.title),b:`${ts.length&&!rqs(pl).length?`<p class="hint">Já pedidas: ${esc(ts.map(t=>t.title).join(', '))}.</p>`:''}<div id="ptBox"></div>`},{l:'Conferir',q:'Está tudo certo?',b:'<dl class="wzr"></dl>'}]));
+  const f=$('#fPT');if(left){ptDraw(f);return}
+  ptRead(f,pdfsOf(pl).map(x=>()=>fetchFile(x)))}
+function ptEdit(el){const x=S.pt?.items.find(x=>x.k===el.closest('.ptr')?.dataset.k);if(!x)return;const k=el.dataset.pt;if(k==='on'){x.on=el.checked;ptDraw(el.form||$('#ov form'));$(`.ptr[data-k="${x.k}"] input`)?.focus();return}x[k]=el.value;if(k==='who')x.whoSet=true;if(k==='due')x.dueSet=true}
+
+/* ---------- what each plan asks for: done, partial, with a teacher, missing ---------- */
+const RQ={falta:['Falta fazer','circle-dashed','faltam'],parcial:['Parcial','circle-dot','parciais'],prof:['Com o professor','user','com o professor'],ok:['Feito','circle-check','feitos']};
+const RQK=Object.keys(RQ);
+const rqTask=q=>q.taskId?tasks().find(t=>t.id===q.taskId):null;
+const rqSt=q=>{const t=rqTask(q);return t?(DONE.includes(t.status)?'ok':'prof'):RQ[q.st]?q.st:'falta'};
+const rqs=p=>Array.isArray(p?.reqs)?p.reqs:[];
+const rqCount=ps=>{const c={falta:0,parcial:0,prof:0,ok:0,n:0};for(const p of ps)for(const q of rqs(p)){c[rqSt(q)]++;c.n++}return c};
+const rqBar=c=>`<span class="rqbar" role="img" aria-label="${c.ok} de ${c.n} feitos">${['ok','prof','parcial','falta'].filter(k=>c[k]).map(k=>`<i class="q-${k}" style="flex:${c[k]}"></i>`).join('')}</span>`;
+const rqText=c=>c.falta||c.parcial||c.prof?[c.falta?plural(c.falta,'falta','faltam'):'',c.parcial?plural(c.parcial,'parcial','parciais'):'',c.prof?c.prof+' com o professor':''].filter(Boolean).join(' · '):'Tudo feito';
+const rqRead=p=>!!p&&(rqs(p).length>0||p.reqsRead);
+const rqDay=q=>q.d?fmtD(q.d):'';
+const rqWhen=q=>q.home?(q.d?'para casa, semana de '+rqDay(q):'para casa'):q.d?'aula de '+rqDay(q):'aula';
+/* a material already in the portal: "plan:<id>" or "task:<id>" */
+function rqMat(ref){const[k,id]=[String(ref).slice(0,4),String(ref).slice(5)];if(k==='plan'){const p=planOf(id);return p?{title:p.title,files:p.files||[]}:null}const t=tasks().find(t=>t.id===id);return t?{title:t.title,files:lastEnvio(id)?.files||[]}:null}
+function rqMats(p){const seg=p.segment,o=pvItems(seg).filter(x=>x.file&&x.id!==p.id&&!['semanal','anual','bim','guia'].includes(x.folder)).sort((a,b)=>a.title.localeCompare(b.title,'pt',{numeric:true}));return[o.filter(x=>x.grade===p.grade),o.filter(x=>x.grade!==p.grade)]}
+function rqRow(p,q){const s=rqSt(q),t=rqTask(q),refs=(q.refs||[]).map(r=>[r,rqMat(r)]).filter(x=>x[1]?.files.length),b=(act,ic,l,data='')=>`<button class="btn ghost sm" data-act="${act}" data-id="${esc(p.id)}" data-q="${esc(q.id)}" ${data}>${I(ic)}${l}</button>`;
+  const mats=s==='ok'||s==='parcial'?refs.slice(0,4).map(([r,m])=>b('rqsee','eye',refs.length>1?esc(m.title):'Ver o arquivo',`data-r="${esc(r)}"`)).join(''):'';
+  return`<li class="rq q-${s}">${I(RQ[s][1])}<div><b>${esc(q.t)}</b><small>${esc(rqWhen(q))}${t?' · '+esc(mName(t.assigneeId)):''}</small>${q.note&&!t&&(s==='parcial'||!refs.length)?`<small>${esc(q.note)}</small>`:''}
+  <div class="rqa">${mats}${t?`<button class="btn ghost sm" data-act="open" data-id="${esc(t.id)}">${I('clipboard-list')}Abrir a tarefa</button>`:s!=='ok'?b('ptplan','user-plus','Pedir ao professor'):''}${t?'':`<button class="linkbtn" data-act="rqfix" data-id="${esc(p.id)}" data-q="${esc(q.id)}" aria-expanded="${S.rqOpen===q.id}">${s==='ok'?'Corrigir':'Já existe'}</button>`}</div>
+  ${S.rqOpen===q.id&&!t?rqFix(p,q,s):''}</div></li>`}
+function rqFix(p,q,s){const[a,z]=rqMats(p),o=x=>`<option value="${x.t}:${esc(x.id)}" ${(q.refs||[])[0]===x.t+':'+x.id?'selected':''}>${esc(x.title)}${x.grade===p.grade?'':' ('+esc(x.grade||'todas as turmas')+')'}</option>`,b=(v,l,c='ghost')=>`<button class="btn ${c} sm" data-act="rqset" data-id="${esc(p.id)}" data-q="${esc(q.id)}" data-v="${v}">${l}</button>`;
+  return`<div class="rqf"><label>Qual arquivo atende a este pedido?<select id="rqRef"><option value="">Feito, mas o arquivo não está no portal</option>${a.length?`<optgroup label="${esc(p.grade?gradeLabel(p.grade):'Todas as turmas')}">${a.map(o).join('')}</optgroup>`:''}${z.length?`<optgroup label="Outras turmas">${z.map(o).join('')}</optgroup>`:''}</select></label><div class="rqa">${b('ok','Marcar como feito','')}${s!=='parcial'?b('parcial','Só em parte'):''}${s!=='falta'?b('falta','Ainda falta'):''}${b('x','Não é tarefa, tirar')}</div></div>`}
+function rqPanel(p){const c=rqCount([p]),f=S.rqF||'';
+  if(!rqRead(p))return`<h3>O que este plano pede</h3><p class="hint rq0">O portal ainda não leu este plano. A leitura lista as atividades citadas no PDF para você acompanhar o que já foi feito.</p><button class="btn" data-act="rqread" data-id="${esc(p.id)}">${I('scan-text')}Ler o plano</button>`;
+  if(!c.n)return`<h3>O que este plano pede</h3><p class="hint rq0">Não achamos atividades citadas neste arquivo.</p><button class="btn ghost" data-act="ptplan" data-id="${esc(p.id)}">${I('plus')}Acrescentar uma atividade</button>`;
+  const open=c.falta+c.parcial,by=[...rqs(p)].sort((a,b)=>String(a.d||'9').localeCompare(String(b.d||'9'))||(a.home?1:0)-(b.home?1:0));
+  return`<h3>O que este plano pede</h3><p class="rqs"><b>${c.ok} de ${c.n} feitos</b><span>${rqText(c)}</span></p>${rqBar(c)}
+  ${open?`<button class="btn rqgo" data-act="ptplan" data-id="${esc(p.id)}">${I('user-plus')}Pedir o que falta</button>`:''}
+  <div class="segc rqc" role="group" aria-label="Mostrar">${[['','Todos',c.n],...RQK.filter(k=>c[k]).map(k=>[k,RQ[k][0],c[k]])].map(([k,l,n])=>`<button data-act="rqf" data-v="${k}" aria-pressed="${f===k}">${l}<span class="n">${n}</span></button>`).join('')}</div>
+  ${RQK.filter(k=>c[k]&&(!f||f===k)).map(k=>`<section><h4 class="q-${k}">${RQ[k][0]}<span class="count">${c[k]}</span></h4><ul class="rql">${by.filter(q=>rqSt(q)===k).map(q=>rqRow(p,q)).join('')}</ul></section>`).join('')}`}
+function rqDraw(id){const el=$('#rqBox'),p=planOf(id);if(!el||!p)return;const sc=el.closest('.dvside').scrollTop;if(S.rqF&&!rqCount([p])[S.rqF])S.rqF='';el.innerHTML=rqPanel(p);el.closest('.dvside').scrollTop=sc;icons()}
+const rqSave=(id,reqs,more)=>save('plans/'+id,{reqs,reqsRead:true,updatedAt:Date.now(),...more},'update');
+async function rqAct(a,b,id){const p=planOf(id||S.pvCur?.slice(5));if(!p||!isPlan())return;const q=rqs(p).find(x=>x.id===b.dataset.q);
+  if(a==='rqf'){S.rqF=b.dataset.v;rqDraw(p.id)}
+  else if(a==='rqfix'){S.rqOpen=S.rqOpen===q?.id?null:q?.id;rqDraw(p.id);$('#rqRef')?.focus()}
+  else if(a==='rqsee'){const m=rqMat(b.dataset.r);if(!m)return;const fs=m.files.filter(f=>f.kind!=='ref').map(f=>({...f,name:m.files.length>1?f.name:m.title}));V.files=[...(p.files||[]).filter(f=>f.kind!=='ref'),...fs];V.i=V.files.length-fs.length;drawView();$('.dvmain')?.scrollIntoView({block:'nearest'})}
+  else if(a==='rqset'){if(!q)return;const v=b.dataset.v,ref=$('#rqRef')?.value,old=rqs(p),up=old.filter(x=>v!=='x'||x.id!==q.id).map(x=>x.id!==q.id?x:{...x,st:v,refs:v==='falta'?[]:ref?[ref]:[],note:v==='falta'||ref?'':v==='parcial'?'Existe só em parte':'Feito, sem arquivo no portal'});b.disabled=true;
+    if(await rqSave(p.id,up)){S.rqOpen=null;rqDraw(p.id);toast(v==='x'?'Tirado da lista':v==='ok'?'Marcado como feito':v==='parcial'?'Marcado como parcial':'Marcado como falta',async()=>{if(await rqSave(p.id,old))rqDraw(p.id)})}else b.disabled=false}
+  else if(a==='rqread'){b.disabled=true;b.textContent='Lendo o plano…';try{const items=[];for(const f of pdfsOf(p))items.push(...(await readPlanPdf(new Uint8Array(await fetchFile(f)))).items);const[mine]=rqMats(p);
+      if(await rqSave(p.id,items.map(x=>{const q=rqFrom(x,p.year),k=ptKey(x.title),m=k.length>4?mine.find(y=>ptKey(y.title)===k):null;return m?{...q,st:'ok',refs:[m.t+':'+m.id]}:q})))rqDraw(p.id)}catch(e){toast('Não foi possível ler este arquivo.')}if(b.isConnected){b.disabled=false;b.textContent='Ler o plano'}}}
+const pdfsOf=p=>(p.files||[]).filter(x=>(/pdf/.test(x.type||'')||/\.pdf$/i.test(x.name||''))&&safeUrl(x.url));
+const fetchFile=async f=>{const r=await fetch(safeUrl(f.url));if(!r.ok)throw new Error('arquivo');return r.arrayBuffer()};
+const rqFrom=(x,y)=>{const d=x.day||x.wk;return{id:nid('q'),t:x.title.trim(),d:d?`${y}-${String(d[1]).padStart(2,'0')}-${String(d[0]).padStart(2,'0')}`:'',home:!!x.home,st:'falta',refs:[],note:''}};
+/* after the request: keeps in the plan what was found and which task answers each one */
+async function rqLink(pl,items,made){const cur=[...rqs(planOf(pl.id)||pl)];for(const x of items){const id=made.get(x.k),i=x.req?cur.findIndex(q=>q.id===x.req):-1;if(i>=0){if(id)cur[i]={...cur[i],taskId:id}}else if(id||!x.own){const q=rqFrom(x,pl.year||S.year);x.req=q.id;cur.push(id?{...q,taskId:id}:q)}}
+  if(cur.length||S.pt?.read==='nada')await rqSave(pl.id,cur)}
+/* pending requests of a plan as rows of the "ask a teacher" form */
+function rqItems(p,only){return rqs(p).filter(q=>only?q.id===only:['falta','parcial'].includes(rqSt(q))).sort((a,b)=>String(a.d||'9').localeCompare(String(b.d||'9'))).map(q=>{const d=q.d?new Date(q.d+'T12:00'):null,w=d&&new Date(d);if(w)w.setDate(w.getDate()-(w.getDay()+6)%7);
+  return ptNew({title:q.t,kind:ptKind(q.t,q.home?'homework':'atividade'),home:q.home,day:d&&[d.getDate(),d.getMonth()+1],wk:w&&[w.getDate(),w.getMonth()+1],src:rqSt(q)==='parcial'&&q.note?q.note:'',on:!!only,own:false,req:q.id})})}
+/* the whole year at a glance: one line per turma, one cell per month */
+function rqYear(seg){const ps=plans().filter(p=>p.year===S.year&&p.segment===seg&&planFolder(p)==='semanal'),gs=grades(seg).filter(g=>ps.some(p=>p.grade===g)),tot=rqCount(ps);S.pvList=gs.flatMap(g=>sorted(ps.filter(p=>p.grade===g),'month').map(p=>'plan:'+p.id));
+  if(!ps.length)return`<div class="blank">${I('list-checks','big')}<b>Nenhum plano semanal em ${S.year}</b><p>Adicione um planejamento para acompanhar o que ele pede.</p></div>`;
+  return`<section class="box rqtop"><p class="rqs"><b>${tot.n?`${tot.ok} de ${tot.n} atividades feitas`:'Os planos ainda não foram lidos'}</b><span>${tot.n?rqText(tot):'Abra um plano e toque em “Ler o plano”.'}</span></p>${tot.n?rqBar(tot):''}<p class="rqleg">${['ok','prof','parcial','falta'].map(k=>`<span class="q-${k}"><i></i>${RQ[k][0]}</span>`).join('')}</p></section>
+  ${gs.map(g=>{const l=sorted(ps.filter(p=>p.grade===g),'month'),c=rqCount(l);return`<section class="rqg"><h3>${esc(gradeLabel(g))}<span>${c.n?`${c.ok} de ${c.n} feitas${c.falta?' · '+plural(c.falta,'falta','faltam'):''}`:''}</span></h3><div class="rqm">${l.map(p=>{const k=rqCount([p]);return`<button data-act="pvopen" data-k="plan" data-id="${esc(p.id)}"><b>${esc(MONTH[p.month]||p.title)}</b><small>${k.n?`${k.ok} de ${k.n}`:rqRead(p)?'Sem atividades':'Ainda não lido'}</small>${k.n?rqBar(k):''}<small>${k.n?rqText(k):''}</small></button>`}).join('')}</div></section>`}).join('')}`}
+const rqStrip=seg=>{const c=rqCount(plans().filter(p=>p.year===S.year&&p.segment===seg));return isPlan()&&c.n?`<button class="rqstrip" data-act="pvmode" data-m="feito"><span><b>${c.ok} de ${c.n} atividades dos planos já estão feitas</b><small>${rqText(c)}</small></span>${rqBar(c)}<span class="go">Ver o que falta${I('chevron-right')}</span></button>`:''};
+
 function openWiz(html){openOv(html);const o=$('#ov');o.classList.add('wiz');const f=o.querySelector('form.wz');if(f.id==='fTask')profList(f);S.wzSnap=wzSnap(f);icons()}
 const wzSnap=f=>JSON.stringify([...new FormData(f)].map(([k,v])=>[k,v instanceof File?v.name+v.size:v]));
 /* end of a step of the work: what happened and what comes next */
@@ -1656,7 +1830,7 @@ async function setAssignee(t,mid,silent){const old=t.assigneeId||'';if(old===mid
 async function delDemo(){const groups=[['entries',S.entries],['tasks',S.tasks],['plans',S.plans],['members',S.members]];let n=0;const keep=[realMe()?.id];for(const[c,list]of groups)for(const x of list.filter(x=>x.demo&&!keep.includes(x.id))){if(await save(c+'/'+x.id,null,'delete'))n++}LS.set('genebra-as',null);toast(n+' registros de exemplo apagados')}
 function showPicked(drop){const inp=drop.querySelector('input[type=file]'),ul=drop.querySelector('.picked'),fs=[...inp.files];drop.classList.toggle('has',fs.length>0);ul.innerHTML=fs.map(f=>`<li>${I('circle-check')}${esc(f.name)} <span class="hint">${esc(fmtSize(f.size))}</span></li>`).join('');
   const lb=drop.querySelector('label b');if(lb){lb.dataset.t=lb.dataset.t||lb.textContent;lb.textContent=fs.length?'Trocar o arquivo':lb.dataset.t}
-  const w=inp.form;if(w?.id==='fPlan'){wzErr(w,'');if(fs[0]&&!w.elements.title.value.trim()){w.elements.title.value=fs[0].name.replace(/\.[^.]+$/,'').replace(/_+/g,' ');applyGuess(w,fs[0].name)}}icons()}
+  const w=inp.form;if(w?.id==='fPlan'){wzErr(w,'');if(fs[0]&&!w.elements.title.value.trim()){w.elements.title.value=fs[0].name.replace(/\.[^.]+$/,'').replace(/_+/g,' ');applyGuess(w,fs[0].name)}if(!w.dataset.id){const own=(S.pt?.items||[]).filter(x=>x.own);ptRead(w,fs.filter(x=>/pdf/.test(x.type)||/\.pdf$/i.test(x.name)).map(x=>()=>x.arrayBuffer()));S.pt.items.push(...own)}}icons()}
 const fmtSize=b=>b>=1048576?(b/1048576).toFixed(1).replace('.',',')+' MB':Math.max(1,Math.round(b/1024))+' KB';
 
 /* ---------- events ---------- */
@@ -1730,7 +1904,11 @@ document.addEventListener('click',async e=>{
   else if(a==='stor'){S.stor=null;S.storErr='';render();loadStor(true)}
   else if(a==='gate'){S.gate=b.dataset.m;render()}
   else if(a==='logout'){await sb.auth.signOut();S.gate=b.dataset.m||'login';LS.set('genebra-as',null);render()}
-  else if(a==='newPlan')openWiz(planForm(null,pre));
+  else if(a==='newPlan'){S.pt=null;openWiz(planForm(null,pre))}
+  else if(a==='ptplan'){const p=planOf(id);if(p&&isPlan())ptOpen(p,b.dataset.left?S.ptLeft:b.dataset.add?[ptNew()]:null,b.dataset.q)}
+  else if(/^rq/.test(a))await rqAct(a,b,id)
+  else if(a==='ptadd'){(S.pt=S.pt||{items:[],read:''}).items.push(ptNew());const f=b.form;ptDraw(f);const l=[...f.querySelectorAll('.ptr.on [data-pt=title]')].find(x=>!x.value);l?.focus()}
+  else if(a==='ptdel'){const f=b.form;S.pt.items=S.pt.items.filter(x=>x.k!==id&&x.k!==b.dataset.k);ptDraw(f)}
   else if(a==='editPlan')openWiz(planForm(planOf(id)));
   else if(a==='delPlan')confirmOv('O planejamento será excluído. As tarefas ligadas a ele continuam.','delPlanOk',id);
   else if(a==='delPlanOk'){if(await save('plans/'+id,null,'delete')){closeOv();toast('Planejamento excluído')}}
@@ -1770,6 +1948,8 @@ document.addEventListener('change',e=>{const el=e.target;
   if(el.id==='year'||el.id==='yearTop'){S.year=Number(el.value);S.yearPicked=true;try{sessionStorage.setItem('genebra-year',S.year)}catch(x){}render()}
   if(el.id==='as'){if(!isTI())return;LS.set('genebra-as',el.value||null);closeOv();if(location.hash!=='#inicio')location.hash='inicio';else render()}
   const f=el.form;if(!f)return;const E=f.elements;
+  if(el.dataset.pt){ptEdit(el);wzErr(f,'');return}
+  if(el.dataset.ptall){const k=el.dataset.ptall;if(el.value){for(const x of ptOn()){x[k]=el.value;x[k+'Set']=true}ptDraw(f)}return}
   if(el.name==='segment'&&(f.id==='fTask'||f.id==='fPlan')){LS.set('genebra-lastseg',el.value);const fo=f.id==='fPlan'?wzVal(f,'folder'):'';setSeg(f,el.value);if(fo&&!f.querySelector('[name=folder]:checked')){setFold(f,'semanal')}}
   if(el.name==='grade'&&f.id==='fTask')profList(f);
   if(el.name==='assigneeId')f.querySelector('#profs').dataset.cur=el.value;
@@ -1785,6 +1965,7 @@ document.addEventListener('dragover',e=>{const col=e.target.closest?.('.board.dn
 document.addEventListener('dragleave',e=>{const col=e.target.closest?.('.col');if(col&&!col.contains(e.relatedTarget))col.classList.remove('dropok')});
 document.addEventListener('drop',async e=>{const col=e.target.closest?.('.board.dnd .col');if(!col||!dragId)return;e.preventDefault();const id=dragId,st=col.dataset.st;dragId=null;col.classList.remove('dropok');document.body.classList.remove('isdrag');
   const t=tasks().find(x=>x.id===id);if(!t||!ST[st]||t.status===st)return;await setStatus(t,st,'Movida no quadro de tarefas.')});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset?.pt&&el.dataset.pt!=='on')ptEdit(el)});
 document.addEventListener('submit',async e=>{
   e.preventDefault();const f=e.target,fd=new FormData(f),m=me(),now=Date.now(),btn=f.querySelector('button:not([type=button])');
   const run=async fn=>{const old=btn?.innerHTML;if(btn){btn.disabled=true;btn.textContent='Salvando…'}try{await fn()}catch(err){toast(err.message||String(err))}if(btn&&btn.isConnected){btn.disabled=false;btn.innerHTML=old;icons()}};
@@ -1834,7 +2015,10 @@ document.addEventListener('submit',async e=>{
   if(f.id==='fPlan')await run(async()=>{const id=f.dataset.id,old=id?S.plans.find(p=>p.id===id):null,keep=fd.getAll('keep').map(Number);const files=[...(old?.files||[]).filter((x,i)=>keep.includes(i)),...await collectFiles(f)];
     const fk=fd.get('folder')||'outros',mo=MONTH_FOLDS.includes(fk)?Number(fd.get('month'))||null:null,d={folder:fk,level:FOLD[fk]?.plan||'outro',sub:fk===old?.folder?String(fd.get('sub')||old?.sub||''):'',title:fd.get('title').trim(),segment:fd.get('segment'),grade:fd.get('grade')||'',year:Number(fd.get('year'))||S.year,month:mo,bimester:fk==='bim'?Number(fd.get('bimester'))||null:mo?MBIM[mo]:null,description:(fd.get('description')||'').trim(),files,updatedAt:now};if(fk==='semanal'&&!mo){toast('Escolha o mês do plano semanal.');return}if(fk==='bim'&&!d.bimester){toast('Escolha o bimestre.');return}
     const pid=id||nid('p');if(id?await save('plans/'+id,d,'update'):await save('plans/'+pid,{...d,createdBy:m.id,createdAt:now})){queueSign();if(id){closeOv();toast('Planejamento salvo');return}
-      doneOv('Planejamento salvo',`<b>${esc(d.title)}</b> já aparece para os professores${d.grade?' do '+esc(gradeLabel(d.grade)):''}. O próximo passo é pedir a atividade.`,[finBtn('Pedir atividade com base nele','user-plus','newTask',`data-plan="${pid}"`,'big'),finBtn('Adicionar outro planejamento','file-plus-2','newPlan',`data-seg="${d.segment}" data-grade="${esc(d.grade)}" data-level="${esc(d.level)}"`),finBtn('Concluir por agora','check','close')])}});
+      if(ptOn().length){const pl={...d,id:pid};ptDone(pl,await ptSave(pl,m,now),true);return}
+      const cited=(S.pt?.items||[]).filter(x=>!x.own).length;if(cited)await rqLink({...d,id:pid},S.pt.items,new Map());
+      doneOv('Planejamento salvo',`<b>${esc(d.title)}</b> já aparece para os professores${d.grade?' do '+esc(gradeLabel(d.grade)):''}. ${cited?`Ele pede <b>${plural(cited,'atividade','atividades')}</b>, e você acompanha cada uma dentro dele.`:'O próximo passo é definir as atividades.'}`,[cited?finBtn('Ver o que ele pede','list-checks','pvopen',`data-k="plan" data-id="${pid}"`,'big'):finBtn('Definir as atividades','list-plus','ptplan',`data-id="${pid}"`,'big'),finBtn('Adicionar outro planejamento','file-plus-2','newPlan',`data-seg="${d.segment}" data-grade="${esc(d.grade)}" data-level="${esc(d.level)}"`),finBtn('Concluir por agora','check','close')])}});
+  if(f.id==='fPT')await run(async()=>{const pl=planOf(f.dataset.fk);if(!pl)throw new Error('Este planejamento não existe mais.');ptDone(pl,await ptSave(pl,m,now),false)});
   if(f.id==='fTask')await run(async()=>{const id=f.dataset.id,pl=planOf(fd.get('planId'));const d={folder:K2F[fd.get('kind')]||'atividades',title:fd.get('title').trim(),kind:fd.get('kind'),planId:fd.get('planId')||null,segment:fd.get('segment'),grade:fd.get('grade')||'',bimester:Number(fd.get('bimester'))||null,unit:fd.get('unit')||'',year:Number(fd.get('year'))||pl?.year||S.year,assigneeId:fd.get('assigneeId'),dueDate:fd.get('dueDate')||'',instructions:(fd.get('instructions')||'').trim(),updatedAt:now};if(!d.assigneeId){toast('Escolha o professor.');return}
     if(id){if(await save('tasks/'+id,d,'update')){closeOv();openTask(id);toast('Tarefa atualizada')}}
     else{const tid=nid('t');if(await save('tasks/'+tid,{...d,status:'a_fazer',createdBy:m.id,createdAt:now,approvedAt:null,approvedBy:null,print:{shopId:null,quantity:null,unitCost:null,totalCost:null,currency:'BRL',emailDraft:'',sentAt:null,sentBy:null}})){const nt={...d,id:tid},msg=askMsg(nt),pn=esc(first(mName(d.assigneeId)));doneOv('Pedido enviado para '+first(mName(d.assigneeId)),`<b>${esc(d.title)}</b> já está no Início de ${pn}. O portal não manda aviso, então vale mandar uma mensagem.`,[`<a class="btn big" target="_blank" rel="noopener" href="https://wa.me/?text=${esc(encodeURIComponent(msg))}">${I('message-circle')}Avisar pelo WhatsApp</a>`,finBtn('Copiar a mensagem','copy','copy',`data-v="${esc(msg)}"`),finBtn('Pedir outra atividade','user-plus','newTask',`data-seg="${d.segment}" data-grade="${esc(d.grade)}"${d.planId?` data-plan="${esc(d.planId)}"`:''}`),finBtn('Concluir','check','close')])}}});
