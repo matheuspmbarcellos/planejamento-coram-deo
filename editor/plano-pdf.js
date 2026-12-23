@@ -49,7 +49,7 @@ async function build(plan,opt={}){const R=await load(),{PDFDocument,rgb}=PDFLib,
     /* one day that fills more than a page: smallest type, then the rest is cut into a second row */
     const d=days[0],w=d.seq.split(/(?<=[.!?])\s+/),h=Math.ceil(w.length/2);if(w.length<2){const s=5.4,cs=[cells(d,s)];return table(week,days,{s,cs:cs.map(c=>c.map(l=>l.slice(0,60))),hs:[BOT-TOP]})}
     sheet(week,[{...d,seq:w.slice(0,h).join(' ')}],depth+1);sheet(week,[{...d,seq:w.slice(h).join(' ')}],depth+1)}
-  const image=async src=>{const b=await(await fetch(src)).arrayBuffer(),u=new Uint8Array(b);return u[0]===0x89?doc.embedPng(b):doc.embedJpg(b)};
+  const image=async src=>{const u=Uint8Array.from(atob(src.split(',')[1]),c=>c.charCodeAt(0));return u[0]===0x89?doc.embedPng(u):doc.embedJpg(u)};
   async function refs(week){page('REFERÊNCIAS');const w=146,g=16,x0=(W-(w*5+g*4))/2;for(let i=0;i<5;i++){const d=week.days[i]||{},x=x0+i*(w+g);rect(x,94,w,56,GREY,LINE);rect(x,150,w,430,null,LINE);if(!d.d)continue;mid(dm(d.d),x,w,117,8,'b');text(wrap(d.area,w-12,7.4,'r').slice(0,3),x+6,121,w-12,7.4,'c');
       let y=160;const list=d.off?[]:d.refs||[],room=()=>572-y;for(const r of list){const cap=wrap(r.cap,w-14,7,'r').slice(0,3),ch=cap.length*9+8;if(room()<ch+40)break;const max=Math.min(room()-ch,410/list.length-ch);
         if(r.k==='img'){let im;try{im=await image(r.src)}catch(e){continue}const k=Math.min((w-16)/im.width,max/im.height),iw=im.width*k,ih=im.height*k;pg.drawImage(im,{x:x+(w-iw)/2,y:H-y-ih,width:iw,height:ih});y+=ih+3}
