@@ -777,6 +777,7 @@ button.dmk{cursor:pointer}.dmk svg.lucide{width:20px;height:20px}.dmk b{font-wei
   <a href="#planejamento"><i data-lucide="calendar"></i>Planejamento</a>
   <a href="#quadro"><i data-lucide="kanban"></i>Tarefas</a>
   <a href="#acervo"><i data-lucide="library"></i>Acervo</a>
+  <a href="#artes"><i data-lucide="palette"></i>Artes</a>
   <a href="#graficas" class="conly"><i data-lucide="printer"></i>Gráficas</a>
   <a href="#equipe" class="ponly"><i data-lucide="users"></i>Equipe</a>
 </div></nav>
@@ -787,6 +788,7 @@ button.dmk{cursor:pointer}.dmk svg.lucide{width:20px;height:20px}.dmk b{font-wei
   <a href="#planejamento"><i data-lucide="calendar"></i>Planejar</a>
   <a href="#quadro"><i data-lucide="kanban"></i>Tarefas</a>
   <a href="#acervo"><i data-lucide="library"></i>Acervo</a>
+  <a href="#artes"><i data-lucide="palette"></i>Artes</a>
   <a href="#graficas" class="conly"><i data-lucide="printer"></i>Gráficas</a>
   <a href="#equipe" class="ponly"><i data-lucide="users"></i>Equipe</a>
 </nav>
@@ -811,7 +813,7 @@ const ROLE={professor:'Professor(a)',planejador:'Planejador(a)',admin:'Coordena�
 const MONTH=['','Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const MBIM={1:1,2:1,3:1,4:1,5:2,6:2,7:2,8:3,9:3,10:4,11:4,12:4};
 const DEF_GRADES={infantil:['Infantil 2','Infantil 3','Infantil 4','Infantil 5'],fund1:['1º ano','2º ano','3º ano','4º ano','5º ano']};
-const VIEWS=['inicio','planejamento','turma','quadro','acervo','graficas','equipe'];
+const VIEWS=['inicio','planejamento','turma','quadro','acervo','artes','graficas','equipe'];
 const STEPS=['Pedido','Envio','Revisão','Gráfica','Entrega'];
 const STEPN={a_fazer:1,pendente:1,em_analise:2,aprovado:3,enviado:3,impresso:4,entregue:5};
 const S={members:[],plans:[],tasks:[],entries:[],settings:[],shops:[],marks:[],got:{},uid:null,owner:false,seg:'todos',unit:'todas',view:'inicio',mine:false,q:'',kind:'',fgrade:'',mst:'',year:0,apSort:'status',apAll:false,tseg:'',tgrade:'',open:null,stale:false,err:''};
@@ -1315,10 +1317,11 @@ function draw(){
   else if(S.err)h=`<p class="note">${esc(S.err)}</p>`;
   else if(!m)h=authLayout(vGate());
   else if(!['plans','tasks','entries'].every(k=>S.got[k])&&!S.stale)h='<p class="sr">Carregando…</p><div class="skel"><i></i><i></i><i></i></div>';
-  else h=(S.year!==anoAtual()?`<div class="yearbar">${I('calendar-clock')}<span>Você está vendo o ano letivo <b>${S.year}</b>${S.year<anoAtual()?' (ano anterior)':' (próximo ano)'}. O ano atual é ${anoAtual()}.</span><button class="btn ghost sm" data-act="yearnow">${I('undo-2')}Voltar para ${anoAtual()}</button></div>`:'')+(S.stale?'<p class="note">Os dados podem estar desatualizados; tentando reconectar.</p>':'')+({inicio:vInicio,planejamento:vPlanejamento,turma:vTurma,quadro:vQuadro,acervo:vAcervo,graficas:vGraficas,equipe:vEquipe}[S.view])();
+  else h=(S.year!==anoAtual()?`<div class="yearbar">${I('calendar-clock')}<span>Você está vendo o ano letivo <b>${S.year}</b>${S.year<anoAtual()?' (ano anterior)':' (próximo ano)'}. O ano atual é ${anoAtual()}.</span><button class="btn ghost sm" data-act="yearnow">${I('undo-2')}Voltar para ${anoAtual()}</button></div>`:'')+(S.stale?'<p class="note">Os dados podem estar desatualizados; tentando reconectar.</p>':'')+({inicio:vInicio,planejamento:vPlanejamento,turma:vTurma,quadro:vQuadro,acervo:vAcervo,artes:vArtes,graficas:vGraficas,equipe:vEquipe}[S.view])();
   document.body.classList.toggle('auth',(!m&&!!S.got.members&&!S.err)||!!(S.recover&&S.uid));
   $('#main').innerHTML=h;
   if(fid==='q'||fid==='pvq'){const el=document.getElementById(fid);if(el){el.focus();try{el.setSelectionRange(pos,pos)}catch(e){}}}
+  if(S.view==='artes'&&m&&arLib)arLib.after(fid,pos);
   if(S.deep&&m&&['plans','tasks','entries'].every(k=>S.got[k])){const d=S.deep;S.deep='';history.replaceState(null,'','#inicio');if(tasks().some(t=>t.id===d))openTask(d,'up');else toast('Esta atividade não está mais disponível para você.')}
   refreshTask();icons();if(['planejamento','inicio','acervo'].includes(S.view))setTimeout(thumbScan,50);if(S.view==='equipe'&&isTI()&&!S.stor&&!S.storErr)loadStor();
 }
@@ -1750,6 +1753,13 @@ function ptEdit(el){const x=S.pt?.items.find(x=>x.k===el.closest('.ptr')?.datase
 
 /* ---------- weekly plan written in the portal (editor/), saved as a normal plan with its PDF ---------- */
 let peLib=null,peNow=null;
+/* ---------- Artes (artes/artes.js): só consulta e observações; os arquivos carregam ao abrir a página ---------- */
+let arLib=null,arBusy=false,arErr=false;
+function vArtes(){if(arLib)return arLib.view();
+  if(arErr){arErr=false;return`<section class="box"><p>Não foi possível abrir o módulo de Artes. Verifique a conexão.</p><a class="btn" href="#artes" onclick="location.reload()">Tentar de novo</a></section>`}
+  if(!arBusy){arBusy=true;const v='?v=1',css=document.createElement('link');css.rel='stylesheet';css.href='artes/artes.css'+v;document.head.appendChild(css);
+    loadJs('artes/artes.js'+v).then(()=>{arLib=window.ArtesModulo({S,esc,I,LS,me,isTI,save,toast,nid,mName,fmtT,icons,render,sb:()=>sb,loadZipLib,loadPdfLib:loadShrink,download:(data,filename)=>downloads.save({filename,data})})}).catch(()=>{arErr=true}).finally(()=>{arBusy=false;render()})}
+  return'<p class="sr">Carregando…</p><div class="skel"><i></i><i></i><i></i></div>'}
 function loadEditor(){if(peLib)return peLib;const v='?v=3',css=document.createElement('link');css.rel='stylesheet';css.href='editor/plano-editor.css'+v;document.head.appendChild(css);
   const js=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='editor/'+f+v;s.onload=ok;s.onerror=()=>no(new Error('Não foi possível abrir o editor. Verifique a conexão e tente de novo.'));document.head.appendChild(s)});
   return peLib=Promise.all([loadPdfLib(),js('plano-pdf.js'),js('plano-ler.js'),js('plano-editor.js')]).catch(e=>{peLib=null;css.remove();throw e})}
@@ -2192,12 +2202,12 @@ document.addEventListener('submit',async e=>{
     if(!n&&!pr.quotes.length){toast('Marque pelo menos uma gráfica.');return}if(await savePrint(t,pr))toast(n?'Pedido pronto: envie o e-mail de cada gráfica (passo B).':'Dados salvos')});
   if(f.id==='fCom')await run(async()=>{const t=S.tasks.find(t=>t.id===S.open),txt=fd.get('text').trim();if(!t||!txt)return;if(await save('entries/'+nid('e'),{taskId:t.id,type:'comentario',text:txt,by:m.id,at:now}))f.reset()});
 });
-function route(){let h=location.hash.slice(1);if(h.startsWith('tarefa-')){S.deep=h.slice(7);h='inicio'}if(h!=='planejamento')S.folder=null;S.view=VIEWS.includes(h)?h:'inicio';if(S.view==='turma'&&!S.tseg)S.view='planejamento';window.scrollTo(0,0);render()}
+function route(){let h=location.hash.slice(1);if(h.startsWith('tarefa-')){S.deep=h.slice(7);h='inicio'}if(/^artes(\/|$)/.test(h))h='artes';if(h!=='planejamento')S.folder=null;S.view=VIEWS.includes(h)?h:'inicio';if(S.view==='turma'&&!S.tseg)S.view='planejamento';window.scrollTo(0,0);render()}
 window.addEventListener('hashchange',route);route();
 
 
 /* ---------- data ---------- */
-const COLLS=['members','plans','tasks','entries','settings','shops','marks'];
+const COLLS=['members','plans','tasks','entries','settings','shops','marks','obs'];
 const subsCb={};let reT={};
 async function fetchColl(c){const rows=[];for(let from=0;;from+=1000){const {data,error}=await sb.from('docs').select('id,data').eq('coll',c).range(from,from+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}return rows}
 async function refresh(c){try{const rows=await fetchColl(c);const docs=rows.map(r=>({id:r.id,data:()=>r.data}));subsCb[c]?.({docs,metadata:{fromCache:false}})}catch(e){S.err='';S.stale=true;render()}}
