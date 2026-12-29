@@ -740,6 +740,9 @@ details.step .gchev{width:20px;height:20px;color:var(--mut);transition:transform
 .rqtop{padding:18px 20px;margin-bottom:26px}.rqleg{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;font-size:14px;color:var(--mut)}.rqleg i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--q);margin-right:7px}
 .rqg{margin:0 0 26px}.rqg h3{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;margin:0 0 10px}.rqg h3 span{font:400 15px/1.3 "Source Sans 3",sans-serif;color:var(--mut)}.rqm{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.rqm button{display:grid;gap:5px;align-content:start;text-align:left;min-height:96px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:inherit;font:inherit;cursor:pointer}.rqm button:hover,.rqstrip:hover{border-color:var(--accent)}.rqm small{color:var(--mut);font-size:14px}
 .rqstrip{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(120px,1fr) auto;gap:8px 22px;align-items:center;width:100%;margin:0 0 20px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:inherit;font:inherit;text-align:left;cursor:pointer}.rqstrip small{display:block;color:var(--mut);font-size:15px}.rqstrip .go{display:flex;gap:4px;align-items:center;color:var(--accent);font-weight:600}
+.pdfv.dms{padding-left:44px}.dmks{position:absolute;inset:0;pointer-events:none;line-height:1}button.dmk{pointer-events:auto}.dmk{position:absolute;left:-39px;transform:translateY(-50%);width:34px;min-height:34px;padding:0;border:1.5px solid var(--q);border-radius:17px;background:var(--paper);color:var(--q);display:grid;place-items:center;font:600 12px/1 "Source Sans 3",sans-serif;box-shadow:0 1px 3px rgba(0,0,0,.18);z-index:2}
+button.dmk{cursor:pointer}.dmk svg.lucide{width:20px;height:20px}.dmk b{font-weight:700;margin:-2px 0 4px;letter-spacing:-.02em}.dmk:has(b){padding-top:5px}.dmk.q-0{--q:light-dark(#6b7688,#9aa6b8);border-style:dashed;box-shadow:none}.dmk.q-ok,button.dmk[aria-pressed=true]{background:var(--q);color:light-dark(#fff,#10151f)}button.dmk:hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--q) 30%,transparent)}button.dmk:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.dmk.hm{left:auto;right:-4px}.rqtip{margin:10px 0 0;font-size:15px}.rqall{display:inline-flex;gap:6px;align-items:center;min-height:40px}
+@media(max-width:640px){.dmk{width:30px;min-height:28px;border-radius:15px;left:-36px}.dmk b{display:none}.dmk:has(b){padding:0}.dmk svg.lucide{width:17px;height:17px}}@media(pointer:coarse){button.dmk::after{content:"";position:absolute;inset:-1px -6px}}
 .pcard .rqbar{margin-top:8px}.pcard .rqn{display:block;margin-top:5px;font-size:14px;color:var(--mut)}
 @media(max-width:1000px){.dvgrid.rqw{grid-template-columns:minmax(0,1fr) 340px}}@media(max-width:860px){.dvgrid.rqw{grid-template-columns:1fr}.dvgrid.rqw .vbox{max-height:52dvh}.rqstrip{grid-template-columns:1fr}.rqm{grid-template-columns:1fr 1fr}}
 .vbox{scrollbar-gutter:stable}
@@ -1164,7 +1167,7 @@ function pvOpen(k,id){let it,seg;const p=k==='plan'?planOf(id):null,t=k==='task'
   const list=S.pvList||[],pos=list.indexOf(S.pvCur),prev=pos>0?list[pos-1]:'',next=pos>=0&&pos<list.length-1?list[pos+1]:'';
   const o=$('#ov');o.className='ov view dv';
   const info=[[FOLD[it.folder]?.ic||'folder','Pasta',fLabel(it.folder,seg)],['school','Turma',it.grade||'Todas as turmas'],it.month?['calendar','Mês',MONTH[it.month]]:null,it.bim?['calendar-range','Bimestre',it.bim+'º bimestre']:['map','Período','Ano todo'],['layers','Segmento',SEG[seg]],t?['user','Professor(a)',mName(t.assigneeId)]:null].filter(Boolean);
-  const desc=p?p.description:t.instructions,rq=!!p&&isPlan()&&(it.folder==='semanal'||rqs(p).length>0);S.rqOpen=null;S.rqF='';
+  const desc=p?p.description:t.instructions,rq=!!p&&isPlan()&&(it.folder==='semanal'||rqs(p).length>0);S.rqOpen=null;S.rqF='';S.rqD='';V.dayBy=null;V.dayPages=null;
   const infoHtml=`<dl class="dvinfo">${info.map(([ic,l,v])=>`<div><dt>${I(ic)}${l}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`,own=p&&isPlan()?sorted(tasks().filter(x=>x.planId===p.id),'dueDate'):[];
   o.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(it.title)}"><div class="vhead">${prev?`<button class="btn ghost sm" data-act="pvnav" data-to="${esc(prev)}" aria-label="Anterior">${I('chevron-left')}</button>`:''}<h2>${esc(it.title)}</h2>${next?`<button class="btn ghost sm" data-act="pvnav" data-to="${esc(next)}" aria-label="Próximo">${I('chevron-right')}</button>`:''}${pos>=0?`<span class="hint">${pos+1} de ${list.length}</span>`:''}${p&&isPlan()&&peCan(p)?`<button class="btn ${p.rev?'':'ghost'} vhed" data-act="peedit" data-id="${esc(p.id)}">${I('pen')}${p.rev?'Revisar e liberar':'Editar'}</button>`:''}<button class="x" data-act="close" aria-label="Fechar">${I('x')}</button></div>
   <div class="dvgrid ${rq?'rqw':''}"><div class="dvmain"><div id="vbody" style="display:flex;flex-direction:column;flex:1;min-height:0"></div></div>
@@ -1382,14 +1385,14 @@ async function renderPdf(url){const box=$('#pdfv');if(!box)return;const tok=V.to
       const wrap=document.createElement('div');wrap.className='pg';wrap.dataset.p=i;wrap._pg=pg;wrap._w0=v0.width;wrap._h0=v0.height;
       const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','ov2');s.setAttribute('viewBox','0 0 1 '+(v0.height/v0.width));s.setAttribute('preserveAspectRatio','none');wrap.appendChild(s);
       box.appendChild(wrap);zSize(wrap);paintPage(i);if(i===1){drawZoomBar();zPaint()}}
-    zInfo();zPaint()
+    zInfo();zPaint();const dp=$('#rqBox')&&S.pvCur?.startsWith('plan:')?planOf(S.pvCur.slice(5)):null;if(dp)dayScan(tok,dp)
   }catch(err){if(V.tok===tok&&$('#pdfv'))$('#pdfv').innerHTML=`<p class="empty">${I('file-x','big')}<br>${esc(err?.message||'Não foi possível mostrar o PDF.')}<br>Use o botão <b>Abrir em nova aba</b>.</p>`;icons()}}
 
 /* ---------- zoom, drag and page navigation in the file viewer ---------- */
 const Z={z:1,min:.4,max:5,busy:false,t:0,drag:null,pinch:null,wheel:'',wheelAt:0};
 const zBox=()=>$('#vbody .vbox'),zPgs=()=>[...document.querySelectorAll('#pdfv .pg')];
 const zOn=()=>!!document.querySelector('#pdfv .pg');
-function zSize(g){const box=zBox();if(!box||!g._w0)return;const w=Math.max(60,Math.min(box.clientWidth-20,1000,g._max||1e4))*Z.z;g.style.width=w+'px';g.style.height=w*g._h0/g._w0+'px'}
+function zSize(g){const box=zBox();if(!box||!g._w0)return;const w=Math.max(60,Math.min(box.clientWidth-20-($('#pdfv.dms')?38:0),1000,g._max||1e4))*Z.z;g.style.width=w+'px';g.style.height=w*g._h0/g._w0+'px';const e=g.querySelector('.dmks');if(e)daySpread(e)}
 function drawZoomBar(){const el=$('#vzbar');if(!el)return;if(!zOn()){el.innerHTML='';return}
   el.innerHTML=`<div class="vzbar" role="toolbar" aria-label="Zoom e páginas"><span class="vzg"><button data-act="zout" aria-label="Diminuir o zoom" title="Diminuir">${I('zoom-out')}</button><button class="vzp" data-act="zfit" id="vzp" aria-label="Voltar ao tamanho normal" title="Voltar ao tamanho normal"></button><button data-act="zin" aria-label="Aumentar o zoom" title="Aumentar">${I('zoom-in')}</button></span><span class="hint vzh">Role o mouse para dar zoom e arraste para mover.</span><span class="vzg" id="vzn"><button data-act="zprev" aria-label="Página anterior" title="Página anterior">${I('chevron-up')}</button><span id="vzc"></span><button data-act="znext" aria-label="Próxima página" title="Próxima página">${I('chevron-down')}</button></span></div>`;icons();zInfo()}
 function zCur(){const box=zBox(),ps=zPgs();if(!box||!ps.length)return 0;const b=box.getBoundingClientRect(),y=b.top+box.clientHeight/2;if(box.scrollTop<=2)return 0;let i=0;ps.forEach((g,k)=>{if(g.getBoundingClientRect().top<=y)i=k});return i}
@@ -1416,7 +1419,7 @@ addEventListener('resize',()=>{if(zOn()){zPgs().forEach(zSize);zInfo();zSoon()}}
 document.addEventListener('wheel',e=>{if(!e.target.closest?.('.vbox')||!zOn()||e.shiftKey)return;const now=Date.now();
   if(now-Z.wheelAt>250)Z.wheel=e.deltaMode||(e.wheelDeltaY&&e.wheelDeltaY%120===0&&!e.deltaX)?'mouse':'pad';Z.wheelAt=now;if(Z.wheel==='pad'&&!e.ctrlKey)return;
   e.preventDefault();const dy=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?100:1);zoomTo(Z.z*Math.exp(-Math.max(-120,Math.min(120,dy))*(Z.wheel==='pad'?.01:.0016)),e.clientX,e.clientY)},{passive:false});
-document.addEventListener('pointerdown',e=>{const box=e.target.closest?.('.vbox');if(!box||!zOn()||e.pointerType==='touch')return;if(e.button!==1&&(e.button!==0||(V.ann&&V.canAnn&&V.tool!=='move')))return;
+document.addEventListener('pointerdown',e=>{const box=e.target.closest?.('.vbox');if(!box||!zOn()||e.pointerType==='touch'||e.target.closest('button'))return;if(e.button!==1&&(e.button!==0||(V.ann&&V.canAnn&&V.tool!=='move')))return;
   const b=box.getBoundingClientRect();if(e.clientX-b.left>box.clientWidth+1||e.clientY-b.top>box.clientHeight+1)return;
   e.preventDefault();box.focus({preventScroll:true});Z.drag={box,id:e.pointerId,x:e.clientX,y:e.clientY,l:box.scrollLeft,t:box.scrollTop};box.classList.add('dragging');try{box.setPointerCapture(e.pointerId)}catch(_){}});
 document.addEventListener('pointermove',e=>{const d=Z.drag;if(!d||e.pointerId!==d.id)return;d.box.scrollLeft=d.l-(e.clientX-d.x);d.box.scrollTop=d.t-(e.clientY-d.y)});
@@ -1747,10 +1750,13 @@ function ptEdit(el){const x=S.pt?.items.find(x=>x.k===el.closest('.ptr')?.datase
 
 /* ---------- weekly plan written in the portal (editor/), saved as a normal plan with its PDF ---------- */
 let peLib=null,peNow=null;
-function loadEditor(){if(peLib)return peLib;const v='?v=2',css=document.createElement('link');css.rel='stylesheet';css.href='editor/plano-editor.css'+v;document.head.appendChild(css);
+function loadEditor(){if(peLib)return peLib;const v='?v=3',css=document.createElement('link');css.rel='stylesheet';css.href='editor/plano-editor.css'+v;document.head.appendChild(css);
   const js=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='editor/'+f+v;s.onload=ok;s.onerror=()=>no(new Error('Não foi possível abrir o editor. Verifique a conexão e tente de novo.'));document.head.appendChild(s)});
   return peLib=Promise.all([loadPdfLib(),js('plano-pdf.js'),js('plano-ler.js'),js('plano-editor.js')]).catch(e=>{peLib=null;css.remove();throw e})}
-function peKit(){let cur=null;return{read:async data=>peRead(data),detect:(seq,con)=>ptBody(seq,con),
+function peKit(plan){let cur=null;return{read:async data=>peRead(data),detect:(seq,con)=>ptBody(seq,con),
+  /* editing a plan that is in the portal: what is already done, in the list and beside each day */
+  state:plan?(t,home)=>{const p=planOf(plan.id),k=ptKey(t),q=rqs(p).find(q=>!!q.home===home&&(ptKey(q.dt||q.t)===k||ptKey(q.t)===k)),s=q?rqSt(q):'falta';return{s,l:RQ[s][0],i:RQ[s][1]}}:null,
+  async marks(el,bytes,rows,year,w0){const lib=await loadPdfLib(),doc=await lib.getDocument({data:bytes.slice()}).promise;try{const d=await dayRows(await doc.getPage(1),year);if(!d||!el.isConnected)return;const by=dayGive([d],rows),w=isoMon(d.days[0].d),h=by.get('h:'+w),e=document.createElement('span');e.dataset.w=w0;e.className='dmks';el.querySelector('.dmks')?.remove();e.innerHTML=d.days.filter(x=>!x.off).map(x=>dayIcon(x.d,by.get(x.d)||[],x.y,'span')).join('')+(h&&d.home!=null?dayIcon('h:'+w,h,d.home,'span'):'');el.appendChild(e);el.classList.add('dms');icons();daySpread(e)}finally{doc.destroy()}},
   home:text=>ptHome([{s:'ATIVIDADE DE CASA',y:0,h:1},...String(text||'').split('\n').filter(x=>x.trim()).map((s,i)=>({s:s.trim(),y:(i+1)*9,h:1}))]).map(s=>ptTitle(s.replace(/[.;]\s*(enviar|envie)\b.*$/i,''))),
   /* one open document at a time; the previous one closes once its last page is drawn */
   async canvas(bytes,n,w){const lib=await loadPdfLib();if(cur?.bytes!==bytes){const old=cur;cur={bytes,use:0,doc:lib.getDocument({data:bytes.slice()}).promise};if(old&&!old.use)old.doc.then(d=>d.destroy()).catch(()=>{})}
@@ -1768,7 +1774,7 @@ const peCan=p=>planFolder(p)==='semanal'&&!!p.month&&!!p.grade&&(!!p.doc||pdfsOf
 /* each turma has one weekly plan per month and year */
 const peTwin=(g,y,m,not)=>S.plans.find(p=>p.grade===g&&p.year===y&&p.month===m&&p.id!==not&&planFolder(P(p))==='semanal');
 async function peOpen(plan,b){if(!isPlan()||peNow||$('.pehost'))return;const old=b?.innerHTML;if(b){b.disabled=true;b.innerHTML=I('loader')+(plan?'Abrindo o plano…':'Abrindo…');icons()}
-  const host=document.createElement('div');try{await loadEditor();const kit=peKit(),got=plan?await peText(plan,kit):null,note=got&&[plan.lost?.length&&plan.rev?window.PlanoEditor.lostNote(plan.lost):'',got.notes.length?`Ao ler o PDF: ${got.notes.join('; ')}.`:'',plan.doc?'':'O texto veio do PDF, já com as fotos e os QR codes. O PDF original continua guardado no plano.'].filter(Boolean).join(' ');
+  const host=document.createElement('div');try{await loadEditor();const kit=peKit(plan),got=plan?await peText(plan,kit):null,note=got&&[plan.lost?.length&&plan.rev?window.PlanoEditor.lostNote(plan.lost):'',got.notes.length?`Ao ler o PDF: ${got.notes.join('; ')}.`:'',plan.doc?'':'O texto veio do PDF, já com as fotos e os QR codes. O PDF original continua guardado no plano.'].filter(Boolean).join(' ');
     closeOv();host.className='pehost';document.body.appendChild(host);const n=new Date(),late=n.getMonth()>9&&S.year===n.getFullYear(),seg=b?.dataset.seg||segDefault({}),gs=Object.keys(SEG).flatMap(s=>grades(s).map(g=>[g,peGrade(g),s]));
     const src=plans().filter(p=>p.id!==plan?.id&&peCan(p)).map(p=>({title:`${peGrade(p.grade)}, ${MONTH[p.month].toLowerCase()} de ${p.year}`,grade:p.grade,month:p.month,year:p.year,load:async()=>(await peText(p,kit)).doc}));
     const g0=gs.find(g=>g[0]===b?.dataset.grade)||gs.find(g=>g[2]===seg)||gs[0];
@@ -1834,18 +1840,43 @@ function rqRow(p,q){const s=rqSt(q),t=rqTask(q),refs=(q.refs||[]).map(r=>[r,rqMa
   ${S.rqOpen===q.id&&!t?rqFix(p,q,s):''}</div></li>`}
 function rqFix(p,q,s){const[a,z]=rqMats(p),o=x=>`<option value="${x.t}:${esc(x.id)}" ${(q.refs||[])[0]===x.t+':'+x.id?'selected':''}>${esc(x.title)}${x.grade===p.grade?'':' ('+esc(x.grade||'todas as turmas')+')'}</option>`,b=(v,l,c='ghost')=>`<button class="btn ${c} sm" data-act="rqset" data-id="${esc(p.id)}" data-q="${esc(q.id)}" data-v="${v}">${l}</button>`;
   return`<div class="rqf"><label>Qual arquivo atende a este pedido?<select id="rqRef"><option value="">Feito, mas o arquivo não está no portal</option>${a.length?`<optgroup label="${esc(p.grade?gradeLabel(p.grade):'Todas as turmas')}">${a.map(o).join('')}</optgroup>`:''}${z.length?`<optgroup label="Outras turmas">${z.map(o).join('')}</optgroup>`:''}</select></label><div class="rqa">${b('ok','Marcar como feito','')}${s!=='parcial'?b('parcial','Só em parte'):''}${s!=='falta'?b('falta','Ainda falta'):''}${b('x','Não é tarefa, tirar')}</div></div>`}
-function rqPanel(p){const c=rqCount([p]),f=S.rqF||'';
+/* ---------- one icon beside each day of the plan's page ---------- */
+const DAYRE=/(\d{1,2})\s*\/+\s*(\d{1,2})/,isoMon=s=>{const d=new Date(s+'T12:00');d.setDate(d.getDate()-(d.getDay()+6)%7);return d.toISOString().slice(0,10)};
+/* where the dates and the homework box are on a page of a weekly plan */
+async function dayRows(pg,year){const v=pg.getViewport({scale:1}),its=(await pg.getTextContent()).items.filter(t=>t.str&&t.str.trim()).map(t=>{const[x,y]=v.convertToViewportPoint(t.transform[4],t.transform[5]);return{x,y,w:t.width,h:t.height||8,s:t.str}});if(!its.some(t=>/^Sequ[êe]ncia/i.test(t.s.trim())))return null;
+  const k=v.width/842,days=[];for(const l of ptLines(its.filter(t=>t.x+t.w/2<90*k&&t.y>100*k))){const m=l.s.replace(/(\d)\s+(?=\d?\/)/,'$1').match(DAYRE);if(!m||+m[2]>12||+m[1]>31)continue;const off=its.some(t=>t.x>90*k&&t.x<670*k&&Math.abs(t.y-l.y)<14*k&&/^\W*(feriado|recesso|carnaval|emenda)\W*$/i.test(t.s));
+    days.push({y:(l.y-l.h*.35)/v.height,off,d:`${year}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`})}
+  const h=ptLines(its.filter(t=>t.x>670*k)).find(l=>/^(ATIVIDADES? DE CASA|HOMEWORK$)/i.test(l.s));return days.length?{days,home:h?(h.y-h.h*.35)/v.height:null}:null}
+/* gives every activity to a date that is printed in the plan: its own, or the nearest one when the PDF has a typo */
+function dayGive(pages,list){const all=pages.flatMap(p=>p.days.filter(d=>!d.off)),by=new Map(),put=(k,q)=>by.set(k,[...(by.get(k)||[]),q]);
+  const close=(ds,d)=>[...ds].sort((a,b)=>Math.abs(new Date(a)-new Date(d))-Math.abs(new Date(b)-new Date(d)))[0],ds=[...new Set(all.map(d=>d.d))],ws=[...new Set(pages.flatMap(p=>p.days.map(d=>isoMon(d.d))))];
+  for(const q of list){const d=q.d||ds[0];if(!d)continue;if(q.home){const w=close(ws,isoMon(d));if(w)put('h:'+w,q)}else{const x=ds.includes(d)?d:close(ds,d);if(x)put(x,q)}}return by}
+const daySt=l=>['falta','parcial','prof','ok'].find(k=>l.some(q=>q.s===k))||'';
+const dayName=k=>k.startsWith('h:')?'Para casa, semana de '+fmtD(k.slice(2)):(s=>s.charAt(0).toUpperCase()+s.slice(1))(new Date(k+'T12:00').toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}));
+function dayIcon(k,l,y,tag='button'){const s=daySt(l),ok=l.filter(q=>q.s==='ok').length,t=l.length?(l.length>1?`${ok} de ${l.length} atividades feitas`:RQ[s][0]):'Nada a pedir ao professor';
+  return`<${tag} ${tag==='button'?`type="button" data-act="rqday" data-v="${k}" aria-pressed="${S.rqD===k}" title="${esc(t)}" aria-label="${esc(dayName(k)+': '+t)}"`:`title="${esc(t)}"`} class="dmk ${k.startsWith('h:')?'hm':''} ${s?'q-'+s:'q-0'}" style="top:${(y*100).toFixed(2)}%">${I(s?RQ[s][1]:'minus')}${l.length>1?`<b>${ok}/${l.length}</b>`:''}</${tag}>`}
+/* short rows: the icons keep a little distance from one another */
+function daySpread(e){const H=e.clientHeight,l=[...e.querySelectorAll('.dmk:not(.hm)')];if(!H||!l.length)return;const h=l.map(x=>x.offsetHeight),y=l.map(x=>parseFloat(x.style.top)/100*H);for(let i=1;i<l.length;i++)y[i]=Math.max(y[i],y[i-1]+(h[i]+h[i-1])/2+3);let max=H-h[h.length-1]/2;for(let i=l.length-1;i>=0;i--){y[i]=Math.min(y[i],max);max=y[i]-(h[i]+(h[i-1]||0))/2-3}l.forEach((x,i)=>x.style.marginTop=y[i]-parseFloat(x.style.top)/100*H+'px')}
+const rqList=p=>rqs(p).map(q=>({...q,s:rqSt(q)}));
+async function dayScan(tok,p){const gs=zPgs(),own=(p.files||[]).filter(f=>f.kind!=='ref').length;if(V.i>=own||!rqRead(p))return;const out=[];for(const g of gs){const d=await dayRows(g._pg,p.year).catch(()=>null);if(V.tok!==tok)return;if(d){g._d=d;out.push(d)}}V.dayPages=out;dayDraw(p)}
+function dayDraw(p){const gs=zPgs().filter(g=>g._d);if(!gs.length||S.pvCur!=='plan:'+p.id)return;const by=V.dayBy=dayGive(V.dayPages,rqList(p)),box=$('#pdfv');if(!box.classList.contains('dms')){box.classList.add('dms');zPgs().forEach(zSize);zSoon()}
+  for(const g of gs){let e=g.querySelector('.dmks');if(!e){e=document.createElement('div');e.className='dmks';g.appendChild(e)}const w=isoMon(g._d.days[0].d),h=by.get('h:'+w);e.innerHTML=g._d.days.filter(d=>!d.off).map(d=>dayIcon(d.d,by.get(d.d)||[],d.y)).join('')+(h&&g._d.home!=null?dayIcon('h:'+w,h,g._d.home):'')}icons();gs.forEach(g=>daySpread(g.querySelector('.dmks')))}
+function rqDayPanel(p){const k=S.rqD,l=V.dayBy?.get(k)||[],home=k.startsWith('h:'),d=k.replace('h:','');
+  return`<button class="linkbtn rqall" data-act="rqday" data-v="">${I('arrow-left')}Ver o plano todo</button><h3>${esc(dayName(k))}</h3>${l.length?`${l.length>1?`<p class="rqs"><b>${l.filter(q=>q.s==='ok').length} de ${l.length} feitas</b></p>`:''}<ul class="rql">${l.map(q=>rqRow(p,q)).join('')}</ul>`:'<p class="hint rq0">O texto deste dia não pede nenhuma folha ou atividade do professor. Páginas do livro não entram na lista.</p>'}
+  <button class="btn ghost rqgo" data-act="ptplan" data-id="${esc(p.id)}" data-add="1" data-day="${d}" ${home?'data-home="1"':''}>${I('plus')}Pedir ${l.length?'outra':'uma'} atividade para ${home?'casa':'este dia'}</button>`}
+function rqPanel(p){if(S.rqD&&V.dayBy)return rqDayPanel(p);const c=rqCount([p]),f=S.rqF||'';
   if(!rqRead(p))return`<h3>O que este plano pede</h3><p class="hint rq0">O portal ainda não leu este plano. A leitura lista as atividades citadas no PDF para você acompanhar o que já foi feito.</p><button class="btn" data-act="rqread" data-id="${esc(p.id)}">${I('scan-text')}Ler o plano</button>`;
   if(!c.n)return`<h3>O que este plano pede</h3><p class="hint rq0">Não achamos atividades citadas neste arquivo.</p><button class="btn ghost" data-act="ptplan" data-id="${esc(p.id)}">${I('plus')}Acrescentar uma atividade</button>`;
   const open=c.falta+c.parcial,by=[...rqs(p)].sort((a,b)=>String(a.d||'9').localeCompare(String(b.d||'9'))||(a.home?1:0)-(b.home?1:0));
-  return`<h3>O que este plano pede</h3><p class="rqs"><b>${c.ok} de ${c.n} feitos</b><span>${rqText(c)}</span></p>${rqBar(c)}
+  return`<h3>O que este plano pede</h3><p class="rqs"><b>${c.ok} de ${c.n} feitos</b><span>${rqText(c)}</span></p>${rqBar(c)}${p.month?'<p class="hint rqtip">Toque no ícone ao lado de um dia, na folha, para ver e pedir só o que é dele.</p>':''}
   ${open?`<button class="btn rqgo" data-act="ptplan" data-id="${esc(p.id)}">${I('user-plus')}Pedir o que falta</button>`:''}
   <div class="segc rqc" role="group" aria-label="Mostrar">${[['','Todos',c.n],...RQK.filter(k=>c[k]).map(k=>[k,RQ[k][0],c[k]])].map(([k,l,n])=>`<button data-act="rqf" data-v="${k}" aria-pressed="${f===k}">${l}<span class="n">${n}</span></button>`).join('')}</div>
   ${RQK.filter(k=>c[k]&&(!f||f===k)).map(k=>`<section><h4 class="q-${k}">${RQ[k][0]}<span class="count">${c[k]}</span></h4><ul class="rql">${by.filter(q=>rqSt(q)===k).map(q=>rqRow(p,q)).join('')}</ul></section>`).join('')}`}
-function rqDraw(id){const el=$('#rqBox'),p=planOf(id);if(!el||!p)return;const sc=el.closest('.dvside').scrollTop;if(S.rqF&&!rqCount([p])[S.rqF])S.rqF='';el.innerHTML=rqPanel(p);el.closest('.dvside').scrollTop=sc;icons()}
+function rqDraw(id){const el=$('#rqBox'),p=planOf(id);if(!el||!p)return;const sc=el.closest('.dvside').scrollTop;if(S.rqF&&!rqCount([p])[S.rqF])S.rqF='';dayDraw(p);el.innerHTML=rqPanel(p);el.closest('.dvside').scrollTop=sc;icons()}
 const rqSave=(id,reqs,more)=>save('plans/'+id,{reqs,reqsRead:true,updatedAt:Date.now(),...more},'update');
 async function rqAct(a,b,id){const p=planOf(id||S.pvCur?.slice(5));if(!p||!isPlan())return;const q=rqs(p).find(x=>x.id===b.dataset.q);
-  if(a==='rqf'){S.rqF=b.dataset.v;rqDraw(p.id)}
+  if(a==='rqday'){const v=b.dataset.v,was=S.rqD;S.rqD=was===v?'':v;S.rqOpen=null;rqDraw(p.id);const sd=$('.dvside');sd.scrollTop=0;(document.querySelector(`.dmk[data-v="${S.rqD||was}"]`)||$('#rqBox')).focus({preventScroll:true});if(S.rqD&&innerWidth<=860)$('#rqBox').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  else if(a==='rqf'){S.rqF=b.dataset.v;rqDraw(p.id)}
   else if(a==='rqfix'){S.rqOpen=S.rqOpen===q?.id?null:q?.id;rqDraw(p.id);$('#rqRef')?.focus()}
   else if(a==='rqsee'){const m=rqMat(b.dataset.r);if(!m)return;const fs=m.files.filter(f=>f.kind!=='ref').map(f=>({...f,name:m.files.length>1?f.name:m.title}));V.files=[...(p.files||[]).filter(f=>f.kind!=='ref'),...fs];V.i=V.files.length-fs.length;drawView();$('.dvmain')?.scrollIntoView({block:'nearest'})}
   else if(a==='rqset'){if(!q)return;const v=b.dataset.v,ref=$('#rqRef')?.value,old=rqs(p),up=old.filter(x=>v!=='x'||x.id!==q.id).map(x=>x.id!==q.id?x:{...x,st:v,refs:v==='falta'?[]:ref?[ref]:[],note:v==='falta'||ref?'':v==='parcial'?'Existe só em parte':'Feito, sem arquivo no portal'});b.disabled=true;
@@ -2026,7 +2057,7 @@ document.addEventListener('click',async e=>{
   else if(a==='gate'){S.gate=b.dataset.m;render()}
   else if(a==='logout'){await sb.auth.signOut();S.gate=b.dataset.m||'login';LS.set('genebra-as',null);render()}
   else if(a==='newPlan'){S.pt=null;openWiz(planForm(null,pre))}
-  else if(a==='ptplan'){const p=planOf(id);if(p&&isPlan())ptOpen(p,b.dataset.left?S.ptLeft:b.dataset.add?[ptNew()]:null,b.dataset.q)}
+  else if(a==='ptplan'){const p=planOf(id);if(p&&isPlan())ptOpen(p,b.dataset.left?S.ptLeft:b.dataset.add?[ptNew((x=>x?{day:[+x.slice(8),+x.slice(5,7)],...(b.dataset.home?{home:true,kind:'homework',wk:[+x.slice(8),+x.slice(5,7)]}:{})}:{})(b.dataset.day))]:null,b.dataset.q)}
   else if(/^rq/.test(a))await rqAct(a,b,id)
   else if(a==='ptadd'){(S.pt=S.pt||{items:[],read:''}).items.push(ptNew());const f=b.form;ptDraw(f);const l=[...f.querySelectorAll('.ptr.on [data-pt=title]')].find(x=>!x.value);l?.focus()}
   else if(a==='ptdel'){const f=b.form;S.pt.items=S.pt.items.filter(x=>x.k!==id&&x.k!==b.dataset.k);ptDraw(f)}
